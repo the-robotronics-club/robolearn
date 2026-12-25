@@ -93,7 +93,8 @@ header.site a { color: #fff; }
 .bar nav a { display: flex; align-items: center; padding: 3px 0.7rem 0; white-space: nowrap; border-bottom: 3px solid transparent; color: #c9d6e2; }
 .bar nav a:hover { color: #fff; text-decoration: none; }
 .bar nav a.active { color: #fff; border-color: #f47230; }
-.account { display: flex; align-items: center; gap: 0.6rem; }
+.account { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.account .who { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 header.site .ghost { color: #fff; }
 header.site .ghost:hover { background: rgb(255 255 255 / 0.14); }
 header.site .button { background: #fff; color: #17324a; border-color: #fff; }
@@ -184,6 +185,7 @@ label { font-weight: 500; }
 .stage { padding-top: 2.4rem; }
 .stage h2 { font-size: 1.55rem; margin: 0 0 0.3rem; }
 .tutorials { list-style: none; margin: 1rem 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.tutorials:empty { display: none; }
 .tutorial { padding: 1rem 1.1rem; }
 .tutorial + .tutorial { border-top: 1px solid var(--line); }
 .summary { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 1.2rem; align-items: start; }
@@ -271,6 +273,35 @@ label { font-weight: 500; }
 .project p { margin: 0.4rem 0 0; }
 .project .tick { white-space: nowrap; color: var(--ink); }
 .project .facts { font-size: 0.9rem; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- gallery and questions */
+.builds { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 2rem 1.6rem; }
+.builds li { min-width: 0; overflow-wrap: anywhere; }
+.builds h3 { font-size: 1.15rem; margin: 0.6rem 0 0.1rem; }
+.builds p { margin: 0.3rem 0 0; }
+.builds .facts, .questions .facts, .tutorial > .facts { font-size: 0.9rem; color: var(--ink-2); }
+.builds .facts .link, .questions .facts .link { margin-left: 0.8rem; font-size: 0.9rem; color: var(--ink-2); }
+.add-build { max-width: 38rem; margin: 1.2rem 0; }
+.add-build h2, .my-account .panel h2 { margin-top: 0; }
+.my-account { max-width: 40rem; }
+.my-account .panel { max-width: 26rem; margin-top: 2rem; }
+.project .built { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.9rem; max-width: none; }
+.project .built li { margin: 0; line-height: 1.35; font-size: 0.95rem; overflow-wrap: anywhere; }
+.project .built .cover { margin-bottom: 0.3rem; }
+.project .built .cover.tile { background: var(--surface); }
+.questions { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--line-strong); }
+.questions > .link { font-weight: 500; }
+.project .questions ul { list-style: none; margin: 0.7rem 0; padding: 0; }
+.questions > ul > li { background: var(--surface); border-radius: 6px; padding: 0.8rem 1rem; }
+.project .questions > ul > li + li { margin-top: 0.6rem; }
+.questions .wanted { box-shadow: inset 3px 0 0 #f47230; }
+.project .questions li ul { padding-left: 0.9rem; border-left: 2px solid var(--line); }
+.questions li li + li { margin-top: 0.7rem; }
+.questions form { margin-top: 0.7rem; }
+.questions .best { margin: 0 0.1rem 0 0.4rem; }
+.said { white-space: pre-wrap; overflow-wrap: anywhere; }
+.access { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.copy { display: flex; align-items: end; gap: 0.5rem; margin-top: 0.4rem; }
 
 /* ---------------------------------------------------------------- progress */
 .progress { list-style: none; margin: 1.4rem 0; padding: 0; max-width: 46rem; }

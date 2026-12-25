@@ -1,11 +1,11 @@
 slug: books-and-courses
 title: Books and courses
-summary: 'The books and full courses worth your time. Choose one or two: nobody needs them all.'
+summary: The books and full courses worth your time. Choose one or two. Collecting all of them is a hobby, not a study plan.
 position: 100
 shelf: true
 stages:
 - title: 'Books: where to start'
-  summary: If you only read one, make it Modern Robotics for arms, or Introduction to Autonomous Robots for everything else.
+  summary: If you only read one, make it Modern Robotics for arms, or Introduction to Autonomous Robots for everything else. Using it as a pillow doesn't count as reading.
   tutorials:
   - title: Modern Robotics
     url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
@@ -54,7 +54,7 @@ stages:
     cost: paid
     note: Not one to read through. Look up a topic here to find out what is known about it.
 - title: 'Books: programming, maths and electronics'
-  summary: The tools you need before the robotics gets interesting.
+  summary: The tools you need before the robotics gets interesting. Yes, there's maths. No, you can't skip it. We tried.
   tutorials:
   - title: The Linux Command Line
     url: https://linuxcommand.org/tlcl.php
@@ -107,7 +107,7 @@ stages:
     tools: [Arduino]
     note: Dozens of small projects, up to motors and simple robots.
 - title: 'Books: control and drones'
-  summary: How to make a machine go where you want and stay there.
+  summary: How to make your machine go where you want and stay there. It also works on nobody's sleep schedule.
   tutorials:
   - title: Fundamentals of Control Theory
     url: https://engineeringmedia.com/books
@@ -137,7 +137,7 @@ stages:
     tools: [Python, MATLAB]
     note: Where control meets machine learning. Comes with videos and code.
 - title: 'Books: finding the way'
-  summary: Localisation, mapping, SLAM and path planning.
+  summary: Localisation, mapping, SLAM and path planning. For when your robot gets lost, or you do.
   tutorials:
   - title: Kalman and Bayesian Filters in Python
     url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
@@ -186,7 +186,7 @@ stages:
     level: advanced
     note: The maths behind sensor fusion, done properly. Free PDF.
 - title: 'Books: seeing, learning and working together'
-  summary: Computer vision, machine learning, and many robots at once.
+  summary: Computer vision, machine learning, and many robots at once. Teach them to look, to learn, and to share.
   tutorials:
   - title: 'Computer Vision: Algorithms and Applications'
     url: https://szeliski.org/Book/
@@ -240,7 +240,7 @@ stages:
     level: advanced
     note: How independent agents compete, bargain and cooperate. Free PDF.
 - title: Courses from the IITs and IISc
-  summary: Full lecture courses on NPTEL, free to watch. Many can also be taken for a certificate when they run.
+  summary: Full lecture courses on NPTEL, free to watch. Many can also be taken for a certificate when they run. You can pause these professors, which is a wonderful feeling.
   tutorials:
   - title: Introduction to Robotics
     url: https://nptel.ac.in/courses/107106090
@@ -304,7 +304,7 @@ stages:
     level: advanced
     note: Balaraman Ravindran's well-known course. Follows the book by Sutton and Barto.
 - title: University courses from around the world
-  summary: Real courses with lectures or notes that anyone can follow for free.
+  summary: Real courses with lectures or notes that you can follow for free, from bed, in any time zone.
   tutorials:
   - title: Introduction to Robotics
     url: https://www.youtube.com/playlist?list=PL8TPjNca6wUjmLrr91ohs-3Lf36YqxTOs
@@ -386,7 +386,7 @@ stages:
     kind: course
     note: Complete courses with videos, books and homework. ROB 101 teaches linear algebra through robots.
 - title: Online courses with exercises
-  summary: Courses that check your work as you go. Prices change, so look before you sign up.
+  summary: Courses that check your work as you go, so there's no hiding. Prices change, so look before you sign up.
   tutorials:
   - title: CS50's Introduction to Programming with Python
     url: https://cs50.harvard.edu/python/

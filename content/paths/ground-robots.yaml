@@ -1,10 +1,10 @@
 slug: ground-robots
 title: Ground robots
-summary: Wheeled robots from first simulation to driving themselves around a building.
+summary: Take a robot with wheels and teach it to drive itself around a building, ideally without driving into it.
 position: 2
 stages:
 - title: Your first simulated robot
-  summary: Get something moving before you build anything.
+  summary: Get something moving before you build anything. Simulated walls forgive you.
   tutorials:
   - title: Webots Crash Course
     url: https://www.youtube.com/playlist?list=PLt69C9MnPchkLuNNc4q9SeMFA96_v4THJ
@@ -81,7 +81,7 @@ stages:
   project:
     slug: escape-the-maze
     title: Escape the maze
-    brief: Build a small maze in Webots and a two-wheeled robot that finds its own way out.
+    brief: Build a small maze in Webots and put a two-wheeled robot in it. Then teach it to find its own way out. No shouting directions at the screen. It can't hear you, we checked.
     goals:
     - The maze has at least four turns and one dead end
     - The robot gets out by itself from two different starting points
@@ -93,7 +93,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLt69C9MnPchkLuNNc4q9SeMFA96_v4THJ
     - https://www.youtube.com/watch?v=qO7Y1PCkB8g
 - title: How wheels move a robot
-  summary: Turn wheel speeds into movement, and find out why a car cannot simply slide sideways.
+  summary: Turn wheel speeds into movement, and find out why a car can't simply slide sideways into that parking spot.
   tutorials:
   - title: Modelling a robot with two driven wheels
     url: https://www.youtube.com/watch?v=XG4cODYVbJk
@@ -138,7 +138,7 @@ stages:
   project:
     slug: go-to-that-point
     title: Go to that point
-    brief: Simulate a two-wheeled robot seen from above, as a dot with a nose. Give it a point, and it drives there by itself.
+    brief: Your robot is a dot with a nose, seen from above. Give it a point, and it drives there by itself. It's the most obedient thing you'll meet all week.
     goals:
     - It stops within 5 cm of the point, whichever way it faced at the start
     - It visits four points in a row without stopping at each one
@@ -151,7 +151,7 @@ stages:
     - https://www.youtube.com/watch?v=RZlZcDxQ8P4
     - https://www.youtube.com/watch?v=LE7DCSn4hRY
 - title: Solve driving problems with JdeRobot
-  summary: Short exercises that each teach one idea. Set up Robotics Academy first.
+  summary: Short exercises that each teach you one idea. Set up Robotics Academy first, then come back and let it humble you, one lap at a time.
   tutorials:
   - title: Set up Robotics Academy
     url: https://jderobot.github.io/RoboticsAcademy/user_guide/
@@ -216,7 +216,7 @@ stages:
   project:
     slug: beat-your-own-lap-time
     title: Beat your own lap time
-    brief: Get a clean lap in the Visual Follow Line exercise. Then make it faster, and learn what each change really does.
+    brief: 'Get one clean lap in the Visual Follow Line exercise. Then make it faster, and learn what each change really does. Racing against yourself is great: one of you always wins.'
     goals:
     - The car completes three laps in a row without leaving the track
     - Your best lap is at least 20% faster than your first clean one
@@ -227,7 +227,7 @@ stages:
     - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
 - title: Build a real robot
-  summary: Start small with an Arduino, or follow a series all the way to a ROS 2 robot.
+  summary: Start small with an Arduino, or follow a series all the way to a ROS 2 robot. Either way, you'll soon own more jumper wires than socks.
   tutorials:
   - title: Build a fast line follower with PID
     url: https://www.youtube.com/watch?v=QoNkpnpvEqc
@@ -312,7 +312,7 @@ stages:
   project:
     slug: drive-exactly-one-metre
     title: Drive exactly one metre
-    brief: Robots guess how far they have gone by counting wheel turns. Find out how good that guess is on yours, then improve it.
+    brief: Your robot guesses how far it has gone by counting wheel turns, and it guesses with great confidence. Find out how wrong it is, then help it do better. All you're asking for is one metre.
     goals:
     - Told to drive 1 m, the robot stops within 2 cm, five times in a row
     - Told to turn a full circle, it ends within 5 degrees
@@ -324,7 +324,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLK0b4e05LnzZFFnkMvb3O8zilh0J8VckB
     - https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/
 - title: Make it navigate
-  summary: Mapping, localisation and planning with ready-made packages.
+  summary: Mapping, localisation and planning with ready-made packages. Somebody else did the hard part. Say thank you, and use it.
   tutorials:
   - title: A robot that maps a room by itself
     url: https://www.youtube.com/watch?v=xqjVTE7QvOg
@@ -401,7 +401,7 @@ stages:
   project:
     slug: a-tour-guide
     title: A tour guide
-    brief: Map a simulated house, name four places on the map, and send the robot round them.
+    brief: Hire your robot as a tour guide. Map a simulated house, name four places on the map, and send the robot round them. Tips are welcome, but it has no pockets.
     goals:
     - You make the map by driving the robot yourself
     - It visits four named places in order and says where it is at each one

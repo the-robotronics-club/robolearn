@@ -1,19 +1,34 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, FastAPI, HTTPException
-from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from contextlib import asynccontextmanager
 
-from .api import auth, learn, manage, suggestions
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+
+from . import chores
+from .api import auth, community, learn, manage, suggestions
 from .catalog import CatalogError
 from .config import settings
+from .pages import with_preview
 
-app = FastAPI(title=settings.site_name, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    stop = chores.start() if settings.chores else None
+    yield
+    if stop:
+        stop.set()
+
+
+app = FastAPI(
+    title=settings.site_name, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=lifespan,
+)
 
 MAX_BODY = 1_000_000  # bytes; the longest path is about 30,000
 
 api = APIRouter(prefix="/api")
-for module in (auth, learn, manage, suggestions):
+for module in (auth, community, learn, manage, suggestions):
     api.include_router(module.router)
 
 
@@ -47,7 +62,7 @@ async def guard(request, call_next):
 
 
 @app.get("/{path:path}", include_in_schema=False)
-def frontend(path: str):
+def frontend(path: str, request: Request):
     """Serve the built frontend; unknown paths get index.html so client-side routes work."""
     root = settings.frontend_dist.resolve()
     target = (root / path).resolve()
@@ -56,4 +71,6 @@ def frontend(path: str):
     index = root / "index.html"
     if not index.exists():
         raise HTTPException(404, "The frontend has not been built; run 'make build'")
-    return FileResponse(index, headers={"Cache-Control": "no-cache"})
+    site = f"{request.url.scheme}://{request.url.netloc}"
+    page = with_preview(index.read_text(encoding="utf-8"), path, site)
+    return HTMLResponse(page, headers={"Cache-Control": "no-cache"})

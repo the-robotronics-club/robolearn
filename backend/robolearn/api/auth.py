@@ -9,10 +9,10 @@ from sqlalchemy.exc import IntegrityError
 
 from ..config import settings
 from ..db import utcnow
-from ..deps import COOKIE, DB, MaybeUser
+from ..deps import COOKIE, DB, CurrentUser, MaybeUser
 from ..limits import GUESSES, GUESSES_IN_ALL, SIGN_UPS
-from ..models import AuthSession, User
-from ..schemas import LoginIn, RegisterIn
+from ..models import AuthSession, PasswordReset, User
+from ..schemas import LoginIn, PasswordIn, RegisterIn, ResetIn
 from ..security import DUMMY_HASH, hash_password, hash_token, new_token, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -45,7 +45,7 @@ def register(body: RegisterIn, db: DB, request: Request, response: Response):
     try:
         db.flush()
     except IntegrityError:
-        raise HTTPException(409, "That username is taken") from None
+        raise HTTPException(409, "Somebody got to that username first. Try another one.") from None
     return _start_session(db, request, response, user)
 
 
@@ -57,7 +57,7 @@ def login(body: LoginIn, db: DB, request: Request, response: Response):
     user = db.scalar(select(User).where(User.username_key == name))
     valid = verify_password(body.password, user.password_hash if user else DUMMY_HASH)
     if not user or not valid or not user.is_active:
-        raise HTTPException(401, "Wrong username or password")
+        raise HTTPException(401, "Wrong username or password. We can't say which, so check them both.")
     GUESSES.give_back((address, name))
     GUESSES_IN_ALL.give_back(address)
     return _start_session(db, request, response, user)
@@ -69,6 +69,36 @@ def logout(db: DB, response: Response, session: Annotated[str | None, Cookie()] 
         db.execute(delete(AuthSession).where(AuthSession.token_hash == hash_token(session)))
         db.commit()
     response.delete_cookie(COOKIE, path="/")
+
+
+@router.post("/password", status_code=204)
+def change_password(body: PasswordIn, db: DB, user: CurrentUser, request: Request, session: Annotated[str, Cookie()]):
+    """Signs out every other device, in case somebody else knew the old password."""
+    guess = (request.client.host, user.username_key)
+    GUESSES.use(guess)
+    if not verify_password(body.current, user.password_hash):
+        raise HTTPException(422, "The current password is not right")
+    GUESSES.give_back(guess)
+    user.password_hash = hash_password(body.password)
+    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id, AuthSession.token_hash != hash_token(session)))
+    db.execute(delete(PasswordReset).where(PasswordReset.user_id == user.id))
+    db.commit()
+
+
+@router.post("/reset")
+def reset_password(body: ResetIn, db: DB, request: Request, response: Response):
+    """Sets a new password with a link from an admin, and signs the person in. The link works once."""
+    address = request.client.host
+    GUESSES_IN_ALL.use(address)
+    reset = db.get(PasswordReset, hash_token(body.token))
+    if reset is None or reset.expires_at < utcnow() or not reset.user.is_active:
+        raise HTTPException(410, "This link has been used or is too old. Ask an admin of the club for a new one.")
+    GUESSES_IN_ALL.give_back(address)
+    user = reset.user
+    user.password_hash = hash_password(body.password)
+    db.execute(delete(PasswordReset).where(PasswordReset.user_id == user.id))
+    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+    return _start_session(db, request, response, user)
 
 
 @router.get("/me")

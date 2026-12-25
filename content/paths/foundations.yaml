@@ -1,10 +1,10 @@
 slug: foundations
 title: Foundations
-summary: 'Linux, Python, a little maths, electronics and ROS 2: what the other paths expect you to know. Skip whatever you already do.'
+summary: 'The vegetables before the dessert: Linux, Python, a little maths, electronics and ROS 2. Every other path assumes that you finished them. Already know something? Skip it, we won''t tell.'
 position: 1
 stages:
 - title: Computer basics
-  summary: Robots run Linux. You need to be comfortable in a terminal.
+  summary: Robots run Linux. So you and the terminal, that black window full of text, are about to become friends.
   tutorials:
   - title: Linux Command Line for Beginners
     url: https://www.youtube.com/watch?v=16d2lHc0Pe8
@@ -53,7 +53,7 @@ stages:
   project:
     slug: set-up-any-computer-with-one-command
     title: Set up any computer with one command
-    brief: Write a shell script that prepares a fresh Linux machine the way you like it, and keep it on GitHub.
+    brief: One day you'll break your Linux installation. Everyone does. Write a shell script that sets up a fresh machine the way you like it, and keep it on GitHub. Future you will want to hug you.
     goals:
     - One command installs your tools and creates your folders
     - Running it twice does no harm
@@ -65,7 +65,7 @@ stages:
     - https://www.youtube.com/watch?v=mAFoROnOfHs
     - https://learngitbranching.js.org/
 - title: Programming
-  summary: Start with Python. Learn C++ once you want speed or work with existing robot code.
+  summary: Start with Python, which is friendly. Learn C++ once you want speed or have to work with existing robot code. It's less friendly, but it means well.
   tutorials:
   - title: Python Fundamentals for Robotics
     url: https://www.youtube.com/playlist?list=PLNWNEEf8BvG7DXAtbYTQ_DtUwxWSIgFxD
@@ -137,7 +137,7 @@ stages:
   project:
     slug: read-a-robot-s-diary
     title: Read a robot's diary
-    brief: A robot wrote down the time and its x and y position ten times a second. Find out what it did. Make the file yourself first, for example from a circle with a little noise added.
+    brief: Don't worry, the robot said you could. Ten times a second it wrote down the time and its x and y position. Find out what it did all day. Make the file yourself first, for example from a circle with a little noise added.
     goals:
     - Your program prints the total distance and the top speed
     - It draws the path, with start and finish marked
@@ -150,7 +150,7 @@ stages:
     - https://docs.python.org/3/tutorial/
     - https://www.learncpp.com/
 - title: Maths for robots
-  summary: How to describe where things are and which way they face.
+  summary: How to say where things are and which way they face. “Over there, sort of left” doesn't compile.
   tutorials:
   - title: Essence of linear algebra
     url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
@@ -201,7 +201,7 @@ stages:
   project:
     slug: a-robot-arm-on-your-screen
     title: A robot arm on your screen
-    brief: 'Draw an arm with two joints. Change the angles and it moves. Then do it backwards: click somewhere and the hand goes there.'
+    brief: 'Draw an arm with two joints. Change the angles and it moves. Easy. Now do it backwards: you click somewhere and the hand goes there. That''s where the maths you once slept through comes back for you.'
     goals:
     - Two sliders move the two joints
     - The hand position you calculate matches the drawing
@@ -214,7 +214,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
     - https://robotacademy.net.au/
 - title: Electronics and Arduino
-  summary: Connect sensors and motors to a small computer. You can start in a simulator, without buying anything.
+  summary: Connect sensors and motors to a small computer. You can start in a simulator, where nothing you do can release the magic smoke.
   tutorials:
   - title: Voltage, current, resistance and Ohm's law
     url: https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all
@@ -302,7 +302,7 @@ stages:
   project:
     slug: a-parking-sensor
     title: A parking sensor
-    brief: Cars beep faster as they get closer to a wall. Build that with an Arduino, an ultrasonic distance sensor and a buzzer.
+    brief: Cars beep faster as they get closer to a wall, a bit like a nervous passenger. Build that with an Arduino, an ultrasonic distance sensor and a buzzer. Your roommates will love the buzzer.
     goals:
     - It prints the distance in centimetres, right to within 1 cm of a ruler
     - The beeps get faster as something comes closer, and turn into one long tone below 10 cm
@@ -315,7 +315,7 @@ stages:
     - https://docs.wokwi.com/
     - https://www.youtube.com/watch?v=6WReFkfrUIk
 - title: Control and estimation
-  summary: Making a robot do what you asked, and working out what it is really doing.
+  summary: How to make a robot do what you asked, and find out what it's really doing instead.
   tutorials:
   - title: Understanding PID Control
     url: https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
@@ -356,7 +356,7 @@ stages:
   project:
     slug: hold-a-room-at-21-degrees
     title: Hold a room at 21 degrees
-    brief: Simulate a cold room with a heater and a cheap thermometer that is often a degree wrong. Keep the temperature steady.
+    brief: You're cold. You have a heater, and a cheap thermometer that's often a degree wrong. Simulate the room and keep it steady at 21 degrees. If only somebody would do this for your hostel.
     goals:
     - A PID controller brings the room from 10 to 21 degrees with less than one degree of overshoot
     - It recovers after someone opens the window
@@ -369,7 +369,7 @@ stages:
     - https://kalmanfilter.net/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr
 - title: ROS 2
-  summary: The common software layer for robots. Nearly every other path uses it.
+  summary: The common language that robots gossip in. Nearly every other path uses it, so you'll be seeing a lot of each other.
   tutorials:
   - title: Getting Ready to Build Robots with ROS!
     url: https://www.youtube.com/playlist?list=PLunhqkrRNRhYYCaSTVP-qJnyUPkTxJnBt
@@ -455,7 +455,7 @@ stages:
   project:
     slug: teach-a-turtle-to-draw
     title: Teach a turtle to draw
-    brief: Turtlesim is the small practice robot that comes with ROS 2. Write a node that makes it draw a five-pointed star.
+    brief: Turtlesim is the small practice robot that comes with ROS 2. It's a turtle, it's patient, and it has never drawn a star before. Write a node that makes it draw one with five points.
     goals:
     - The turtle uses its own position to decide when to turn, instead of a timer
     - The size of the star is a parameter

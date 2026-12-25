@@ -1,10 +1,10 @@
 slug: drones
 title: Drones
-summary: Learn how a drone flies, fly one in Webots, program missions with JdeRobot and The Construct, then move on to PX4, ArduPilot and vision.
+summary: You want to make things fly. Good choice. You'll learn what keeps a drone up, crash a few in Webots where it costs nothing, fly missions with JdeRobot and The Construct, then move on to PX4, ArduPilot and vision.
 position: 0
 stages:
 - title: How a drone flies
-  summary: Enough physics and control to understand what your code will be doing.
+  summary: Just enough physics and control to know what your code is about to do to an innocent drone.
   tutorials:
   - title: 'Drones: the complete flight dynamics'
     url: https://www.youtube.com/watch?v=C0KBu2ihp-s
@@ -48,7 +48,7 @@ stages:
   project:
     slug: hover-a-drone-in-50-lines-of-python
     title: Hover a drone in 50 lines of Python
-    brief: Simulate a drone that can only go up and down. Thrust minus weight changes its speed, and its speed changes its height. Then write the controller that picks the thrust.
+    brief: 'Your drone lives in a very simple world: up and down, nothing else. Thrust minus weight changes its speed, and its speed changes its height. Simulate that, then write the controller that picks the thrust.'
     goals:
     - From the ground, it climbs to 10 m and settles within 10 cm
     - It never goes higher than 11 m on the way
@@ -59,7 +59,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
 - title: Fly your first drone in Webots
-  summary: Webots is a free simulator for Windows, macOS and Linux. It ships with a DJI Mavic 2 Pro and a Crazyflie that you can fly straight away.
+  summary: Webots is a free simulator for Windows, macOS and Linux. It comes with a DJI Mavic 2 Pro and a Crazyflie, so you can fly today and crash as often as you like without buying a single propeller.
   tutorials:
   - title: Install Webots
     url: https://cyberbotics.com/doc/guide/installation-procedure
@@ -107,7 +107,7 @@ stages:
   project:
     slug: fly-a-square-and-land
     title: Fly a square and land
-    brief: Turn the Mavic that comes with Webots into a drone that takes off, flies a square and lands, without anyone touching the keyboard.
+    brief: Take the Mavic that comes with Webots and make it take off, fly a square and land by itself. You sit there with your hands off the keyboard, looking important.
     goals:
     - It takes off and climbs to 10 m by itself
     - It passes within 2 m of all four corners of a 20 m square
@@ -119,7 +119,7 @@ stages:
     - https://cyberbotics.com/doc/guide/tutorial-1-your-first-simulation-in-webots
     - https://www.youtube.com/watch?v=vXC9_T7ekWE
 - title: Connect Webots to ROS 2
-  summary: ROS 2 is the software most robots run on. These show how to drive a Webots robot from it.
+  summary: ROS 2 is the software most robots run on. Here you'll drive a Webots robot from it, which is a big step towards sounding clever at robotics meetings.
   tutorials:
   - title: How to use Webots with ROS 2
     url: https://www.youtube.com/watch?v=ZJ-YlVE3CBw
@@ -163,7 +163,7 @@ stages:
   project:
     slug: send-the-mavic-on-a-round-trip-from-ros-2
     title: Send the Mavic on a round trip from ROS 2
-    brief: Replace the keyboard with your own ROS 2 node. It reads the drone's GPS and publishes velocity commands.
+    brief: Fire the keyboard. Its replacement is your own ROS 2 node, which reads the drone's GPS and publishes velocity commands. It never gets tired and never presses the wrong key.
     goals:
     - One launch file starts Webots and your node
     - The drone climbs, flies 20 m away, turns round and comes back
@@ -175,7 +175,7 @@ stages:
     - https://github.com/cyberbotics/webots_ros2/wiki/Example-Mavic-2-Pro
     - https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Webots/Simulation-Webots.html
 - title: Program drones with JdeRobot
-  summary: Robotics Academy gives you a simulated drone, a code editor in your browser and a problem to solve. It is free and runs on your own computer with Docker.
+  summary: Robotics Academy hands you a simulated drone, a code editor in your browser and a problem. It's free and runs on your own computer with Docker. The problem is yours to keep.
   tutorials:
   - title: Set up Robotics Academy
     url: https://jderobot.github.io/RoboticsAcademy/user_guide/
@@ -259,7 +259,7 @@ stages:
   project:
     slug: draw-your-initial-in-the-sky
     title: Draw your initial in the sky
-    brief: Open the Position Control exercise and, once you have solved it, make the drone trace the first letter of your name.
+    brief: 'Open the Position Control exercise and solve it. Then do what anyone with a drone and a little power would do: write the first letter of your name in the sky.'
     goals:
     - Your letter is a list of points, separate from the code that flies them
     - The drone passes within half a metre of every point
@@ -270,7 +270,7 @@ stages:
     - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/position_control
     - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/drone_gymkhana
 - title: Drones and ROS with The Construct
-  summary: Video lessons and online courses with a ready-made ROS computer in the browser.
+  summary: Video lessons and online courses with a ready-made ROS computer in the browser. You skip the part where installing things takes your whole weekend.
   tutorials:
   - title: ROS 2 Drones, episode 1
     url: https://www.youtube.com/watch?v=gbJyFI-wvvU
@@ -306,7 +306,7 @@ stages:
   project:
     slug: build-a-world-worth-flying-in
     title: Build a world worth flying in
-    brief: 'Make your own Gazebo world for the simulated drone: a yard, a warehouse, a race course, whatever you like.'
+    brief: 'Your simulated drone is bored of the default world. Make it a new one in Gazebo: a yard, a warehouse, a race course, or your hostel corridor if you''re brave.'
     goals:
     - It has at least five obstacles, two of them close enough to fly between
     - The drone takes off, flies between them and lands without touching anything
@@ -318,7 +318,7 @@ stages:
     - https://www.youtube.com/watch?v=gbJyFI-wvvU
     - https://www.youtube.com/watch?v=DsjJtC8QTQY
 - title: 'PX4: real autopilot software'
-  summary: PX4 runs on real drones. You can run exactly the same software against a simulated one in Gazebo.
+  summary: PX4 runs on real drones. You can fly exactly the same software against a simulated one in Gazebo, where gravity is just as strict but the repairs are free.
   tutorials:
   - title: 'PX4 vs ArduPilot: which should a beginner choose?'
     url: https://www.youtube.com/watch?v=Mi0c0HTc7lE
@@ -406,7 +406,7 @@ stages:
   project:
     slug: survey-a-field
     title: Survey a field
-    brief: Write a Python script that makes a simulated PX4 drone fly up and down over a field in parallel lines, as if it were photographing crops.
+    brief: Congratulations, you're a farmer now. Write a Python script that makes a simulated PX4 drone fly up and down over your field in parallel lines, as if it were photographing the crops.
     goals:
     - It covers a field of 100 by 50 m with lines 10 m apart
     - The size of the field and the gap between lines are numbers at the top of the script
@@ -418,7 +418,7 @@ stages:
     - https://www.youtube.com/watch?v=B33fBQLwW3g
     - https://docs.px4.io/main/en/sim_gazebo_gz/
 - title: 'ArduPilot: the other big autopilot'
-  summary: Another free autopilot for real drones. It works with both Gazebo and Webots.
+  summary: The other famous free autopilot for real drones. It works with both Gazebo and Webots, and its fans will happily tell you why it's better than PX4. PX4's fans will do the same.
   tutorials:
   - title: Drone Software Development Tutorials
     url: https://www.youtube.com/playlist?list=PLy9nLDKxDN683GqAiJ4IVLquYBod_2oA6
@@ -468,7 +468,7 @@ stages:
   project:
     slug: write-your-own-flight-recorder
     title: Write your own flight recorder
-    brief: Connect to the ArduPilot simulator from Python, fly a short trip and record what happened.
+    brief: When a flight goes wrong, everybody has a theory. You'll have data. Connect to the ArduPilot simulator from Python, fly a short trip and record what happened.
     goals:
     - Your script arms the drone, takes off, visits three points and returns
     - Height, speed and battery go into a CSV file once a second
@@ -479,7 +479,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLy9nLDKxDN68cwdt5EznyAul6R8mUSNou
     - https://ardupilot.org/dev/docs/SITL-setup-landingpage.html
 - title: Give the drone eyes
-  summary: Use the camera to follow, recognise and land.
+  summary: So far your drone has been flying with its eyes shut. Give it a camera, and teach it to follow, recognise and land.
   tutorials:
   - title: Learn drone programming with Python
     url: https://www.youtube.com/watch?v=k-yDYgc8AmU
@@ -515,7 +515,7 @@ stages:
   project:
     slug: keep-a-marker-in-the-middle
     title: Keep a marker in the middle
-    brief: Print an ArUco marker, hold it in front of a webcam and have your program say which way a drone should move to centre it.
+    brief: Print an ArUco marker, hold it in front of your webcam, and have your program say which way a drone should move to centre it. For once, waving a piece of paper at a computer counts as work.
     goals:
     - The marker is found and outlined in live video
     - The commands get smaller as it nears the middle, and reach zero when it is there
@@ -528,7 +528,7 @@ stages:
     - https://www.youtube.com/watch?v=k-yDYgc8AmU
     - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/visual_lander
 - title: Fly without GPS
-  summary: Indoors or underground, the drone has to work out its own position.
+  summary: Indoors and underground there's no GPS to ask for directions. Your drone has to work out where it is by itself, like you on your first day on campus.
   tutorials:
   - title: 'MIT 16.485: Visual Navigation for Autonomous Vehicles'
     url: https://vnav.mit.edu/
@@ -567,7 +567,7 @@ stages:
   project:
     slug: measure-the-drift
     title: Measure the drift
-    brief: Run OpenVINS on recorded flights from the EuRoC dataset and find out how far its position wanders from the truth.
+    brief: Your drone is sure it knows where it is. It's a little bit wrong. Run OpenVINS on recorded flights from the EuRoC dataset and find out how far its position wanders from the truth.
     goals:
     - It runs from start to finish on one easy and one difficult flight
     - You plot the estimated path on top of the true one
@@ -579,7 +579,7 @@ stages:
     - https://www.youtube.com/watch?v=rBT5O5TEOV4
     - https://vnav.mit.edu/
 - title: Build a real one
-  summary: When you are ready for hardware. Take the propellers off for every bench test.
+  summary: 'Ready for hardware? Lovely. Take the propellers off for every bench test. That one isn''t a joke: you''ll want all ten fingers for the next project.'
   tutorials:
   - title: Build & Fly Your First Drone
     url: https://www.youtube.com/playlist?list=PLRkbz9iyd71M
@@ -609,7 +609,7 @@ stages:
   project:
     slug: a-hover-you-can-trust
     title: A hover you can trust
-    brief: Get your drone to hover calmly outdoors, and prove that it was ready before it left the ground.
+    brief: Get your drone to hover calmly outdoors, and prove that it was ready before it left the ground. “It was fine yesterday” doesn't count as proof.
     goals:
     - You have a written checklist of at least ten items, and you use it before every flight
     - With the propellers off, every motor spins the right way and stops when you disarm

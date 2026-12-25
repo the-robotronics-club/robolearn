@@ -1,10 +1,10 @@
 slug: navigation
 title: Autonomous navigation
-summary: 'The algorithms underneath: where am I, what is around me, and how do I get there?'
+summary: Where am I, what's around me, and how do I get there? Your robot asks all three, and so did you in your first week. These are the algorithms that answer them.
 position: 5
 stages:
 - title: The big picture
-  summary: Start here for a map of the subject.
+  summary: Start here for a map of the subject. It's a path about maps, so of course it starts with one.
   tutorials:
   - title: Autonomous Navigation
     url: https://www.youtube.com/playlist?list=PLn8PRpmsu08rLRGrnF-S6TyGrmcA2X7kg
@@ -34,7 +34,7 @@ stages:
   project:
     slug: build-a-world-to-get-lost-in
     title: Build a world to get lost in
-    brief: Write a small two-dimensional world in Python with walls and one robot. You will use it for the rest of this path.
+    brief: Write a small flat world in Python with walls and one robot. You make the rules, so enjoy the power. You'll use this world for the rest of the path, so be nice to it.
     goals:
     - The walls come from a text file, so making a new map is easy
     - The robot can drive and turn, and every move goes slightly wrong at random
@@ -46,7 +46,7 @@ stages:
     - https://atsushisakai.github.io/PythonRobotics/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08rLRGrnF-S6TyGrmcA2X7kg
 - title: Where am I?
-  summary: Localisation and sensor fusion.
+  summary: 'Localisation and sensor fusion: how your robot combines several unreliable opinions into one good guess.'
   tutorials:
   - title: Kalman filters, visually explained
     url: https://www.youtube.com/watch?v=IFeCIbljreY
@@ -125,7 +125,7 @@ stages:
   project:
     slug: find-yourself
     title: Find yourself
-    brief: Drop the robot somewhere in your world without telling it where. Let it work that out with a particle filter.
+    brief: Drop your robot somewhere in your world and don't tell it where. It will make a thousand guesses, throw out the silly ones, and work it out with a particle filter. Try not to give it hints.
     goals:
     - It starts with 1,000 guesses spread over the whole map
     - As it drives, the guesses gather round the real robot
@@ -137,7 +137,7 @@ stages:
     - https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/montecarlo_laser_loc/
     - https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
 - title: What is around me?
-  summary: Mapping and SLAM.
+  summary: 'Mapping and SLAM: drawing the map while finding yourself on it. Yes, both at once. Yes, it sounds impossible.'
   tutorials:
   - title: Occupancy grids in 5 minutes
     url: https://www.youtube.com/watch?v=8ckhPViqneg
@@ -223,7 +223,7 @@ stages:
   project:
     slug: draw-the-map-as-you-go
     title: Draw the map as you go
-    brief: Now give the robot a blank map and let it fill in the walls from its own measurements.
+    brief: Take the map away. Now your robot gets a blank page, and fills in the walls from its own measurements. It's an explorer now. Buy it a small hat.
     goals:
     - With its true position known, the map it draws matches your text file
     - Each square holds a probability, so one bad reading does not leave a false wall
@@ -235,7 +235,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLgnQpQtFTOGSeTU35ojkOdsscnenP2Cqx
     - https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_
 - title: How do I get there?
-  summary: Path and motion planning.
+  summary: Path and motion planning. The shortest way isn't always the best one, as anyone who has tried a shortcut in the hills will tell you.
   tutorials:
   - title: Watch path finding work
     url: https://qiao.github.io/PathFinding.js/visual/
@@ -347,7 +347,7 @@ stages:
   project:
     slug: get-there
     title: Get there
-    brief: Plan a route through your world with A* and have the robot follow it to the goal.
+    brief: Plan a route through your world with A* and have your robot follow it to the goal. No “recalculating”. Well, maybe a little.
     goals:
     - It finds the shortest route, and says so when there is none
     - The robot reaches the goal in spite of its errors

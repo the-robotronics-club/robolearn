@@ -27,7 +27,7 @@ class Limit:
                 used.popleft()
             if len(used) >= self.times:
                 wait = int(used[0] + self.seconds - now) // 60 + 1
-                raise HTTPException(429, f"Too many attempts. Try again in {wait} min.", {"Retry-After": str(wait * 60)})
+                raise HTTPException(429, f"Easy there, that was a lot of attempts. Try again in {wait} min.", {"Retry-After": str(wait * 60)})
             used.append(now)
 
     def give_back(self, key: Hashable) -> None:
@@ -47,4 +47,5 @@ class Limit:
 GUESSES = Limit(10, minutes=15)  # wrong passwords for one account from one address
 GUESSES_IN_ALL = Limit(100, minutes=15)  # wrong passwords from one address
 SIGN_UPS = Limit(100, minutes=60)  # new accounts from one address
+POSTS = Limit(20, minutes=60)  # questions, answers and gallery entries by one person
 SUGGESTIONS = Limit(30, minutes=60)  # suggestions and reports from one address

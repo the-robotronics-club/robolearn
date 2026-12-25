@@ -1,10 +1,10 @@
 slug: legged
 title: Legged robots and humanoids
-summary: Balance, walking, and teaching a robot to move by trial and error in simulation.
+summary: Walking feels easy until you have to explain it to a robot. You'll do balance, first steps, and a lot of falling over in simulation, where nobody gets hurt.
 position: 6
 stages:
 - title: Why walking is hard
-  summary: Balance and the simple models behind it.
+  summary: Balance, and the simple models behind it. You've been doing this since you were one. Now find out how.
   tutorials:
   - title: Walking robot pattern generation
     url: https://www.youtube.com/watch?v=axK-YVEGReo
@@ -66,7 +66,7 @@ stages:
   project:
     slug: keep-a-stick-from-falling
     title: Keep a stick from falling
-    brief: Balance a stick on a cart that can only move left and right. A robot standing on two legs has the same problem.
+    brief: Balance a stick on a cart that can only move left and right. You did this with a broom once, admit it. A robot standing on two legs has exactly the same problem.
     goals:
     - You simulate the cart and stick, and without control the stick falls
     - Your controller keeps it upright for a minute, starting 10 degrees off
@@ -79,7 +79,7 @@ stages:
     - https://www.youtube.com/watch?v=axK-YVEGReo
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
 - title: Take the first steps in simulation
-  summary: Get a legged robot moving with ordinary code before you train one.
+  summary: Get a legged robot moving with ordinary code before you train one. Walk before you run, and stand before you walk.
   tutorials:
   - title: Quadruped robot basics
     url: https://www.youtube.com/watch?v=O_2swSMecB4
@@ -125,7 +125,7 @@ stages:
   project:
     slug: teach-a-leg-to-step
     title: Teach a leg to step
-    brief: 'Make a leg with two joints move its foot round a step: flat along the ground, then up and forward.'
+    brief: 'Make a leg with two joints move its foot round a step: flat along the ground, then up and forward. Do it with your own leg first. Nobody is watching.'
     goals:
     - You choose the path of the foot, and your code finds the joint angles
     - The foot stays level while it is on the ground
@@ -138,7 +138,7 @@ stages:
     - https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb
     - https://github.com/cyberbotics/webots/tree/released/projects/robots/boston_dynamics/spot
 - title: Learn by trial and error
-  summary: Reinforcement learning, the way most legged robots learn to walk today.
+  summary: 'Reinforcement learning, the way most legged robots learn to walk today: fall over, get no biscuit, try again, a million times.'
   tutorials:
   - title: Reinforcement learning meets control theory
     url: https://www.youtube.com/watch?v=0MNVhXEX9to
@@ -189,7 +189,7 @@ stages:
   project:
     slug: teach-a-hopper-to-hop
     title: Teach a hopper to hop
-    brief: Train a one-legged robot to move forward, using the Hopper world from Gymnasium.
+    brief: It has one leg, no plan and endless optimism. Train it to move forward, using the Hopper world from Gymnasium.
     goals:
     - You first solve a small problem, such as Pendulum, to check that your setup learns
     - The hopper moves forward without falling for ten seconds
@@ -202,7 +202,7 @@ stages:
     - https://spinningup.openai.com/en/latest/
     - https://www.youtube.com/watch?v=kGish1q_WC8
 - title: Train a robot dog
-  summary: Isaac Lab trains thousands of simulated robots at once. It needs an NVIDIA graphics card.
+  summary: Isaac Lab trains thousands of simulated robots at once. It needs an NVIDIA graphics card, so be extra nice to your friend with the gaming laptop.
   tutorials:
   - title: Isaac Sim in under half an hour
     url: https://www.youtube.com/watch?v=SjVqOqEXXrY
@@ -258,7 +258,7 @@ stages:
   project:
     slug: from-flat-floor-to-rough-ground
     title: From flat floor to rough ground
-    brief: Train a simulated robot dog on a flat floor, then find out what it takes to cross uneven ground.
+    brief: Train a simulated robot dog on a flat floor. Then take it for a walk on uneven ground, and find out what it takes to stop it from falling on its nose. No need to bring a bag.
     goals:
     - On the flat, it follows commands to walk forward, sideways and turn
     - You put that same policy on rough ground and count how often it falls
@@ -270,7 +270,7 @@ stages:
     - https://www.youtube.com/watch?v=z62oU4hM1xM
     - https://github.com/google-deepmind/mujoco_playground
 - title: Real legged robots
-  summary: Build a small one, or program one you can buy.
+  summary: Build a small one, or program one you can buy. Check the price before you fall in love.
   tutorials:
   - title: Arduino robot dog, from first sketch to walking
     url: https://www.youtube.com/watch?v=6iZg_NbQ3vc
@@ -360,7 +360,7 @@ stages:
   project:
     slug: stand-up-and-say-hello
     title: Stand up and say hello
-    brief: 'Teach a legged robot a routine of your own: stand up, sit down, wave a leg, and one movement that did not come with it. Use a real robot or a simulated one.'
+    brief: 'Teach your legged robot a routine of its own: stand up, sit down, wave a leg, and one movement that didn''t come with it. Use a real robot or a simulated one. Both are good dogs.'
     goals:
     - It moves smoothly from pose to pose, with no sudden jumps
     - It runs through the routine five times without falling

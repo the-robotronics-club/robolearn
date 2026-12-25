@@ -24,13 +24,13 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
   return (
     <form className="narrow panel" onSubmit={(e: FormEvent) => { e.preventDefault(); send.mutate(undefined); }}>
       <h1>{register ? "Create account" : "Sign in"}</h1>
-      <p>{state.why ?? "An account keeps your progress on every device. You can use the site without one."}</p>
+      <p>{state.why ?? "An account remembers your progress on every device, so you don’t have to. You can use the site without one too. We won’t sulk."}</p>
       <label className="field">
         Username
         <input {...field("username")} autoComplete="username" required autoFocus pattern={register ? "[A-Za-z0-9_\\-]{3,24}" : undefined} />
         {register && <small>3 to 24 letters, digits, hyphens or underscores</small>}
       </label>
-      {register && <label className="field">Name<input {...field("display_name")} autoComplete="name" maxLength={60} /><small>Optional. Instructors see it.</small></label>}
+      {register && <label className="field">Name<input {...field("display_name")} autoComplete="name" maxLength={60} /><small>Optional, but it’s what we’ll call you. Everyone sees it beside what you ask or share. Without it, they see your username.</small></label>}
       <label className="field">
         Password
         <input {...field("password")} type="password" required minLength={register ? 8 : undefined} autoComplete={register ? "new-password" : "current-password"} />
@@ -41,6 +41,7 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
       <p className="muted">
         {register ? <>Already have an account? <Link to="/login" state={state}>Sign in</Link></> : <>New here? <Link to="/register" state={state}>Create account</Link></>}
       </p>
+      {!register && <p className="muted">Forgotten your password? It happens to the best of us. Ask an admin of the club for a link to set a new one.</p>}
     </form>
   );
 }

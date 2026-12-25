@@ -86,15 +86,28 @@ class Playlist(Strict):
     videos: list[Video]
 
 
+Password = Annotated[str, StringConstraints(min_length=8, max_length=200)]
+
+
 class RegisterIn(Strict):
     username: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{3,24}$")]
-    password: Annotated[str, StringConstraints(min_length=8, max_length=200)]
+    password: Password
     display_name: _text(0, 60) = ""
 
 
 class LoginIn(Strict):
     username: str = Field(max_length=64)
     password: str = Field(max_length=200)
+
+
+class PasswordIn(Strict):
+    current: str = Field(max_length=200)
+    password: Password
+
+
+class ResetIn(Strict):
+    token: _text(1, 100)
+    password: Password
 
 
 class ProgressIn(Strict):
@@ -107,6 +120,23 @@ class ProgressIn(Strict):
 class HelpedIn(Strict):
     url: _text(1, 500)
     on: bool
+
+
+class BuildIn(Strict):
+    """Something a member built, by its address on Instructables, GitHub or another site in showcase.py."""
+
+    url: _text(1, 500)
+    title: _text(0, 200) = ""  # empty: the title of the page
+    project: _text(0, 150) = ""
+    note: _text(0, 300) = ""
+
+
+class AnswerIn(Strict):
+    body: _text(2, 2000)
+
+
+class QuestionIn(AnswerIn):
+    project: _text(1, 150)
 
 
 class SuggestionIn(Strict):

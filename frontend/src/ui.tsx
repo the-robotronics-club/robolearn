@@ -8,6 +8,9 @@ export function useTitle(title?: string) {
   }, [title]);
 }
 
+/** What we call someone: the first word of their name. */
+export const first = (user: { display_name: string }) => user.display_name.split(/\s+/)[0];
+
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const KINDS: Record<Kind, string> = { video: "Video", playlist: "Playlist", course: "Course", guide: "Guide", exercise: "Exercise", book: "Book" };
 export const COSTS: Record<Cost, string> = { free: "Free", signup: "Free with sign-up", trial: "First unit free", paid: "Paid" };
@@ -24,7 +27,7 @@ export function Load<T>({ query, children }: { query: UseQueryResult<T, ApiError
   if (query.error) {
     return <Notice kind="error">{query.error.message} <button className="link" onClick={() => query.refetch()}>Try again</button></Notice>;
   }
-  return <p className="muted loading">Loading…</p>;
+  return <p className="muted loading">Spinning up the motors…</p>;
 }
 
 export function Meter({ value, of, label }: { value: number; of: number; label: string }) {
@@ -34,6 +37,8 @@ export function Meter({ value, of, label }: { value: number; of: number; label: 
     </span>
   );
 }
+
+export const day = (at: string) => new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

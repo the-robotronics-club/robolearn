@@ -71,6 +71,7 @@ function Search({ library }: { library: Library }) {
   return (
     <>
       <h1>All tutorials</h1>
+      <p>All {entries.length} of them, in one big heap. Use the filters, or you’ll still be scrolling at your graduation.</p>
       <div className="filters">
         <label className="grow">Search<input type="search" value={get("q")} onChange={(e) => set("q", e.target.value)} placeholder="Webots, landing, PID…" /></label>
         {select("path", "Path", library.paths.map((p) => [p.slug, p.title]))}
@@ -82,7 +83,7 @@ function Search({ library }: { library: Library }) {
         <label className="check"><input type="checkbox" checked={!!get("top")} onChange={(e) => set("top", e.target.checked ? "1" : "")} />Most helpful first</label>
       </div>
       <p className="muted" role="status">
-        {plural(found.length, "result")}
+        {found.length ? plural(found.length, "result") : "Nothing matches. Even our robots are shrugging."}
         {params.size > 0 && <> <button className="link" onClick={() => setParams({}, { replace: true })}>Clear filters</button></>}
       </p>
       <ErrorText error={progress.error} />

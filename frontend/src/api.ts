@@ -20,6 +20,21 @@ export interface Person extends User { is_active: boolean; last_active: string |
 /** How many people each tutorial helped, and which ones helped you. */
 interface Helped { counts: Record<string, number>; mine: string[] }
 
+/** Something a member built, on another site. project is a tick key, or empty. */
+export interface Build {
+  id: number; url: string; site: string; title: string; author: string; image: string; project: string; note: string; by: string; at: string; mine: boolean;
+}
+
+/** by is null, and the text empty, once its author has taken a question back. */
+export interface Post { id: number; body: string; by: string | null; at: string; staff: boolean; mine: boolean }
+export interface Question extends Post { answers: Post[] }
+
+/** What the server did by itself. */
+interface Upkeep {
+  backup: { at: string; kept: number } | null;
+  links: { at: string; working: number; broken: number; unsure: { title: string; url: string; why: string }[] } | null;
+}
+
 /** What visitors sent in about one link. */
 export interface Suggestion { kind: "tutorial" | "problem"; url: string; path: string; messages: { note: string; by: string | null; at: string }[] }
 
@@ -52,7 +67,7 @@ export async function api<T>(path: string, init: { method?: string; json?: unkno
       body: init.json !== undefined ? JSON.stringify(init.json) : undefined,
     });
   } catch {
-    throw new ApiError(0, "Cannot reach the server. Check your connection and try again.");
+    throw new ApiError(0, "We can’t reach the server. Check your connection and try again. If that looks fine, it’s us, not you.");
   }
   if (response.status === 204) return undefined as T;
   const body = await response.json().catch(() => null);
@@ -63,6 +78,11 @@ export async function api<T>(path: string, init: { method?: string; json?: unkno
 export const useMe = () => useQuery<User | null, ApiError>({ queryKey: ["me"], queryFn: () => api("/auth/me") });
 export const usePeople = () => useQuery<Person[], ApiError>({ queryKey: ["people"], queryFn: () => api("/manage/people") });
 export const useSuggestions = (enabled = true) => useQuery<Suggestion[], ApiError>({ queryKey: ["suggestions"], queryFn: () => api("/manage/suggestions"), enabled });
+export const useBuilds = () => useQuery<{ sites: string[]; builds: Build[] }, ApiError>({ queryKey: ["builds"], queryFn: () => api("/builds") });
+export const useQuestions = (path: string) => useQuery<Record<string, Question[]>, ApiError>({ queryKey: ["questions", path], queryFn: () => api(`/questions?path=${path}`) });
+export const useMyQuestions = (enabled: boolean) => useQuery<{ id: number; project: string; body: string; at: string; answers: number }[], ApiError>({ queryKey: ["my-questions"], queryFn: () => api("/questions/mine"), enabled });
+export const useUnanswered = (enabled = true) => useQuery<{ id: number; project: string; body: string; at: string; by: string }[], ApiError>({ queryKey: ["unanswered"], queryFn: () => api("/manage/questions"), enabled });
+export const useUpkeep = () => useQuery<Upkeep, ApiError>({ queryKey: ["upkeep"], queryFn: () => api("/manage/upkeep") });
 export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
 
 /** A write that refreshes everything on screen afterwards. */

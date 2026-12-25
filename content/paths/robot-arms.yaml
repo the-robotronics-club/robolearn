@@ -1,10 +1,10 @@
 slug: robot-arms
 title: Robot arms
-summary: Work out where the hand is, plan a path for it, then pick something up.
+summary: Work out where the hand is, plan a path for it, then pick something up. You learned this as a baby. Your robot would like to see the maths.
 position: 3
 stages:
 - title: Where is the hand?
-  summary: 'Forward and inverse kinematics: turning joint angles into positions and back again.'
+  summary: 'Forward and inverse kinematics: turning joint angles into the position of the hand, and back again. The back again is where it gets interesting.'
   tutorials:
   - title: Forward kinematics of a two-joint arm
     url: https://www.youtube.com/watch?v=x9AR3diUw0A
@@ -99,7 +99,7 @@ stages:
   project:
     slug: check-your-maths-against-the-simulator
     title: Check your maths against the simulator
-    brief: Write your own function that turns the six joint angles of a real arm, such as a UR5e, into the position of its hand. Then see whether ROS agrees.
+    brief: Write your own function that turns the six joint angles of a real arm, such as a UR5e, into the position of its hand. Then ask ROS for a second opinion. One of you is right, and it could be you.
     goals:
     - For ten random sets of angles, you and ROS agree to within 1 mm
     - Your own inverse kinematics finds angles for ten positions that can be reached
@@ -111,7 +111,7 @@ stages:
     - https://www.youtube.com/watch?v=oMwpsOjmWRM
     - https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
 - title: Move it with MoveIt 2
-  summary: The motion planner used on most ROS arms.
+  summary: The motion planner used on most ROS arms. You say where, it works out how, and nobody loses a lamp.
   tutorials:
   - title: MoveIt 2 crash course
     url: https://www.youtube.com/watch?v=-xDyxxRiW7M
@@ -186,7 +186,7 @@ stages:
   project:
     slug: round-the-pole
     title: Round the pole
-    brief: Put a pole between a simulated arm and its goal, and have MoveIt find a way round.
+    brief: Somebody left a pole between your simulated arm and its goal. How rude. Have MoveIt find a way round it.
     goals:
     - Your program adds the pole, then plans and runs a movement that misses it
     - 'Move the pole and run it again: the arm takes another route'
@@ -198,7 +198,7 @@ stages:
     - https://www.youtube.com/watch?v=-xDyxxRiW7M
     - https://www.youtube.com/watch?v=63zWAwmAKQI
 - title: Pick things up
-  summary: Put planning, grippers and cameras together.
+  summary: Now put planning, grippers and cameras together, and prepare to drop a lot of simulated things.
   tutorials:
   - title: Build an Arduino robot arm
     url: https://www.youtube.com/watch?v=_B3gWd3A_SI
@@ -263,7 +263,7 @@ stages:
   project:
     slug: sort-by-colour
     title: Sort by colour
-    brief: A camera looks down at a table of coloured blocks. The arm puts each colour in its own box.
+    brief: Your camera looks down at a table of coloured blocks. Your arm puts each colour in its own box. It's laundry day, but fun.
     goals:
     - It sorts six blocks of two colours, starting from places you did not plan for
     - It gets all six right, three times in a row
@@ -275,7 +275,7 @@ stages:
     - https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/pick_place
     - https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html
 - title: Go deeper
-  summary: 'Modern manipulation: cameras, contact and learning.'
+  summary: 'Modern manipulation: cameras, contact and learning. The part where you stop giving orders and start showing examples.'
   tutorials:
   - title: 'SO-101 beginner course: build and train an arm'
     url: https://www.youtube.com/watch?v=p6YIkDhPNyo
@@ -333,7 +333,7 @@ stages:
   project:
     slug: learn-from-examples
     title: Learn from examples
-    brief: Train a robot to do a simulated task by showing it recordings, using LeRobot and one of the ready-made datasets.
+    brief: Train a robot to do a simulated task by showing it recordings, using LeRobot and one of the ready-made datasets. It learns by watching others do the work. You may have a friend like that.
     goals:
     - You watch ten of the recordings and describe what a good one looks like
     - Your trained policy runs in the simulator and you count how often it succeeds in 50 tries

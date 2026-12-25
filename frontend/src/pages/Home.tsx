@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { itemsOf, nextUp, tutorialsOf, useLibrary, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
+import { itemsOf, nextUp, tutorialsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
 import { Player } from "../Tutorial";
-import { Cover, Load, PathMeter } from "../ui";
+import { Cover, Load, PathMeter, first as firstName } from "../ui";
 
 export default function Home() {
   return <Load query={useLibrary()}>{(library) => <Paths library={library} />}</Load>;
@@ -12,6 +12,7 @@ function Paths({ library }: { library: Library }) {
   const paths = library.paths.filter((p) => !p.shelf);
   const shelves = library.paths.filter((p) => p.shelf);
   const { done, list } = useProgress();
+  const user = useMe().data;
   const [playing, setPlaying] = useState(false);
   const [first, ...rest] = paths;
   if (!first) return <><h1>No paths yet</h1><p>Add one on the Manage page, or put a file in content/paths.</p></>;
@@ -23,11 +24,11 @@ function Paths({ library }: { library: Library }) {
     <>
       <section className="opening">
         <div>
-          <h1>Learn robotics from people who build robots</h1>
-          <p>Videos, courses and exercises from The Construct, JdeRobot, YouTube and the people behind the tools, in an order that makes sense, with something to build after every step. Most are free.</p>
+          <h1>Your robot won’t build itself. Yet.</h1>
+          <p>That’s where you come in{user && `, ${firstName(user)}`}. We’ve collected the best videos, courses and exercises from The Construct, JdeRobot, YouTube and the people behind the tools, and put them in an order that makes sense. You build something after every step. Most of it is free, so you’re running out of excuses.</p>
           <p className="actions">
             <Link className="button primary" to={`/paths/${first.slug}`}>Start with {first.title.toLowerCase()}</Link>
-            {rest[0] && <Link to={`/paths/${rest[0].slug}`}>New to all this? {rest[0].title}</Link>}
+            {rest[0] && <Link to={`/paths/${rest[0].slug}`}>Never done this before? Start with {rest[0].title}</Link>}
           </p>
         </div>
         {opener && (playing ? <Player id={youtubeId(opener)} title={opener.title} /> : (
@@ -39,11 +40,11 @@ function Paths({ library }: { library: Library }) {
       </section>
       {started.length > 0 && (
         <section>
-          <h2>Pick up where you left off</h2>
+          <h2>Welcome back{user ? `, ${firstName(user)}` : ""}. Now, where were we?</h2>
           <ul className="next">{started.slice(0, 3).map((p) => <Next key={p.slug} path={p} library={library} list={list} />)}</ul>
         </section>
       )}
-      <h2>Paths</h2>
+      <h2>So, what do you want to build?</h2>
       <ul className="paths">
         {paths.map((p) => (
           <li key={p.slug}>
@@ -89,7 +90,7 @@ function Next({ path, library, list }: { path: Path; library: Library; list: str
         <Link className="strong" to={`/paths/${path.slug}#${next.place}`} state={{ play: true }}>
           {next.project ? `Project: ${next.project.title}` : next.tutorial!.title}
         </Link>
-      ) : <span className="strong">All finished</span>}
+      ) : <span className="strong">All finished. Show-off.</span>}
       {at > 0 && <span>Video {at + 1} of {videos.length}: {videos[at].title}</span>}
       <PathMeter path={path} done={done} />
     </li>

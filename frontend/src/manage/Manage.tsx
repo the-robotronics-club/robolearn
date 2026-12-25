@@ -1,21 +1,24 @@
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { projectsOf, tutorialsOf, useLibrary, useSuggestions } from "../api";
-import { Load, useTitle } from "../ui";
+import { projectsOf, tutorialsOf, useLibrary, useSuggestions, useUnanswered, useUpkeep } from "../api";
+import { Load, day, plural, useTitle } from "../ui";
 import Editor from "./Editor";
 import People from "./People";
 import Suggestions from "./Suggestions";
+import Unanswered from "./Unanswered";
 
 export default function Manage() {
   useTitle("Manage");
   const waiting = useSuggestions().data?.length ?? 0;
+  const asked = useUnanswered().data?.length ?? 0;
   return (
     <>
-      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/suggestions">Suggestions{waiting > 0 && <span className="badge">{waiting}</span>}</NavLink><NavLink to="/manage/people">People</NavLink></nav>
+      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/suggestions">Suggestions{waiting > 0 && <span className="badge">{waiting}</span>}</NavLink><NavLink to="/manage/questions">Questions{asked > 0 && <span className="badge">{asked}</span>}</NavLink><NavLink to="/manage/people">People</NavLink></nav>
       <Routes>
         <Route index element={<PathList />} />
         <Route path="new" element={<Editor />} />
         <Route path="paths/:slug" element={<Editor />} />
         <Route path="suggestions" element={<Suggestions />} />
+        <Route path="questions" element={<Unanswered />} />
         <Route path="people" element={<People />} />
       </Routes>
     </>
@@ -41,7 +44,28 @@ const PathList = () => (
             </tbody>
           </table>
         </div>
+        <Upkeep />
       </>
     )}
   </Load>
 );
+
+/** What the site does by itself, so that somebody notices when it stops. */
+function Upkeep() {
+  const { data } = useUpkeep();
+  if (!data) return null;
+  const { backup, links } = data;
+  return (
+    <section>
+      <h2>Upkeep</h2>
+      <p>{backup ? <>Accounts, progress and posts were last backed up on {day(backup.at)}. {backup.kept === 1 ? "One copy is" : `${backup.kept} copies are`} kept.</> : "No backup yet. The first one is made a minute after the site starts."}</p>
+      <p>{links ? <>All links were last opened on {day(links.at)}: {links.working} working, {links.broken} broken. {links.broken > 0 && <Link to="/manage/suggestions">See the broken ones</Link>}</> : "The links have not been checked yet. This happens once a week, while the site is running."}</p>
+      {links && links.unsure.length > 0 && (
+        <details>
+          <summary>{plural(links.unsure.length, "page")} did not let the site check. Open them yourself now and then.</summary>
+          <ul>{links.unsure.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> <span className="muted">{x.why}</span></li>)}</ul>
+        </details>
+      )}
+    </section>
+  );
+}

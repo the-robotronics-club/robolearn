@@ -1,10 +1,10 @@
 slug: swarms
 title: Swarms and robot teams
-summary: 'Several robots sharing one job: drone swarms, fleets and the software that keeps them organised.'
+summary: It's like a group project, except that everyone does their share. Drone swarms, fleets, and the software that keeps them organised.
 position: 8
 stages:
 - title: Simple rules, group behaviour
-  summary: Birds and ants have no leader. Robots can work the same way.
+  summary: Birds and ants have no leader, no meetings and no group chat, and they get plenty done. Your robots can work the same way.
   tutorials:
   - title: Controlling robotic swarms
     url: https://www.youtube.com/watch?v=stzQNjtDg0g
@@ -52,7 +52,7 @@ stages:
   project:
     slug: a-flock-of-a-hundred
     title: A flock of a hundred
-    brief: 'Write a flock from the three rules: keep apart, line up, stay together. Use any language you like.'
+    brief: 'Write a flock of a hundred from three rules: keep apart, line up, stay together. That''s also good advice for a school trip. Use any language you like.'
     goals:
     - A hundred dots start at random and form groups by themselves
     - 'Put an obstacle in the way: the flock splits and joins up again'
@@ -64,7 +64,7 @@ stages:
     - https://www.youtube.com/watch?v=bqtqltqcQhw
     - https://ccl.northwestern.edu/netlogo/models/Flocking
 - title: Decide who does what
-  summary: Behaviour trees organise one robot's jobs. Learning lets a group work out its own plan.
+  summary: Behaviour trees organise one robot's jobs. Learning lets a group work out its own plan, which is more than most groups manage.
   tutorials:
   - title: Behaviour trees in 5 minutes
     url: https://www.youtube.com/watch?v=KeShMInMjro
@@ -107,7 +107,7 @@ stages:
   project:
     slug: share-out-the-jobs
     title: Share out the jobs
-    brief: Three robots, twelve deliveries on a grid. Let the robots bid for each job, and give it to the lowest bidder.
+    brief: You have three robots and twelve deliveries on a grid. Let the robots bid for each job, and give it to the lowest bidder. It's like bargaining at the market, except that the sellers do it for you.
     goals:
     - Every job is done exactly once
     - The total distance is clearly shorter than when jobs are given out at random
@@ -119,7 +119,7 @@ stages:
     - https://www.youtube.com/watch?v=abVLo_yTJ8s
     - https://www.youtube.com/watch?v=qgb0gyrpiGk
 - title: Plan paths that do not collide
-  summary: Ten robots, one warehouse, and nobody should have to reverse.
+  summary: Ten robots, one warehouse, and nobody should have to reverse. You've seen a mess queue. Do better.
   tutorials:
   - title: Multi-robot path planning
     url: https://www.youtube.com/watch?v=VJkFHIUHHXw
@@ -161,7 +161,7 @@ stages:
   project:
     slug: everybody-swap
     title: Everybody swap
-    brief: Eight robots stand round the edge of a grid. Each has to reach the opposite side, all at the same time, without a collision.
+    brief: Eight robots stand round the edge of a grid. Each has to reach the opposite side, all at the same time, without a collision. It's the corridor between two lectures, but organised.
     goals:
     - No two robots are ever in one square, and none swap places head-on
     - A separate piece of code checks this for you
@@ -173,7 +173,7 @@ stages:
     - https://github.com/atb033/multi_agent_path_planning
     - https://www.youtube.com/watch?v=VJkFHIUHHXw
 - title: Teams on the ground
-  summary: Several robots on one map.
+  summary: Several robots on one map, and every one of them thinks it has right of way.
   tutorials:
   - title: Set up identical robots in ROS 2
     url: https://www.youtube.com/watch?v=Hw0HY6fMARc
@@ -259,7 +259,7 @@ stages:
   project:
     slug: two-robots-one-doorway
     title: Two robots, one doorway
-    brief: Two simulated robots start in different rooms and have to change places through a door that only fits one.
+    brief: Two simulated robots start in different rooms and have to change places through a door that only fits one. “After you.” “No, after you.” You have to end this.
     goals:
     - Both run at once in ROS 2, and neither obeys the other's commands
     - They change places without touching, five times in a row
@@ -271,7 +271,7 @@ stages:
     - https://www.youtube.com/watch?v=cGUueuIAFgw
     - https://github.com/open-rmf/rmf_demos
 - title: Drone swarms
-  summary: More than one drone in the air.
+  summary: More than one drone in the air. Whatever could go wrong with one can now go wrong together, in formation.
   tutorials:
   - title: Drone Swarming with Ardupilot
     url: https://www.youtube.com/playlist?list=PLy9nLDKxDN6-34W07yZECzp_Yc2WmWIYH
@@ -363,7 +363,7 @@ stages:
   project:
     slug: three-drones-in-formation
     title: Three drones in formation
-    brief: Fly three simulated drones as a triangle. They move together, turn together and land together.
+    brief: Fly three simulated drones as a triangle. They move together, turn together and land together. Two of them can't blame the third, because you wrote all three.
     goals:
     - They hold a triangle with sides of 5 m while flying 50 m forward
     - The triangle makes a quarter turn and keeps its shape

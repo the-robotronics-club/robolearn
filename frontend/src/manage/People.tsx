@@ -1,17 +1,24 @@
-import { api, projectsOf, tutorialsOf, useAction, useLibrary, useMe, usePeople } from "../api";
-import { ErrorText, Load } from "../ui";
+import { useState } from "react";
+import { api, projectsOf, tutorialsOf, useAction, useLibrary, useMe, usePeople, type Person } from "../api";
+import { ErrorText, Load, Notice } from "../ui";
 
 export default function People() {
   const me = useMe();
   const library = useLibrary();
   const patch = useAction(({ username, ...json }: { username: string; role?: string; is_active?: boolean }) =>
     api(`/manage/people/${username}`, { method: "PATCH", json }));
+  const [link, setLink] = useState<{ name: string; url: string } | null>(null);
+  const reset = useAction(async ({ username, display_name }: Person) => {
+    const { token } = await api<{ token: string }>(`/manage/people/${username}/reset`, { method: "POST" });
+    return { name: display_name, url: `${location.origin}/reset#${token}` };
+  }, setLink);
   const admin = me.data?.role === "admin";
   const path = (slug: string) => library.data?.paths.find((p) => p.slug === slug);
   return (
     <>
       <h1>People</h1>
-      <ErrorText error={patch.error} />
+      <ErrorText error={patch.error ?? reset.error} />
+      {link && <ResetLink key={link.url} {...link} />}
       <Load query={usePeople()}>
         {(people) => (
           <div className="table-wrap">
@@ -43,7 +50,7 @@ export default function People() {
                           </select>
                         ) : p.role}
                       </td>
-                      {admin && <td>{self ? "This is you" : <button onClick={() => patch.mutate({ username: p.username, is_active: !p.is_active })}>{p.is_active ? "Suspend" : "Restore"}</button>}</td>}
+                      {admin && <td>{self ? "This is you" : <div className="access"><button disabled={!p.is_active || reset.isPending} onClick={() => reset.mutate(p)}>New password link<span className="sr"> for {p.username}</span></button><button onClick={() => patch.mutate({ username: p.username, is_active: !p.is_active })}>{p.is_active ? "Suspend" : "Restore"}</button></div>}</td>}
                     </tr>
                   );
                 })}
@@ -53,5 +60,19 @@ export default function People() {
         )}
       </Load>
     </>
+  );
+}
+
+/** Shown once: the server only keeps a fingerprint of it. */
+function ResetLink({ name, url }: { name: string; url: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Notice>
+      Send this link to {name} yourself, in a private message. It sets a new password, works once, and ends after 24 hours.
+      <span className="copy">
+        <input readOnly aria-label={`Link for ${name}`} value={url} onFocus={(e) => e.target.select()} />
+        <button onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true), () => setCopied(false))}>{copied ? "Copied" : "Copy"}</button>
+      </span>
+    </Notice>
   );
 }

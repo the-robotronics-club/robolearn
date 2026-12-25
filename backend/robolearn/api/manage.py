@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import urllib.error
+from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import delete, select
 
-from .. import catalog, links
+from .. import catalog, chores, links
+from ..db import utcnow
 from ..deps import DB, Admin, Staff
-from ..models import AuthSession, Completion, User
+from ..models import AuthSession, Completion, PasswordReset, User
 from ..schemas import LearningPath, PersonIn
+from ..security import hash_token, new_token
 
 router = APIRouter(prefix="/manage", tags=["manage"])
 
@@ -97,4 +100,28 @@ def update_person(username: str, body: PersonIn, db: DB, user: Admin):
         person.is_active = body.is_active
         if not body.is_active:
             db.execute(delete(AuthSession).where(AuthSession.user_id == person.id))
+            db.execute(delete(PasswordReset).where(PasswordReset.user_id == person.id))
     db.commit()
+
+
+@router.post("/people/{username}/reset", status_code=201)
+def offer_reset(username: str, db: DB, user: Admin):
+    """A code for a link with which this person can set a new password. An earlier link stops working."""
+    person = db.scalar(select(User).where(User.username_key == username.lower()))
+    if person is None:
+        raise HTTPException(404, "No such person")
+    if person.id == user.id:
+        raise HTTPException(422, "Change your own password on your account page")
+    if not person.is_active:
+        raise HTTPException(422, "This account is suspended. Restore it first.")
+    token, expires = new_token(), utcnow() + timedelta(hours=24)
+    db.execute(delete(PasswordReset).where(PasswordReset.user_id == person.id))
+    db.add(PasswordReset(token_hash=hash_token(token), user_id=person.id, expires_at=expires))
+    db.commit()
+    return {"token": token, "expires_at": expires}
+
+
+@router.get("/upkeep")
+def upkeep(user: Staff):
+    """When the site last made a backup and last checked the links, and what it could not open."""
+    return {"backup": chores.last_backup(), "links": chores.last_check()}

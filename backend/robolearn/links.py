@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 
 from . import catalog
 from .schemas import LearningPath, Video
@@ -19,7 +20,10 @@ _HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 
 def youtube(url: str) -> dict | None:
     """{"kind", "id", "url"} for a YouTube video or playlist address, else None."""
-    parts = urllib.parse.urlsplit(url)
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:  # such as https://[oops
+        return None
     if parts.scheme not in ("http", "https") or parts.hostname not in _HOSTS:
         return None
     query = urllib.parse.parse_qs(parts.query)
@@ -170,7 +174,7 @@ def update_playlists() -> Iterator[str]:
             catalog.save(doc)
 
 
-def _check(url: str, hops: int = 5) -> tuple[str, str]:
+def check(url: str, hops: int = 5) -> tuple[str, str]:
     """("ok" | "broken" | "unsure", explanation)"""
     try:
         if youtube(url):
@@ -180,7 +184,7 @@ def _check(url: str, hops: int = 5) -> tuple[str, str]:
                 response.read(1)
     except urllib.error.HTTPError as exc:
         if exc.code == 308 and hops:  # urllib only follows this kind of redirect from Python 3.11
-            return _check(urllib.parse.urljoin(url, exc.headers.get("Location", "")), hops - 1)
+            return check(urllib.parse.urljoin(url, exc.headers.get("Location", "")), hops - 1)
         if exc.code in (400, 401, 403, 404, 410) and youtube(url):
             return "broken", "private, deleted or not allowed to play on other sites"
         if exc.code in (404, 410):
@@ -191,9 +195,12 @@ def _check(url: str, hops: int = 5) -> tuple[str, str]:
     return "ok", ""
 
 
-def check_all() -> Iterator[tuple[str, str, str, str]]:
-    """(state, explanation, title, url) for every tutorial in every path."""
+def check_all(stop: Event | None = None) -> Iterator[tuple[str, str, str, str]]:
+    """(state, explanation, title, url) for every tutorial in every path. Once stop is set, the rest are skipped."""
+    def one(url: str) -> tuple[str, str]:
+        return ("unsure", "skipped") if stop and stop.is_set() else check(url)
+
     titles = {t.url: t.title for p in catalog.paths() for s in p.stages for t in s.tutorials}
     with ThreadPoolExecutor(12) as pool:
-        for (url, title), (state, why) in zip(titles.items(), pool.map(_check, titles), strict=True):
+        for (url, title), (state, why) in zip(titles.items(), pool.map(one, titles), strict=True):
             yield state, why, title, url

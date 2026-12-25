@@ -18,8 +18,8 @@ export function SuggestTutorial({ path }: { path?: Path }) {
   if (!open) {
     return (
       <div className="suggest">
-        {thanks && <Notice>Thank you. An instructor will look at it.</Notice>}
-        <p>Know a good one that is missing? <button className="link" onClick={() => { setOpen(true); setThanks(false); }}>Suggest {thanks ? "another" : "it"}</button></p>
+        {thanks && <Notice>Thank you, you have good taste. An instructor will look at it.</Notice>}
+        <p>Did we miss your favourite? <button className="link" onClick={() => { setOpen(true); setThanks(false); }}>Suggest {thanks ? "another" : "it"}</button></p>
       </div>
     );
   }
@@ -33,7 +33,7 @@ export function SuggestTutorial({ path }: { path?: Path }) {
           {paths.map((p) => <option key={p.slug} value={p.slug}>{p.title}</option>)}
         </select>
       </label>
-      <label className="field">Why is it good? (optional)<textarea rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+      <label className="field">Convince us (optional)<textarea rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
       <ErrorText error={action.error} />
       <div className="actions"><button className="primary" disabled={action.isPending}>Send</button><button type="button" className="link" onClick={() => setOpen(false)}>Cancel</button></div>
     </form>
@@ -44,10 +44,10 @@ export function SuggestTutorial({ path }: { path?: Path }) {
 export function ReportProblem({ t, close }: { t: Tutorial; close: () => void }) {
   const [note, setNote] = useState("");
   const action = useAction(send);
-  if (action.isSuccess) return <Notice>Thank you. An instructor will look at it.</Notice>;
+  if (action.isSuccess) return <Notice>Well spotted, detective. An instructor will look into it.</Notice>;
   return (
     <form className="report" onSubmit={(e) => { e.preventDefault(); action.mutate({ kind: "problem", url: t.url, note, path: "" }); }}>
-      <label className="field">What is wrong with it? (optional)
+      <label className="field">What has it done to you? (optional)
         <input autoFocus maxLength={500} value={note} placeholder="The page is gone, the video is private, it is out of date…" onChange={(e) => setNote(e.target.value)} />
       </label>
       <ErrorText error={action.error} />

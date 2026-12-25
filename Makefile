@@ -2,7 +2,7 @@
 ROBOLEARN := env -u PYTHONPATH backend/.venv/bin/robolearn
 PORT ?= 8000
 
-.PHONY: setup build run share dev test links playlists
+.PHONY: setup build run share dev test links playlists backup
 
 setup: ## install everything, build the site and create the database
 	python3 -m venv backend/.venv
@@ -33,6 +33,9 @@ test:
 
 links: ## check that every tutorial is still online
 	$(ROBOLEARN) check-links
+
+backup: ## copy the database into data/backups/ now; `make run` does this every day
+	$(ROBOLEARN) backup
 
 playlists: ## fetch the list of videos in every YouTube playlist again
 	$(ROBOLEARN) update-playlists

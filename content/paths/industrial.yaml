@@ -1,10 +1,10 @@
 slug: industrial
 title: Industrial robots
-summary: Program the arms used in factories, and the controllers that run the machines around them, with free training.
+summary: The big arms in factories, and the controllers that boss the machines around them. The training is free. The robots are very much not, so you'll use simulators.
 position: 7
 stages:
 - title: Meet the factory robot
-  summary: What these robots are made of, how they are described, and how people stay safe around them.
+  summary: What these robots are made of, how they're described, and how you stay safe around them. They don't get tired, and they don't look where you're standing.
   tutorials:
   - title: Introduction to Fanuc robots
     url: https://www.youtube.com/watch?v=sAOfJgvAiD0
@@ -46,7 +46,7 @@ stages:
   project:
     slug: choose-a-robot-for-the-job
     title: Choose a robot for the job
-    brief: A small factory wants to lift 8 kg boxes from a conveyor to a pallet 1.5 m away. Read real datasheets and recommend a robot.
+    brief: You're the expert now, please look serious. A small factory wants to lift 8 kg boxes from a conveyor to a pallet 1.5 m away. Read real datasheets and recommend a robot. They'll believe you, so be right.
     goals:
     - You compare three real robots on payload, reach and repeatability
     - You allow for the weight of the gripper
@@ -58,7 +58,7 @@ stages:
     - https://www.osha.gov/otm/section-4-safety-hazards/chapter-4
     - https://www.youtube.com/watch?v=sAOfJgvAiD0
 - title: Program a real arm
-  summary: 'Each maker has its own language, but the ideas carry over: points, frames, moves and signals.'
+  summary: 'Each maker invented its own language, because of course they did. The ideas carry over: points, frames, moves and signals.'
   tutorials:
   - title: Universal Robots free e-learning
     url: https://academy.universal-robots.com/free-e-learning/
@@ -127,7 +127,7 @@ stages:
   project:
     slug: stack-a-pallet
     title: Stack a pallet
-    brief: 'Program an arm to stack twelve boxes on a pallet: three by two, two layers high. Any maker''s simulator will do.'
+    brief: 'You trained for this with falling blocks on a phone. Program an arm to stack twelve boxes on a pallet: three by two, two layers high. Any maker''s simulator will do.'
     goals:
     - You teach no more than four points and calculate the rest
     - Changing one number makes the stack three layers high
@@ -139,7 +139,7 @@ stages:
     - https://academy.universal-robots.com/free-e-learning/
     - https://www.youtube.com/watch?v=UCqg6f0CScM
 - title: Simulate a robot cell
-  summary: Plan the work on screen before anyone touches the robot.
+  summary: Plan the work on screen before anyone touches the robot. Your mistakes are much cheaper there.
   tutorials:
   - title: RoboDK basic guide
     url: https://www.youtube.com/watch?v=xZ2_JEbS_E0
@@ -189,7 +189,7 @@ stages:
   project:
     slug: save-two-seconds
     title: Save two seconds
-    brief: Simulate a cell where a robot moves parts from a table to a tray. Time it, then make it faster.
+    brief: Simulate a cell where your robot moves parts from a table to a tray. Time it, then make it faster. Two seconds sounds like nothing, until you do it ten thousand times a day.
     goals:
     - The robot moves six parts, and you know the time for one part
     - You make it at least 15% faster with no collisions
@@ -201,7 +201,7 @@ stages:
     - https://academy.robodk.com/
     - https://robodk.com/doc/en/PythonAPI/index.html
 - title: Run the whole cell with a PLC
-  summary: A PLC is the rugged computer that tells the robot, conveyors and sensors when to act. Ladder logic is its most common language.
+  summary: A PLC is the rugged computer that tells the robot, conveyors and sensors when to act. Its most common language, ladder logic, looks like a drawing of a ladder. Nobody is sorry.
   tutorials:
   - title: What is ladder logic?
     url: https://www.youtube.com/watch?v=qaI48NCUvkA
@@ -253,7 +253,7 @@ stages:
   project:
     slug: a-conveyor-that-counts
     title: A conveyor that counts
-    brief: Write a PLC program for a conveyor that hands boxes to a robot six at a time.
+    brief: Write a PLC program for a conveyor that hands boxes to a robot six at a time. Not five. Not seven. The robot is fussy, and so is the customer.
     goals:
     - Start and stop buttons work, and the belt keeps running after you let go of start
     - After six boxes the belt stops for five seconds, then carries on
@@ -266,7 +266,7 @@ stages:
     - https://www.youtube.com/watch?v=RaL22dGGUd8
     - https://www.youtube.com/playlist?list=PLb-0ok9BPLj4kNVPOq5jPVxdnheWG-Aex
 - title: Bring in ROS
-  summary: Open-source tools for industrial robots.
+  summary: Open-source tools for industrial robots. All the muscle, none of the licence fees.
   tutorials:
   - title: ROS-Industrial training
     url: https://industrial-training-master.readthedocs.io/en/latest/
@@ -324,7 +324,7 @@ stages:
   project:
     slug: look-after-a-machine
     title: Look after a machine
-    brief: A simulated arm loads parts into a machine, waits for it to finish, and takes them out again, all from ROS 2.
+    brief: Your simulated arm has a job as a machine's babysitter. It loads parts, waits for the machine to finish, and takes them out again, all from ROS 2. The waiting is the hard part. You know the feeling.
     goals:
     - The arm loads the part, moves clear, and waits for a message that the machine is done
     - It takes the part out and puts it in a second place

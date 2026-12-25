@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { favourite, itemsOf, projectKey, useHelped, useLibrary, useProgress, type Item, type Library, type Path, type Progress, type Project } from "../api";
+import { favourite, itemsOf, projectKey, useBuilds, useHelped, useLibrary, useProgress, useQuestions, type Build, type Item, type Library, type Path, type Progress, type Project, type Question } from "../api";
+import { Questions } from "../Questions";
 import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, Load, PathMeter, useTitle } from "../ui";
+import { BuildCover } from "./Gallery";
 
 export default function PathPage() {
   const { slug } = useParams();
@@ -11,7 +13,7 @@ export default function PathPage() {
     <Load query={useLibrary()}>
       {(library) => {
         const path = library.paths.find((p) => p.slug === slug);
-        return path ? <Stages path={path} library={library} /> : <><h1>Path not found</h1><p><Link to="/">See all paths</Link></p></>;
+        return path ? <Stages path={path} library={library} /> : <><h1>This path leads nowhere</h1><p>Literally: it doesn’t exist. <Link to="/">See the ones that do</Link></p></>;
       }}
     </Load>
   );
@@ -25,6 +27,8 @@ function Stages({ path, library }: { path: Path; library: Library }) {
   const { done, error, signedIn, ready } = progress;
   const [playing, play] = useState<string | null>(null);
   const { counts } = useHelped();
+  const questions = useQuestions(path.slug).data;
+  const builds = useBuilds().data?.builds ?? [];
   // Every tutorial by its address, preferring this path for the ones that appear in several.
   const places = useMemo(() => {
     const all = [path, ...library.paths].flatMap(itemsOf).filter((x) => x.tutorial);
@@ -60,7 +64,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
         <h1>{path.title}</h1>
         <p className="lead">{path.summary}</p>
         <PathMeter path={path} done={done} />
-        {!signedIn && done.size > 0 && <p className="muted hint">Your ticks are saved in this browser. <Link to="/login">Sign in</Link> to keep them everywhere.</p>}
+        {!signedIn && done.size > 0 && <p className="muted hint">Your ticks live in this browser only. <Link to="/login">Sign in</Link> and they’ll follow you everywhere, in a nice way.</p>}
         <ErrorText error={error} />
         {path.stages.map((s, i) => (
           <section key={i} id={`stage-${i + 1}`} className="stage">
@@ -71,7 +75,8 @@ function Stages({ path, library }: { path: Path; library: Library }) {
                 <TutorialRow key={t.url} id={`${i + 1}-${j + 1}`} here={here === `${i + 1}-${j + 1}`} t={t} library={library} progress={progress} playing={playing === t.url} play={play} best={t.url === favourite(s.tutorials, counts)} />
               ))}
             </ul>
-            {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places} />}
+            {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places}
+              questions={questions?.[projectKey(path, s.project)] ?? []} builds={builds.filter((b) => b.project === projectKey(path, s.project!))} />}
           </section>
         ))}
         <SuggestTutorial path={path} />
@@ -80,7 +85,9 @@ function Stages({ path, library }: { path: Path; library: Library }) {
   );
 }
 
-function ProjectCard({ id, project, tick, progress, places }: { id: string; project: Project; tick: string; progress: Progress; places: Map<string, Item> }) {
+function ProjectCard({ id, project, tick, progress, places, questions, builds }: {
+  id: string; project: Project; tick: string; progress: Progress; places: Map<string, Item>; questions: Question[]; builds: Build[];
+}) {
   const done = progress.done.has(tick);
   const helps = project.helps.map((url) => places.get(url)).filter((x) => x !== undefined);
   return (
@@ -93,15 +100,25 @@ function ProjectCard({ id, project, tick, progress, places }: { id: string; proj
         </label>
       </div>
       <p>{project.brief}</p>
-      <h4>It works when</h4>
+      <h4>You may celebrate when</h4>
       <ul>{project.goals.map((g) => <li key={g}>{g}</li>)}</ul>
       {project.tip && <p><strong>Tip:</strong> {project.tip}</p>}
       {helps.length > 0 && (
         <p className="helps">
-          <strong>Look back at:</strong> {helps.map((x, i) => <span key={x.key}>{i > 0 && ", "}<Link to={`/paths/${x.path.slug}#${x.place}`}>{x.tutorial!.title}</Link></span>)}
+          <strong>Forgot something? Look back at:</strong> {helps.map((x, i) => <span key={x.key}>{i > 0 && ", "}<Link to={`/paths/${x.path.slug}#${x.place}`}>{x.tutorial!.title}</Link></span>)}
         </p>
       )}
       {project.tools.length > 0 && <p className="facts">Uses {project.tools.join(", ")}</p>}
+      {builds.length > 0 && (
+        <>
+          <h4>Built by members</h4>
+          <ul className="built">
+            {builds.slice(0, 4).map((b) => <li key={b.id}><a href={b.url} target="_blank" rel="noopener noreferrer nofollow ugc"><BuildCover b={b} />{b.title} <span className="muted">by {b.by}</span></a></li>)}
+          </ul>
+        </>
+      )}
+      <p><Link to={`/gallery?for=${encodeURIComponent(tick)}`}>{done ? "You built it! Go and show off in the gallery" : "Built it? Come and show off in the gallery"}</Link></p>
+      <Questions project={tick} title={project.title} questions={questions} />
     </article>
   );
 }

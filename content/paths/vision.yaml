@@ -1,10 +1,10 @@
 slug: vision
 title: Computer vision
-summary: Turn camera images into something a robot can act on.
+summary: Your robot has a camera and no idea what it's looking at. Teach it to turn those pictures into something it can act on.
 position: 4
 stages:
 - title: Images and OpenCV
-  summary: Colour, edges and shapes.
+  summary: Colour, edges and shapes. To you it's a mug. To your robot it's two million numbers, and it needs your help.
   tutorials:
   - title: Image kernels explained visually
     url: https://setosa.io/ev/image-kernels/
@@ -65,7 +65,7 @@ stages:
   project:
     slug: count-the-coins
     title: Count the coins
-    brief: Take a photo of coins on a table. Your program outlines each one and says how many there are.
+    brief: Empty your pockets on the table and take a photo. Your program outlines each coin and says how many there are. It won't make you rich, but you'll never have to count your change again.
     goals:
     - It is right for five photos with different numbers of coins
     - It still works when the light changes
@@ -77,7 +77,7 @@ stages:
     - https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
     - https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/basic_computer_vision
 - title: Cameras and geometry
-  summary: Going from pixels to metres.
+  summary: Going from pixels to metres, so that your robot can tell a small thing nearby from a big thing far away.
   tutorials:
   - title: Cameras and lenses
     url: https://ciechanow.ski/cameras-and-lenses/
@@ -168,7 +168,7 @@ stages:
   project:
     slug: a-ruler-made-from-a-camera
     title: A ruler made from a camera
-    brief: Calibrate your phone or webcam, then use it to measure real things on a table.
+    brief: Lost your ruler again? Calibrate your phone or webcam, then use it to measure real things on your table. It's the most complicated ruler you'll ever own, and you'll love it.
     goals:
     - Your calibration has an average error of less than one pixel
     - It measures a book to within 5 mm
@@ -180,7 +180,7 @@ stages:
     - https://www.youtube.com/playlist?list=PL2zRqk16wsdoCCLpou-dGo7QQNks1Ppzo
     - https://pyimagesearch.com/2020/12/21/detecting-aruco-markers-with-opencv-and-python/
 - title: Find objects
-  summary: Classic detection, then neural networks.
+  summary: Classic detection first, then neural networks. You should know what life was like before them. Your seniors will tell you anyway.
   tutorials:
   - title: Object detection with OpenCV for ROS 2
     url: https://www.youtube.com/watch?v=pK_SvyOm8pg
@@ -278,7 +278,7 @@ stages:
   project:
     slug: a-detector-for-your-own-desk
     title: A detector for your own desk
-    brief: Teach a neural network to find three things that you own, such as a mug, keys and a pen.
+    brief: Teach a neural network to find three things you own, such as a mug, keys and a pen. Yes, you're building an AI to find your keys. It's completely worth it.
     goals:
     - You take and label at least 100 photos, and keep 20 of them back for testing
     - It finds most of the objects in the test photos, and you can say exactly how many
@@ -290,7 +290,7 @@ stages:
     - https://www.youtube.com/watch?v=r0RspiLG260
     - https://docs.ultralytics.com/quickstart
 - title: Track your own motion
-  summary: Use a camera to work out how the robot has moved.
+  summary: Use a camera to work out how your robot has moved. It's like remembering the way home from your holiday photos.
   tutorials:
   - title: Optical Flow Teleop
     url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/opticalflow_teleop
@@ -349,7 +349,7 @@ stages:
   project:
     slug: out-and-back
     title: Out and back
-    brief: Work out how a camera moved from its pictures alone, first on a dataset and then on your own video.
+    brief: Work out how a camera moved from its pictures alone, first on a dataset and then on your own video. Go for a walk, film it, come back, and see whether your program agrees that you came back.
     goals:
     - You run it on a driving sequence from KITTI and draw your path over the true one
     - You give the error at the end as a percentage of the distance driven

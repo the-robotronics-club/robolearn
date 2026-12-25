@@ -25,7 +25,7 @@ def suggest(body: SuggestionIn, db: DB, user: MaybeUser, request: Request):
     url = found["url"] if (found := links.youtube(body.url)) else body.url
     listed = [p.title for p in catalog.paths() if url in catalog.urls(p)]
     if body.kind == "tutorial" and listed:
-        raise HTTPException(409, f"That one is already here, in {' and '.join(listed)}.")
+        raise HTTPException(409, f"That one is already here, in {' and '.join(listed)}. You have good taste.")
     if body.kind == "problem" and not listed:
         raise HTTPException(404, "That tutorial is not on the site any more")
     alike = db.scalar(select(func.count()).where(Suggestion.kind == body.kind, Suggestion.url == url))
@@ -50,7 +50,8 @@ def waiting(db: DB, user: Staff):
             continue
         entry = entries.setdefault((s.kind, s.url), {"kind": s.kind, "url": s.url, "path": "", "messages": []})
         entry["path"] = entry["path"] or s.path
-        entry["messages"].append({"note": s.note, "by": s.user.display_name if s.user else None, "at": s.created_at})
+        by = "Weekly link check" if s.automatic else s.user.display_name if s.user else None
+        entry["messages"].append({"note": s.note, "by": by, "at": s.created_at})
     db.commit()
     return list(entries.values())
 

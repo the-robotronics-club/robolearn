@@ -75,7 +75,7 @@ function HelpedButton({ t, helped }: { t: Tutorial; helped: ReturnType<typeof us
   const on = helped.mine.includes(t.url), n = helped.counts[t.url] ?? 0;
   const press = () => {
     if (helped.signedIn) helped.press({ url: t.url, on: !on });
-    else navigate("/login", { state: { back: pathname + search + hash, why: "Sign in to say what helped you, so that everyone counts once." } });
+    else navigate("/login", { state: { back: pathname + search + hash, why: "Sign in to say what helped you. It’s one vote each, even if you really, really liked it." } });
   };
   return (
     <button className="helped" aria-pressed={on} onClick={press}>

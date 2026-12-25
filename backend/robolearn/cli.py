@@ -35,6 +35,12 @@ def check_links(_args) -> None:
         sys.exit(1)
 
 
+def backup(_args) -> None:
+    from . import chores
+
+    print(f"Saved {chores.back_up()}")
+
+
 def update_playlists(_args) -> None:
     from .links import update_playlists as update
 
@@ -82,6 +88,8 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("migrate", help="create or upgrade the database").set_defaults(run=migrate)
     p = commands.add_parser("check-links", help="check that every tutorial is still online")
     p.set_defaults(run=check_links)
+    p = commands.add_parser("backup", help="copy the database into the backup folder now")
+    p.set_defaults(run=backup)
     p = commands.add_parser("update-playlists", help="fetch the list of videos in every playlist again")
     p.set_defaults(run=update_playlists)
     p = commands.add_parser("serve", help="run the web server")

@@ -28,10 +28,18 @@ class Settings:
             os.environ.get("ROBOLEARN_FRONTEND_DIST", REPO_ROOT / "frontend" / "dist")
         )
     )
+    # Copies on the same disk do not survive a broken disk. Point this at a synced folder or another drive.
+    backup_dir_override: str | None = field(default_factory=lambda: os.environ.get("ROBOLEARN_BACKUP_DIR"))
+    # The daily backup and the weekly link check, done by the server itself.
+    chores: bool = field(default_factory=lambda: _bool("ROBOLEARN_CHORES", True))
     database_url_override: str | None = field(default_factory=lambda: os.environ.get("DATABASE_URL"))
     # Cookies are always secure over HTTPS. Set COOKIE_SECURE=1 if a proxy does not say that it uses HTTPS.
     cookie_secure: bool = field(default_factory=lambda: _bool("COOKIE_SECURE", False))
     session_days: int = field(default_factory=lambda: int(os.environ.get("SESSION_DAYS", "14")))
+
+    @property
+    def backup_dir(self) -> Path:
+        return Path(self.backup_dir_override or self.data_dir / "backups")
 
     @property
     def database_url(self) -> str:

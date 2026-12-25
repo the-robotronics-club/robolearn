@@ -1,10 +1,20 @@
 import { Link } from "react-router-dom";
 import { itemsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, type Item, type Library } from "../api";
-import { ErrorText, Load, Meter, PathMeter, useTitle } from "../ui";
+import { ErrorText, Load, Meter, PathMeter, first, plural, useTitle } from "../ui";
 
 export default function Progress() {
   useTitle("My progress");
   return <Load query={useLibrary()}>{(library) => <Overview library={library} />}</Load>;
+}
+
+/** A word about how it is going. Never about how little it is. */
+function cheer(n: number, name: string): string {
+  const you = name && `, ${name}`;
+  if (n === 0) return `Fresh start${you}! Your robot is charged, polished and slightly nervous. Pick a path and tick something.`;
+  if (n < 5) return `${plural(n, "thing")} finished${you}. Every Mars rover started with one turn of a wheel.`;
+  if (n < 20) return `${n} things finished${you}. Your robot has started to look up to you.`;
+  if (n < 60) return `${n} things finished${you}. People will soon be asking you for help. Act surprised.`;
+  return `${n} things finished${you}. At this rate you’ll be making the tutorials.`;
 }
 
 function Overview({ library }: { library: Library }) {
@@ -22,8 +32,9 @@ function Overview({ library }: { library: Library }) {
   return (
     <>
       <h1>My progress</h1>
-      {me.data ? <p>Signed in as {me.data.display_name}.</p> : me.isSuccess && (
-        <p>Your ticks are saved in this browser only. <Link to="/login">Sign in</Link> or <Link to="/register">create an account</Link> to keep them on every device.</p>
+      {me.isSuccess && <p className="lead">{cheer(finished.length, me.data ? first(me.data) : "")}</p>}
+      {me.data === null && (
+        <p>Your ticks live in this browser only, so clearing it would wipe out your glory. <Link to="/login">Sign in</Link> or <Link to="/register">create an account</Link> to keep them on every device.</p>
       )}
       <ErrorText error={error} />
       <ul className="progress">
@@ -55,7 +66,7 @@ function Overview({ library }: { library: Library }) {
             );
           })}
         </ul>
-      ) : <p>Nothing yet. Tick “Finished” beside a tutorial, or “Built it” on a project, and it shows up here.</p>}
+      ) : <p>Nothing yet, but we believe in you. Tick “Finished” beside a tutorial, or “Built it” on a project, and it shows up here.</p>}
     </>
   );
 }

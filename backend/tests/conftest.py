@@ -9,7 +9,8 @@ _TEMP = Path(tempfile.mkdtemp(prefix="robolearn-test-"))
 shutil.copytree(Path(__file__).resolve().parents[2] / "content", _TEMP / "content")
 os.environ["ROBOLEARN_DATA_DIR"] = str(_TEMP / "data")
 os.environ["ROBOLEARN_CONTENT_DIR"] = str(_TEMP / "content")
-os.environ.pop("DATABASE_URL", None)
+for name in ("DATABASE_URL", "ROBOLEARN_BACKUP_DIR"):
+    os.environ.pop(name, None)
 
 import uuid  # noqa: E402
 
@@ -33,7 +34,7 @@ def database():
 
 @pytest.fixture(autouse=True)
 def fresh_limits():
-    for limit in (limits.GUESSES, limits.GUESSES_IN_ALL, limits.SIGN_UPS, limits.SUGGESTIONS):
+    for limit in (limits.GUESSES, limits.GUESSES_IN_ALL, limits.SIGN_UPS, limits.SUGGESTIONS, limits.POSTS):
         limit.clear()
 
 
