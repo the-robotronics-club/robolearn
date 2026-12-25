@@ -453,6 +453,23 @@ stages:
     source: University of Michigan
     kind: course
     note: Complete courses with videos, books and homework. ROB 101 teaches linear algebra through robots.
+  - title: Robot Learning 2026
+    url: https://www.youtube.com/playlist?list=PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx
+    source: ETH Zürich
+    kind: playlist
+    level: advanced
+    length: 11 videos, 10 h 26 min
+    cover: X0k14u6pSxw
+    note: 'This whole path as a university course: copying, trial and error, transformers, world models and robots that do a bit of everything.'
+  - title: Control Bootcamp
+    url: https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m
+    source: Steve Brunton
+    kind: playlist
+    level: intermediate
+    length: 39 videos, 8 h 44 min
+    tools: [MATLAB]
+    cover: Pi7l8mMjYVE
+    note: 'The full story on a glass board: stability, controllability, LQR and Kalman filters, with a pendulum on a cart as the patient.'
 - title: Online courses with exercises
   summary: Courses that check your work as you go, so there's no hiding. Prices change, so look before you sign up.
   tutorials:

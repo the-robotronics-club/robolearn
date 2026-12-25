@@ -14,6 +14,8 @@ export function useTitle(title?: string) {
 export const first = (user: { display_name: string }) => user.display_name.split(/\s+/)[0];
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A title in the middle of a sentence. Names such as VLA keep their capitals. */
+export const inside = (title: string) => title.charAt(0).toLowerCase() + title.slice(1);
 export const KINDS: Record<Kind, string> = { video: "Video", playlist: "Playlist", course: "Course", guide: "Guide", exercise: "Exercise", book: "Book" };
 export const COSTS: Record<Cost, string> = { free: "Free", signup: "Free with sign-up", trial: "First unit free", paid: "Paid" };
 

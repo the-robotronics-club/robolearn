@@ -4,7 +4,7 @@ import { challengeKey, challengesOf, itemsOf, nextUp, tutorialsOf, useGroups, us
 import { PathArt } from "../art";
 import { Servo } from "../Servo";
 import { Player } from "../Tutorial";
-import { Cover, Load, PathMeter, first as firstName, plural } from "../ui";
+import { Cover, Load, PathMeter, first as firstName, inside, plural } from "../ui";
 import { GroupList } from "./Together";
 
 export default function Home() {
@@ -31,7 +31,7 @@ function Paths({ library }: { library: Library }) {
           <h1>Your robot won’t build itself. Yet.</h1>
           <p>That’s where you come in{user && `, ${firstName(user)}`}. We’ve collected the best videos, courses and exercises from The Construct, JdeRobot, YouTube and the people behind the tools, and put them in an order that makes sense. You build something after every step. Most of it is free, so you’re running out of excuses.</p>
           <p className="actions">
-            <Link className="button primary" to={`/paths/${first.slug}`}>Start with {first.title.toLowerCase()}</Link>
+            <Link className="button primary" to={`/paths/${first.slug}`}>Start with {inside(first.title)}</Link>
             <Link to="/start">Not sure where to start? Answer three questions</Link>
           </p>
         </div>

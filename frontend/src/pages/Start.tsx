@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { itemsOf, useLibrary, useProgress, type Item, type Library, type Path } from "../api";
 import { PathArt, tint } from "../art";
 import { Servo, type Mood } from "../Servo";
-import { Cover, Load, useTitle } from "../ui";
+import { Cover, Load, inside, useTitle } from "../ui";
 
 /** What each path is about, said by somebody who doesn't know its name yet. A new path is offered by its title. */
 const WISHES: Record<string, string> = {
@@ -13,6 +13,7 @@ const WISHES: Record<string, string> = {
   legged: "Something with legs",
   vision: "A robot that can see",
   navigation: "A robot that never gets lost",
+  "robot-learning": "A robot that learns, and listens",
   swarms: "Lots of robots at once",
   industrial: "The giants in factories",
   microcontrollers: "Electronics I can touch",
@@ -129,7 +130,7 @@ function Route({ heading, library, basics, goal, surprised, knows, has }: {
         <Servo mood="dance" size={104} />
         <div>
           <p className="muted">Your route · <Link to="/start">Start over</Link></p>
-          <h1 ref={heading} tabIndex={-1}>{legs[0].path === goal ? `${goal.title} it is` : legs[0].stage > 0 ? `A little ROS 2, then ${goal.title.toLowerCase()}` : `${legs[0].path.title} first, then ${goal.title.toLowerCase()}`}</h1>
+          <h1 ref={heading} tabIndex={-1}>{legs[0].path === goal ? `${goal.title} it is` : legs[0].stage > 0 ? `A little ROS 2, then ${inside(goal.title)}` : `${legs[0].path.title} first, then ${inside(goal.title)}`}</h1>
         </div>
       </div>
       <div className="route">

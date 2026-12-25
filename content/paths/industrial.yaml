@@ -1,7 +1,7 @@
 slug: industrial
 title: Industrial robots
 summary: The big arms in factories, and the controllers that boss the machines around them. The training is free. The robots are very much not, so you'll use simulators.
-position: 8
+position: 9
 stages:
 - title: Meet the factory robot
   summary: What these robots are made of, how they're described, and how you stay safe around them. They don't get tired, and they don't look where you're standing.

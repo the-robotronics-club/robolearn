@@ -1,0 +1,392 @@
+slug: robot-learning
+title: Robot learning and VLAs
+summary: Stop writing rules and start showing examples. Then tell a robot to put the mug away, in plain words, and watch it try. The robots in those viral videos learned like this. The takes with the broken mugs are not online.
+position: 8
+stages:
+- title: Learn by copying
+  summary: 'Imitation learning: you do the job and the robot takes notes. In an exam this would be cheating.'
+  tutorials:
+  - title: 'Core concepts: imitation learning'
+    url: https://www.youtube.com/watch?v=GDmhrAHxgQE
+    source: Sanjiban Choudhury
+    kind: video
+    length: 16 min
+    cover: GDmhrAHxgQE
+    note: A self-driving car copies its driver and fails in a very interesting way. See why, and how to fix it.
+  - title: 'LeRobot: lowering the entry barrier to AI for robotics'
+    url: https://www.youtube.com/watch?v=L0uxfZMlkag
+    source: Google for Developers
+    kind: video
+    length: 15 min
+    tools: [LeRobot]
+    cover: L0uxfZMlkag
+    note: One of its makers shows what LeRobot can do. It’s the free toolbox that most of this path uses.
+  - title: 'SO-101 beginner course: build and train an arm'
+    url: https://www.youtube.com/watch?v=p6YIkDhPNyo
+    source: Brogan M. Pratt
+    kind: video
+    length: 2 h 34 min
+    tools: [LeRobot]
+    cover: p6YIkDhPNyo
+    note: From a box of parts to a low-cost arm that learns a task by copying you.
+  - title: Imitation learning on real robots
+    url: https://huggingface.co/docs/lerobot/il_robots
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Python, Hardware]
+    note: Record your own examples, train on them and test the result, step by step. Made for arms such as the SO-101.
+  - title: Hugging Face Robotics Course
+    url: https://huggingface.co/learn/robotics-course
+    source: Hugging Face
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: From classical robotics to robots that learn, with practical exercises.
+  - title: 'Robot Learning: A Tutorial'
+    url: https://huggingface.co/spaces/lerobot/robot-learning-tutorial
+    source: Oxford and Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Python]
+    note: From the first ideas to VLAs in one long read, with code that runs. Come back to it after every stage.
+  - title: Robot Learning 2026
+    url: https://www.youtube.com/playlist?list=PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx
+    source: ETH Zürich
+    kind: playlist
+    level: advanced
+    length: 11 videos, 10 h 26 min
+    cover: X0k14u6pSxw
+    note: 'This whole path as a university course: copying, trial and error, transformers, world models and robots that do a bit of everything.'
+  project:
+    slug: copy-the-driver
+    title: Copy the driver
+    brief: Write a program that drives a simulated car round a track. Then train a small network to copy it, and find out what a student learns who has only ever seen the driver do well.
+    goals:
+    - Your own program drives five laps, and you save where the car was and how it steered
+    - A small network, trained on one lap, drives by itself, and you mark on a map where it leaves the road
+    - You let the network drive, note what your program would have done at each point, add that to the examples and train again
+    - After a few rounds it finishes a lap from any start on the road
+    tip: Give the network only the position and heading of the car. If it also sees the road ahead, the job is so easy that nothing goes wrong, and then you learn nothing. The third goal has a name, DAgger. All of it trains in seconds on a laptop.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=GDmhrAHxgQE
+    - https://huggingface.co/spaces/lerobot/robot-learning-tutorial
+- title: Plan the whole movement
+  summary: A robot that decides fifty times a second gets the jitters. ACT and diffusion policy think up a whole movement at once, and then calmly do it.
+  tutorials:
+  - title: The genius of Action Chunking Transformers
+    url: https://www.youtube.com/watch?v=VOpTZBwN7xs
+    source: Robraintics
+    kind: video
+    level: intermediate
+    length: 6 min
+    cover: VOpTZBwN7xs
+    note: Why a robot should plan a chunk of movement at a time. This is ACT, in short.
+  - title: Why Diffusion Policy is changing robot learning
+    url: https://www.youtube.com/watch?v=NjeOF1Yq0Ms
+    source: Robraintics
+    kind: video
+    level: intermediate
+    length: 13 min
+    cover: NjeOF1Yq0Ms
+    note: The idea behind AI pictures, used to draw movements instead.
+  - title: ACT in LeRobot
+    url: https://huggingface.co/docs/lerobot/act
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Python]
+    note: 'The policy to begin with: small, and it trains in a few hours on one graphics card.'
+  - title: LeRobot notebooks
+    url: https://huggingface.co/docs/lerobot/notebooks
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Google Colab]
+    note: Train ACT or SmolVLA in Google Colab, when your laptop has no graphics card. The times on the page are for an expensive one, so expect to wait longer on a free one.
+  - title: ALOHA and ACT, the paper explained
+    url: https://www.youtube.com/watch?v=ft73x0LfGpM
+    source: Hugging Face
+    kind: video
+    level: advanced
+    length: 56 min
+    cover: ft73x0LfGpM
+    note: How a cheap pair of arms learned fiddly jobs from ten minutes of examples.
+  - title: Diffusion Policy, explained by its author
+    url: https://www.youtube.com/watch?v=M03sZFfW-qU
+    source: Hugging Face
+    kind: video
+    level: advanced
+    length: 1 h
+    cover: M03sZFfW-qU
+    note: Cheng Chi goes through the paper, and the LeRobot team asks the questions you would ask.
+  - title: Diffusion Policy
+    url: https://diffusion-policy.cs.columbia.edu/
+    source: Columbia, TRI and MIT
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: The paper, the code, and many videos of a robot that pours sauce better than most of us.
+  project:
+    slug: how-far-ahead
+    title: How far ahead should it plan?
+    brief: Two robot arms pass a cube from one hand to the other, in simulation. A trained ACT policy already knows how, and plans 100 steps at a time. Find out what happens when it may only use the first few of them.
+    goals:
+    - The trained policy runs on your computer, and you watch the video of an attempt
+    - You count how often it succeeds in 20 attempts, and what goes wrong in the others
+    - You repeat this with smaller values of n_action_steps, and plot how often it succeeds and how long it takes
+    - You explain in a few sentences what you gain and what you lose by planning far ahead
+    tip: Use Python 3.12, because the arm simulator doesn’t install on 3.13. The policy is lerobot/act_aloha_sim_transfer_cube_human, and lerobot-eval runs it. Without a graphics card an attempt takes about a minute. With n_action_steps at 1, twenty attempts take more than an hour, so begin with 100, 50 and 20.
+    tools: [LeRobot, Python]
+    helps:
+    - https://huggingface.co/docs/lerobot/act
+    - https://www.youtube.com/watch?v=VOpTZBwN7xs
+    - https://www.youtube.com/watch?v=ft73x0LfGpM
+- title: Read, look and understand
+  summary: Before a robot can follow “the blue mug, not that one”, it needs to know what words and pictures have to do with each other. Two short maths videos, then the fun.
+  tutorials:
+  - title: Transformers, the tech behind LLMs
+    url: https://www.youtube.com/watch?v=wjZofJX0v4M
+    source: 3Blue1Brown
+    kind: video
+    length: 27 min
+    cover: wjZofJX0v4M
+    note: What happens inside a language model, in pictures. Every VLA has one of these in it.
+  - title: Attention in transformers, step by step
+    url: https://www.youtube.com/watch?v=eMlx5fFNoYc
+    source: 3Blue1Brown
+    kind: video
+    level: intermediate
+    length: 26 min
+    cover: eMlx5fFNoYc
+    note: The one trick that makes transformers work.
+  - title: Transformer Explainer
+    url: https://poloclub.github.io/transformer-explainer/
+    source: Georgia Tech
+    kind: guide
+    note: A real language model that runs in your browser. Type a sentence and watch how it picks the next word.
+  - title: What are vision language models?
+    url: https://www.youtube.com/watch?v=lOD_EE96jhM
+    source: IBM Technology
+    kind: video
+    length: 10 min
+    cover: lOD_EE96jhM
+    note: How a model that only knows words learns to look at pictures.
+  - title: But how do AI images and videos actually work?
+    url: https://www.youtube.com/watch?v=iv-5mZ_9CPY
+    source: 3Blue1Brown and Welch Labs
+    kind: video
+    level: intermediate
+    length: 37 min
+    cover: iv-5mZ_9CPY
+    note: First CLIP, which links pictures to words. Then diffusion, which you’ve met in the stage before.
+  - title: SmolVLM 256M and 500M
+    url: https://huggingface.co/blog/smolervlm
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: The smallest of its kind. It looks at a picture and answers questions about it, on a laptop without a graphics card.
+  - title: 'Vision language models: better, faster, stronger'
+    url: https://huggingface.co/blog/vlms-2025
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    note: What these models could do by 2025, from pointing at things to steering robots.
+  - title: Let’s build GPT, from scratch
+    url: https://www.youtube.com/watch?v=kCc8FmEb1nY
+    source: Andrej Karpathy
+    kind: video
+    level: intermediate
+    length: 1 h 56 min
+    tools: [Python]
+    cover: kCc8FmEb1nY
+    note: Write a small language model yourself, line by line. Nothing explains it better.
+  - title: Code a vision language model from scratch
+    url: https://www.youtube.com/watch?v=vAmKB7iPkWw
+    source: Umar Jamil
+    kind: video
+    level: advanced
+    length: 5 h 46 min
+    tools: [Python]
+    cover: vAmKB7iPkWw
+    note: PaliGemma, line by line. It’s the model inside π0, so this is as deep as it gets. Bring snacks.
+  project:
+    slug: interview-a-model
+    title: Interview a very small model
+    brief: Take five photos of your desk, as it is, and don’t tidy up. Then ask a vision language model about them. It’s small enough for your laptop, it answers everything, and it’s wrong with great confidence.
+    goals:
+    - The model runs on your own computer and describes your photos
+    - 'You ask the same ten questions about each photo: what, how many, which colour, what is left of what'
+    - A table shows which kind of question it gets right, and which it doesn’t
+    - You find a question where one other word changes the answer
+    tip: Take SmolVLM-256M. Its page has the few lines of Python that you need, and without a graphics card an answer takes up to half a minute. Write down your own answers before you ask, or you’ll start agreeing with it.
+    tools: [Python]
+    helps: ['https://huggingface.co/blog/smolervlm', 'https://huggingface.co/blog/vlms-2025']
+- title: Meet the VLAs
+  summary: 'Vision-language-action models: a camera picture and a sentence go in, movements come out. Say “fold the towel” and it folds the towel. Or your sleeve.'
+  tutorials:
+  - title: Inside the world’s smartest robot brain
+    url: https://www.youtube.com/watch?v=2mrGMMmrVNE
+    source: Welch Labs
+    kind: video
+    length: 35 min
+    cover: 2mrGMMmrVNE
+    note: From the first robot that asked a language model for advice to π0, with wonderful drawings. Start here.
+  - title: What are vision-language-action models?
+    url: https://www.youtube.com/watch?v=8dZUOo5xWFw
+    source: Ilia
+    kind: video
+    level: intermediate
+    length: 35 min
+    cover: 8dZUOo5xWFw
+    note: How words, pictures and movements end up in one model, by somebody who runs them on a robot at home.
+  - title: SmolVLA
+    url: https://huggingface.co/blog/smolvla
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Python]
+    note: A small VLA that learned from robots of people like you. It trains on an ordinary graphics card, so it’s the one to begin with.
+  - title: Run a robot model in simulation
+    url: https://huggingface.co/docs/lerobot/simulation
+    source: Hugging Face
+    kind: guide
+    level: advanced
+    tools: [LeRobot, MuJoCo]
+    note: One command starts a trained model in a simulated kitchen. You choose the sentence that it gets.
+  - title: OpenVLA, explained by its author
+    url: https://www.youtube.com/watch?v=-0s0v3q7mBk
+    source: Hugging Face
+    kind: video
+    level: advanced
+    length: 1 h 19 min
+    cover: -0s0v3q7mBk
+    note: Moo Jin Kim on the open model that let everybody join in.
+  - title: π0 in detail
+    url: https://www.youtube.com/watch?v=ejk6-ffDXFw
+    source: Ilia
+    kind: video
+    level: advanced
+    length: 1 h 16 min
+    tools: [LeRobot]
+    cover: ejk6-ffDXFw
+    note: How it’s built, how to train it further, and a try on a real robot.
+  - title: π0.5 in detail
+    url: https://www.youtube.com/watch?v=QgGhK1LaUe8
+    source: Ilia
+    kind: video
+    level: advanced
+    length: 54 min
+    cover: QgGhK1LaUe8
+    note: What changed since π0, and why the robot stopped shaking.
+  - title: 'openpi: π0 and π0.5'
+    url: https://github.com/Physical-Intelligence/openpi
+    source: Physical Intelligence
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: The models and code from their makers. To run one you need a graphics card with more than 8 GB, and to train it further, more than 22.5 GB.
+  - title: OpenVLA
+    url: https://github.com/openvla/openvla
+    source: Stanford, Berkeley and others
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: All the code, with a good chapter on what to do when it doesn’t work. Training it further takes at least 27 GB on the graphics card.
+  - title: Isaac GR00T
+    url: https://github.com/NVIDIA/Isaac-GR00T
+    source: NVIDIA
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: NVIDIA’s model for humanoids and arms. It needs 16 GB on the graphics card to run, and 40 GB or more to train further.
+  project:
+    slug: say-it-another-way
+    title: Say it another way
+    brief: SmolVLA can put a bowl on a plate in a simulated kitchen when you ask for it in the words it was trained on. But does it understand you, or has it only learned the sentence by heart?
+    goals:
+    - SmolVLA does one task of LIBERO in simulation, and you count how often it succeeds in ten tries
+    - You ask for the same thing in five other ways, from very polite to only one word, and count again
+    - You ask for a different thing that is also on the table, and watch whose bowl it takes
+    - You write down what it listens to, and what it seems to ignore
+    tip: The guide to simulation has the whole command, lerobot-rollout, and your sentence goes into --task. Change nothing else, so that you know what made the difference. It needs Linux, and a graphics card saves you a lot of waiting.
+    tools: [LeRobot, MuJoCo, Python]
+    helps:
+    - https://huggingface.co/docs/lerobot/simulation
+    - https://huggingface.co/docs/lerobot/libero
+    - https://huggingface.co/blog/smolvla
+- title: Teach one your own task
+  summary: Somebody else paid for the big training. You add fifty examples of your own, and find out what it took from them.
+  tutorials:
+  - title: Which model fits your graphics card?
+    url: https://huggingface.co/docs/lerobot/hardware_guide
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot]
+    note: How much memory each model needs and how long training takes. Read it before you promise anybody a demo.
+  - title: Train SmolVLA on your own examples
+    url: https://huggingface.co/docs/lerobot/smolvla
+    source: Hugging Face
+    kind: guide
+    level: intermediate
+    tools: [LeRobot, Python]
+    note: What to record, how much of it, and the commands. Fifty good examples are a start, and twenty-five were not enough.
+  - title: Train only a small part of the model
+    url: https://huggingface.co/docs/lerobot/peft_training
+    source: Hugging Face
+    kind: guide
+    level: advanced
+    tools: [LeRobot, Python]
+    note: LoRA, for when the whole model doesn’t fit on your graphics card.
+  - title: Test a robot model on LIBERO
+    url: https://huggingface.co/docs/lerobot/libero
+    source: Hugging Face
+    kind: guide
+    level: advanced
+    tools: [LeRobot, MuJoCo]
+    note: 130 household tasks in simulation, so that you can count successes without buying an arm. Needs Linux.
+  - title: Train GR00T with 40 examples
+    url: https://www.youtube.com/watch?v=L-WriIVOyYE
+    source: NVIDIA Omniverse
+    kind: video
+    level: advanced
+    length: 6 min
+    tools: [Python]
+    cover: L-WriIVOyYE
+    note: The whole way with version N1.5, from installing to testing. The newer versions work much the same.
+  - title: Train π0.5 with openpi, from examples to robot
+    url: https://www.youtube.com/watch?v=b0idWtoOvjk
+    source: Trossen Robotics
+    kind: video
+    level: advanced
+    length: 7 min
+    tools: [Python]
+    cover: b0idWtoOvjk
+    note: Which settings matter, and what a small set of examples can’t do.
+  - title: Train an SO-101 from simulation to reality
+    url: https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html
+    source: NVIDIA
+    kind: course
+    level: advanced
+    tools: [Isaac Sim, Hardware]
+    note: Practise in Isaac with a simulated arm, then move to the real one and see what goes wrong, and why.
+  project:
+    slug: teach-it-your-task
+    title: Teach it your task
+    brief: Choose one small job, such as putting a pen into a cup. Record it fifty times, or take somebody’s recordings, and train SmolVLA on them. Then train the much smaller ACT on the same examples, and let the two compete.
+    goals:
+    - You have about 50 examples, and have thrown out the ones where you were clumsy
+    - SmolVLA and ACT are both trained on the same examples
+    - Both try the job 20 times under the same conditions, and you count
+    - You move something, or change the light, and see which of the two copes better
+    tip: Without an arm, train and test on one of the LIBERO tasks in simulation. SmolVLA needs 10 to 16 GB on the graphics card and a few hours. LeRobot has a notebook for Google Colab, if yours is smaller. Try everything with a short training first.
+    tools: [LeRobot, Python]
+    helps:
+    - https://huggingface.co/docs/lerobot/smolvla
+    - https://huggingface.co/docs/lerobot/notebooks
+    - https://huggingface.co/docs/lerobot/hardware_guide
+    - https://huggingface.co/docs/lerobot/il_robots
+    - https://huggingface.co/docs/lerobot/libero

@@ -369,6 +369,98 @@ stages:
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
     - https://kalmanfilter.net/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr
+- title: Modern control
+  summary: PID looks at one number and reacts. These methods look at the whole robot and plan ahead. Some even know where the wall is before they hit it.
+  tutorials:
+  - title: State space
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08podBgFw66-IavqU2SqPg_w
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 4 videos, 1 h
+    tools: [MATLAB]
+    cover: hpeKrMG-WP0
+    note: Describe the whole robot with a few numbers, then choose how it should behave. Four short videos, up to LQR.
+  - title: Why linear quadratic regulators work so well
+    url: https://www.youtube.com/watch?v=fLQQ4mT0KIU
+    source: The Synthetic Mind
+    kind: video
+    level: intermediate
+    length: 19 min
+    cover: fLQQ4mT0KIU
+    note: LQR from the ground up, by docking a spaceship without wasting fuel.
+  - title: A balancing robot moves from PID to LQR. It shakes.
+    url: https://www.youtube.com/watch?v=RRQjoHRHVCs
+    source: Build Mode
+    kind: video
+    level: intermediate
+    length: 5 min
+    tools: [ESP32]
+    cover: RRQjoHRHVCs
+    note: Perfect on paper, a nervous wreck on the floor. Then you see why, and how it was cured.
+  - title: Control Bootcamp
+    url: https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m
+    source: Steve Brunton
+    kind: playlist
+    level: intermediate
+    length: 39 videos, 8 h 44 min
+    tools: [MATLAB]
+    cover: Pi7l8mMjYVE
+    note: 'The full story on a glass board: stability, controllability, LQR and Kalman filters, with a pendulum on a cart as the patient.'
+  - title: Model predictive control
+    url: https://www.youtube.com/watch?v=YwodGM2eoy4
+    source: Steve Brunton
+    kind: video
+    level: intermediate
+    length: 12 min
+    cover: YwodGM2eoy4
+    note: Plan a little ahead, take one step, plan again. This is the idea, without the code.
+  - title: Understanding Model Predictive Control
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08ozoeoXgxPSBKLyd4YEHww8
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 10 videos, 1 h 39 min
+    tools: [MATLAB]
+    cover: 8U0xiOkDcmw
+    note: How self-driving cars look a few seconds ahead before they steer.
+  - title: Your first MPC in Python
+    url: https://www.do-mpc.com/en/latest/getting_started.html
+    source: do-mpc
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: Build a controller that knows its limits, in a notebook that also runs in your browser.
+  - title: Python Control Systems Library
+    url: https://python-control.readthedocs.io/en/stable/
+    source: python-control
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: LQR in one line of Python, along with nearly everything else in this stage.
+  - title: LQR, the chapter from MIT
+    url: https://underactuated.csail.mit.edu/lqr.html
+    source: Russ Tedrake
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: The same with all the maths, for robots that balance, walk and fly.
+  project:
+    slug: keep-a-broom-standing
+    title: Keep a broom standing
+    brief: Put a broom on a cart, in simulation, and keep it upright by pushing only the cart. You’ve done this before, with a real broom on your palm, when you were supposed to be sweeping.
+    goals:
+    - With PID on the angle alone the broom stands, and you plot how the cart rolls away with it
+    - With LQR it stands within 3 seconds after a start at 10 degrees, and the cart ends within 10 cm of where it began
+    - You change one weight of the LQR at a time, and write down what the broom and the cart do
+    - With walls half a metre to each side and a start at 20 degrees, your MPC never touches them
+    tip: 'Good numbers to begin with: a cart of 1 kg, 200 g at the end of a 50 cm stick, and at most 10 N. Design with the simplified model, but test on the real equations, with the sines and cosines left in. Let the MPC look two seconds ahead.'
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08podBgFw66-IavqU2SqPg_w
+    - https://www.do-mpc.com/en/latest/getting_started.html
+    - https://python-control.readthedocs.io/en/stable/
+    - https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m
 - title: ROS 2
   summary: The common language that robots gossip in. Nearly every other path uses it, so you'll be seeing a lot of each other.
   tutorials:

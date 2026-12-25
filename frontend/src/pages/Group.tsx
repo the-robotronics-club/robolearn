@@ -4,7 +4,7 @@ import { api, itemsOf, useAction, useGroup, useLibrary, useMe, type Group, type 
 import { PathArt, tint } from "../art";
 import { Stop, stagesOf } from "../Journey";
 import { Scene } from "../Servo";
-import { CopyField, ErrorText, Load, Notice, dayOf, plural, useTitle } from "../ui";
+import { CopyField, ErrorText, Load, Notice, dayOf, inside, plural, useTitle } from "../ui";
 import { PACES, PaceAndDoor, planOf, until } from "./Together";
 
 export default function GroupPage() {
@@ -134,7 +134,7 @@ function Lately({ who, x, on }: { who?: GroupMember; x?: Item; on: string }) {
 
 function Invite({ g, path }: { g: Group; path: Path }) {
   const url = `${location.origin}/together/${g.code}`;
-  const text = `I’m learning robotics with “${g.name}” (${path.title.toLowerCase()}) and there’s a seat left with your name on it: ${url}`;
+  const text = `I’m learning robotics with “${g.name}” (${inside(path.title)}) and there’s a seat left with your name on it: ${url}`;
   return (
     <section className="panel">
       <h2>Bring someone along</h2>

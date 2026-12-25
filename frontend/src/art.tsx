@@ -6,7 +6,7 @@ const INK = "#13212e", ORANGE = "#f47230";
 const Ground = ({ y = 164 }: { y?: number }) => <path className="faint" d={`M18 ${y}h364`} strokeWidth="4" />;
 const Eye = ({ x, y, r = 9 }: { x: number; y: number; r?: number }) => <><circle cx={x} cy={y} r={r} fill={INK} /><circle cx={x + r * 0.28} cy={y - r * 0.1} r={r * 0.45} fill="#fff" /></>;
 const Cloud = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => <path className="soft" transform={`translate(${x} ${y}) scale(${s})`} d="M0 0a12 12 0 0 1 4-23 18 18 0 0 1 34-5 14 14 0 0 1 22 13 8 8 0 0 1 0 15z" />;
-const Mug = () => <><path d="M34 8h13a8 8 0 0 1 0 20H34" fill="none" stroke="#fff" strokeWidth="6" /><rect width="36" height="42" rx="5" fill="#fff" /></>;
+const Mug = ({ fill = "#fff" }: { fill?: string }) => <><path d="M34 8h13a8 8 0 0 1 0 20H34" fill="none" stroke={fill} strokeWidth="6" /><rect width="36" height="42" rx="5" fill={fill} /></>;
 const Box = ({ x, y, s = 26 }: { x: number; y: number; s?: number }) => <><rect x={x} y={y} width={s} height={s} rx="3" fill={ORANGE} /><path d={`M${x + s / 2} ${y}v${s * 0.36}`} stroke={INK} strokeWidth="4" /></>;
 
 /** Each path has its own colour and scene, drawn in the style of the logo on a 400 by 190 canvas. */
@@ -156,6 +156,18 @@ const SCENES: Record<string, { tint: string; scene: ReactNode }> = {
           <g key={`${x} ${y}`}><path d={`M${x - 24} ${y}h-14`} className="faint" strokeWidth="4" /><ellipse cx={x} cy={y - 21} rx="19" ry="3.500" className="soft" /><path d={`M${x} ${y - 10}v-10`} stroke="#fff" strokeWidth="4" /><circle cx={x} cy={y} r="15" fill="#fff" /><Eye x={x + 5} y={y} r={7} /></g>
         ))}
         <g transform="translate(144 112)"><path d="M24 0h14" className="faint" strokeWidth="4" /><ellipse cy="-21" rx="19" ry="3.500" className="soft" /><path d="M0-10v-10" stroke={ORANGE} strokeWidth="4" /><circle r="15" fill={ORANGE} /><circle cx="-5" r="7" fill={INK} /><circle cx="-7" cy="-1" r="3.200" fill="#fff" /></g>
+      </>
+    ),
+  },
+  "robot-learning": {
+    tint: "#7a2f6c",
+    scene: (
+      <>
+        <Ground />
+        <path d="M30 32h134a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H84l-22 20 2-20H30a12 12 0 0 1-12-12V44a12 12 0 0 1 12-12z" fill="#fff" />
+        <text x="32" y="54" fill={INK} fontSize="18" fontWeight="600">The blue mug,</text><text x="32" y="74" fill={INK} fontSize="18" fontWeight="600">please.</text>
+        <g transform="translate(330 122)"><Mug fill="#86c5f4" /></g><g transform="translate(262 122)"><Mug fill={ORANGE} /></g>
+        <g transform="translate(112 9) scale(1.400)"><Arm pose={[10, 66, -44]} grip={15} /></g>
       </>
     ),
   },

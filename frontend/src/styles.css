@@ -524,7 +524,7 @@ label { font-weight: 500; }
   .videos { max-height: 24.5rem; }
 }
 
-.project { background: var(--tile); border-radius: 6px; padding: 1.1rem 1.3rem 1.2rem; scroll-margin-top: 1rem; }
+.project { background: var(--tile); border-radius: 6px; padding: 1.1rem 1.3rem 1.2rem; scroll-margin-top: 1rem; overflow-wrap: break-word; }
 .project > * { max-width: 68ch; }
 .project .project-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; max-width: none; }
 .project h3 { font-size: 1.25rem; margin: 0 0 0.3rem; }

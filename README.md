@@ -4,7 +4,7 @@
 
 **A project of [The Robotronics Club](https://github.com/the-robotronics-club), IIT Mandi.**
 
-An open-source learning platform for robotics: structured learning paths through the best tutorials on the web, with progress tracking, across aerial, mobile, manipulation, perception, and autonomous robotics.
+An open-source learning platform for robotics: structured learning paths through the best tutorials on the web, with progress tracking, across aerial, mobile, manipulation, perception, and autonomous robotics, up to robots that learn from examples and follow plain words.
 
 It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video. A separate page lists books and full courses. Ten small robot problems check themselves: you write a few lines of Python and watch what the robot does with them.
 
