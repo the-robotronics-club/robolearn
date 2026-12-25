@@ -179,10 +179,10 @@ stages:
   - title: Kalman and Bayesian Filters in Python
     url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
     source: Roger Labbe
-    kind: guide
+    kind: book
     level: intermediate
     tools: [Python]
-    note: 'A free book of notebooks: read a little, change the code, run it again.'
+    note: Written as notebooks that you can run and change, with far more intuition than proofs.
   project:
     slug: hold-a-room-at-21-degrees
     title: Hold a room at 21 degrees

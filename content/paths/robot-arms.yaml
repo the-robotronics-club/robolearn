@@ -6,6 +6,29 @@ stages:
 - title: Where is the hand?
   summary: 'Forward and inverse kinematics: turning joint angles into positions and back again.'
   tutorials:
+  - title: Forward kinematics of a two-joint arm
+    url: https://www.youtube.com/watch?v=x9AR3diUw0A
+    source: ROBOMECHTRIX
+    kind: video
+    length: 2 min
+    cover: x9AR3diUw0A
+    note: 'The easy direction first: from joint angles to the position of the hand.'
+  - title: Easy inverse kinematics for robot arms
+    url: https://www.youtube.com/watch?v=Q-UeYEpwXXU
+    source: RoTechnic
+    kind: video
+    length: 6 min
+    tools: [Arduino]
+    cover: Q-UeYEpwXXU
+    note: The other direction with school maths, on a real Arduino arm. The code is free to download.
+  - title: Make a robot arm in Webots
+    url: https://www.youtube.com/watch?v=Tm4AiS0AY3s
+    source: gadjet's garage
+    kind: video
+    length: 8 min
+    tools: [Webots]
+    cover: Tm4AiS0AY3s
+    note: Build a simple arm in the simulator, so you have something to try the maths on.
   - title: Inverse Kinematics and Robot Motion
     url: https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
     source: QUT Robot Academy
@@ -35,12 +58,44 @@ stages:
     length: 97 videos, 7 h 26 min
     cover: jVu-Hijns70
     note: Short videos that go with a free university textbook.
-  - title: 'Modern Robotics: free book and code'
+  - title: Modern Robotics
     url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
-    source: Northwestern University
+    source: Kevin Lynch and Frank Park
+    kind: book
+    level: intermediate
+    note: The clearest full textbook on robot arms. The authors give away the book, the code and matching videos.
+  - title: Inverse kinematics of a UR arm, solved by hand
+    url: https://www.youtube.com/watch?v=Vf2dWpcGKbY
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 8 min
+    tools: [ROS 2, Universal Robots]
+    cover: Vf2dWpcGKbY
+    note: The step from two joints to a real six-joint robot, shown running in ROS 2.
+  - title: Singularities and how to avoid them
+    url: https://www.youtube.com/watch?v=L7J_9OSxGvA
+    source: ABB Robotics
+    kind: video
+    length: 4 min
+    cover: L7J_9OSxGvA
+    note: Why an arm suddenly refuses to move, or moves far too fast.
+  - title: Trajectory planning for robot arms
+    url: https://www.youtube.com/watch?v=Fd7wjZDoh7g
+    source: MATLAB
+    kind: video
+    level: intermediate
+    length: 18 min
+    tools: [MATLAB]
+    cover: Fd7wjZDoh7g
+    note: How to get from one pose to the next smoothly, and which way of doing it to choose.
+  - title: Robotics Toolbox for Python
+    url: https://petercorke.github.io/robotics-toolbox-python/intro.html
+    source: Peter Corke
     kind: guide
     level: intermediate
-    note: The textbook as a free PDF, with software in Python, MATLAB and Mathematica.
+    tools: [Python]
+    note: Models of real arms, kinematics and dynamics in a few lines of Python. Handy for checking your own maths.
   project:
     slug: check-your-maths-against-the-simulator
     title: Check your maths against the simulator
@@ -101,6 +156,33 @@ stages:
     level: intermediate
     tools: [ROS 2, MoveIt]
     note: The official tutorials, in order.
+  - title: Control a six-joint arm with ros2_control
+    url: https://www.youtube.com/watch?v=ZRrC6Hss01Y
+    source: Mike Likes Robots
+    kind: video
+    level: intermediate
+    length: 27 min
+    tools: [ROS 2, ros2_control]
+    cover: ZRrC6Hss01Y
+    note: What happens underneath MoveIt, using the official example arm in simulation.
+  - title: ros2_control crash course
+    url: https://www.youtube.com/watch?v=B9SbYjQSBY8
+    source: Robotics Back-End
+    kind: video
+    level: intermediate
+    length: 1 h 22 min
+    tools: [ROS 2, ros2_control]
+    cover: B9SbYjQSBY8
+    note: For when you want ROS 2 to drive your own motors.
+  - title: Program your robot with MoveIt
+    url: https://www.youtube.com/playlist?list=PLJOHOcnvyOr3lntw8yj1MAguDd-meoJQU
+    source: Robotics with Fra
+    kind: playlist
+    level: intermediate
+    length: 16 videos, 7 h 58 min
+    tools: [MoveIt]
+    cover: 2K5l_mIEzcw
+    note: 'One task per video: collisions, attaching objects, choosing planners, pick and place.'
   project:
     slug: round-the-pole
     title: Round the pole
@@ -118,6 +200,14 @@ stages:
 - title: Pick things up
   summary: Put planning, grippers and cameras together.
   tutorials:
+  - title: Build an Arduino robot arm
+    url: https://www.youtube.com/watch?v=_B3gWd3A_SI
+    source: How To Mechatronics
+    kind: video
+    length: 9 min
+    tools: [Arduino]
+    cover: _B3gWd3A_SI
+    note: A 3D-printed arm that you steer from a phone. The article has the parts, wiring and code.
   - title: Pick and Place
     url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/pick_place
     source: JdeRobot
@@ -154,6 +244,22 @@ stages:
     level: advanced
     tools: [ROS 2, MoveIt]
     note: Describe a pick and place as a series of stages, and let the planner join them up.
+  - title: Pick and place with MoveIt 2 and a camera
+    url: https://www.youtube.com/watch?v=SqVqyGrzpag
+    source: Automatic Addison
+    kind: video
+    level: advanced
+    length: 56 min
+    tools: [ROS 2, MoveIt]
+    cover: SqVqyGrzpag
+    note: 'The whole chain in ROS 2 Jazzy: see the object, plan the grasp, move it.'
+  - title: Hand-eye calibration
+    url: https://moveit.picknik.ai/main/doc/examples/hand_eye_calibration/hand_eye_calibration_tutorial.html
+    source: MoveIt
+    kind: guide
+    level: advanced
+    tools: [ROS 2, MoveIt]
+    note: Find out exactly where the camera sits on the arm. Without this, grasps miss.
   project:
     slug: sort-by-colour
     title: Sort by colour
@@ -171,6 +277,23 @@ stages:
 - title: Go deeper
   summary: 'Modern manipulation: cameras, contact and learning.'
   tutorials:
+  - title: 'SO-101 beginner course: build and train an arm'
+    url: https://www.youtube.com/watch?v=p6YIkDhPNyo
+    source: Brogan M. Pratt
+    kind: video
+    length: 2 h 34 min
+    tools: [LeRobot]
+    cover: p6YIkDhPNyo
+    note: From a box of parts to a low-cost arm that learns a task by copying you.
+  - title: LeRobot tutorials
+    url: https://www.youtube.com/playlist?list=PLo2EIpI_JMQu5zrDHe4NchRyumF2ynaUN
+    source: Hugging Face
+    kind: playlist
+    level: intermediate
+    length: 7 videos, 1 h 34 min
+    tools: [LeRobot]
+    cover: 8nQIg9BwwTk
+    note: The makers assemble an arm, record examples and train it. Uses the older Koch arm, but the steps are the same.
   - title: MIT Robotic Manipulation
     url: https://manipulation.csail.mit.edu/
     source: MIT
@@ -192,6 +315,21 @@ stages:
     level: advanced
     tools: [Python, Hardware]
     note: Train a low-cost real arm, or a simulated one, to copy what you show it.
+  - title: Impedance control of robot motion
+    url: https://www.youtube.com/watch?v=XxjHxX7mEOM
+    source: Engineering Educator Academy
+    kind: video
+    level: advanced
+    length: 46 min
+    cover: XxjHxX7mEOM
+    note: How to make an arm give way when it touches something.
+  - title: robosuite
+    url: https://robosuite.ai/docs/overview.html
+    source: ARISE Initiative
+    kind: guide
+    level: advanced
+    tools: [MuJoCo, Python]
+    note: Ready-made manipulation tasks in simulation, for testing your own controllers and learning methods.
   project:
     slug: learn-from-examples
     title: Learn from examples

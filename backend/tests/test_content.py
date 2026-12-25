@@ -10,12 +10,14 @@ from robolearn.config import settings
 from robolearn.schemas import Video
 
 ALL = [(p.slug, s.title, t) for p in catalog.paths() for s in p.stages for t in s.tutorials]
+SHELVES = [p for p in catalog.paths() if p.shelf]
+PATHS = [p for p in catalog.paths() if not p.shelf]
 
 
 def test_the_library_is_worth_visiting():
     assert catalog.paths()[0].slug == "drones"
-    assert len(catalog.paths()) >= 9
-    assert len({t.url for *_, t in ALL}) >= 250
+    assert len(PATHS) >= 9
+    assert len({t.url for *_, t in ALL}) >= 350
     assert min(len(catalog.urls(p)) for p in catalog.paths()) >= 18
     drones = {t.source for slug, _, t in ALL if slug == "drones"}
     assert {"JdeRobot", "The Construct", "Webots", "PX4", "ArduPilot"} <= drones
@@ -34,7 +36,20 @@ def test_path_reads_well(path):
             assert t.note.endswith((".", "?")), t.title
 
 
-@pytest.mark.parametrize("path", catalog.paths(), ids=lambda p: p.slug)
+def test_a_tutorial_reads_the_same_everywhere():
+    seen = {}
+    for *_, t in ALL:
+        assert seen.setdefault(t.url, t) == t, t.title
+
+
+def test_the_shelf_has_books_and_courses():
+    kinds = [t.kind for p in SHELVES for s in p.stages for t in s.tutorials]
+    assert kinds.count("book") >= 25 and len(kinds) - kinds.count("book") >= 25
+    assert set(kinds) <= {"book", "course", "playlist"}
+    assert catalog.paths()[-1] in SHELVES, "the paths come first"
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.slug)
 def test_every_stage_ends_with_a_project(path):
     known = {t.url for *_, t in ALL}
     for stage in path.stages:

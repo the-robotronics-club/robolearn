@@ -9,7 +9,8 @@ export default function Home() {
 }
 
 function Paths({ library }: { library: Library }) {
-  const { paths } = library;
+  const paths = library.paths.filter((p) => !p.shelf);
+  const shelves = library.paths.filter((p) => p.shelf);
   const { done, list } = useProgress();
   const [playing, setPlaying] = useState(false);
   const [first, ...rest] = paths;
@@ -53,6 +54,14 @@ function Paths({ library }: { library: Library }) {
           </li>
         ))}
       </ul>
+      {shelves.map((p) => (
+        <section key={p.slug} className="shelf">
+          <h2>{p.title}</h2>
+          <p>{p.summary}</p>
+          <ul>{p.stages.map((s, i) => <li key={i}><Link to={`/paths/${p.slug}#stage-${i + 1}`}>{s.title}</Link></li>)}</ul>
+          <PathMeter path={p} done={done} />
+        </section>
+      ))}
     </>
   );
 }

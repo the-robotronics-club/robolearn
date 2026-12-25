@@ -28,7 +28,7 @@ export default function People() {
                           const of = path(slug);
                           return of && (
                             <div key={slug}>
-                              {of.title}: {n.tutorials} of {tutorialsOf(of).length} tutorials
+                              {of.title}: {n.tutorials} of {tutorialsOf(of).length}{!of.shelf && " tutorials"}
                               {projectsOf(of).length > 0 && `, ${n.projects} of ${projectsOf(of).length} projects`}
                             </div>
                           );

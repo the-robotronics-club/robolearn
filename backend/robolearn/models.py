@@ -1,4 +1,4 @@
-"""Database tables: only people and what they have finished. The tutorials live in content/paths/."""
+"""Database tables: people, what they have finished, and what they suggest. The tutorials live in content/paths/."""
 
 from __future__ import annotations
 
@@ -48,3 +48,18 @@ class Completion(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     url: Mapped[str] = mapped_column(String(500), primary_key=True)
     done_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class Suggestion(Base):
+    """What a visitor sent in. It is kept until an instructor deals with it."""
+
+    __tablename__ = "suggestions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(16))  # tutorial or problem
+    url: Mapped[str] = mapped_column(String(500))
+    note: Mapped[str] = mapped_column(String(500), default="")
+    path: Mapped[str] = mapped_column(String(64), default="")
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    user: Mapped[User | None] = relationship()

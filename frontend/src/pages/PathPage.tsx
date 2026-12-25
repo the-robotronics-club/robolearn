@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { itemsOf, projectKey, useLibrary, useProgress, type Item, type Library, type Path, type Progress, type Project } from "../api";
+import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, Load, PathMeter, useTitle } from "../ui";
 
@@ -62,7 +63,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
         <ErrorText error={error} />
         {path.stages.map((s, i) => (
           <section key={i} id={`stage-${i + 1}`} className="stage">
-            <h2>{i + 1}. {s.title}</h2>
+            <h2>{!path.shelf && `${i + 1}. `}{s.title}</h2>
             <p>{s.summary}</p>
             <ul className="tutorials">
               {s.tutorials.map((t, j) => (
@@ -72,6 +73,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
             {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places} />}
           </section>
         ))}
+        <SuggestTutorial path={path} />
       </div>
     </div>
   );

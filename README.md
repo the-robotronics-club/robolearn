@@ -1,8 +1,12 @@
-# robolearn
+<img src="frontend/public/club.png" alt="Logo of The Robotronics Club" width="96" align="right">
+
+# RoboLearn
+
+**A project of [The Robotronics Club](https://github.com/the-robotronics-club), IIT Mandi.**
 
 An open-source learning platform for robotics: structured learning paths through the best tutorials on the web, with progress tracking, across aerial, mobile, manipulation, perception, and autonomous robotics.
 
-It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video.
+It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video. A separate page lists books and full courses.
 
 ## Run it
 
@@ -52,11 +56,23 @@ stages:
     helps: [https://www.youtube.com/watch?v=...]   # tutorials listed in any path
 ```
 
-For a tutorial, only `title`, `url`, `source` and `kind` are required. Instructors can do the same on the site under Manage: paste a YouTube link and the title, channel and picture are filled in. The Manage page writes to these same files, so commit them afterwards. It drops any comments in a file that it saves.
+For a tutorial, only `title`, `url`, `source` and `kind` are required. `kind` is `video`, `playlist`, `course`, `guide`, `exercise` or `book`.
+
+The books and courses are in `content/paths/books-and-courses.yaml`. It has `shelf: true`, which makes it a list to choose from: it gets its own place in the menu, and its stages are not numbered. Instructors can do the same on the site under Manage: paste a YouTube link and the title, channel and picture are filled in. The Manage page writes to these same files, so commit them afterwards. It drops any comments in a file that it saves.
 
 Run `make links` now and then. It lists tutorials that have gone offline and videos that can no longer be played on other sites.
 
 Run `make playlists` after adding a playlist by hand, and now and then to pick up new videos. It reads the list of videos from YouTube, up to the first 100, into `content/playlists/`. The Manage page does this by itself for a new playlist. Until it is done, a playlist is a single tick.
+
+## Suggestions and problems
+
+Anyone can suggest a tutorial at the end of a path, or press “Problem?” beside one. Instructors find both under Manage → Suggestions, where a suggestion can be added to a path or dismissed. Nothing appears on the site until an instructor saves it.
+
+## Share it from your own computer
+
+Install [cloudflared](https://github.com/cloudflare/cloudflared/releases), then run `make share` in a second terminal while `make run` is running. It prints a public `https://….trycloudflare.com` address that leads to the site on your computer. No account or router settings are needed.
+
+The address works for as long as both commands run and the computer is awake and online. Each time you run `make share` you get a new address.
 
 ## Layout
 
@@ -78,11 +94,12 @@ Environment variables, all optional:
 | `DATABASE_URL` | SQLite in `data/` | Any SQLAlchemy URL. Only SQLite is tested. |
 | `ROBOLEARN_DATA_DIR` | `data/` | |
 | `ROBOLEARN_CONTENT_DIR` | `content/` | |
-| `COOKIE_SECURE` | off | Set to `1` when serving over HTTPS |
+| `COOKIE_SECURE` | off | Cookies are already secure over HTTPS. Set to `1` if your proxy does not send `X-Forwarded-Proto`. |
 | `SESSION_DAYS` | 14 | |
 
 ## Before you open it to the public
 
-- Put it behind HTTPS and set `COOKIE_SECURE=1`.
-- There is no limit on sign-in attempts and no email verification. Add rate limiting in your proxy.
+- Put it behind HTTPS. `make share` does this for you.
+- Give admins and instructors long passwords. After 10 wrong passwords, an address has to wait 15 minutes before trying that account again.
+- Anyone can create a learner account, and email addresses are not asked for or checked.
 - Pictures and videos load from YouTube, so visitors' browsers contact it.

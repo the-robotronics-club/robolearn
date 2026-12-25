@@ -80,7 +80,7 @@ def get(slug: str) -> LearningPath | None:
 
 def save(doc: LearningPath) -> None:
     data = doc.model_dump(exclude_defaults=True) | {"slug": doc.slug, "position": doc.position}
-    ordered = {key: data[key] for key in ("slug", "title", "summary", "position", "stages") if key in data}
+    ordered = {key: data[key] for key in ("slug", "title", "summary", "position", "shelf", "stages") if key in data}
     text = yaml.dump(ordered, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=1000)
     _write(settings.content_dir / "paths" / f"{doc.slug}.yaml", text)
 

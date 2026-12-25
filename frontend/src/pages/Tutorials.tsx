@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useLibrary, useProgress, videosOf, type Library, type Path, type Tutorial } from "../api";
+import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
-import { ErrorText, KINDS, Load, cap, useTitle } from "../ui";
+import { ErrorText, KINDS, Load, cap, plural, useTitle } from "../ui";
 
 export default function Tutorials() {
   useTitle("All tutorials");
@@ -70,14 +71,14 @@ function Search({ library }: { library: Library }) {
       <div className="filters">
         <label className="grow">Search<input type="search" value={get("q")} onChange={(e) => set("q", e.target.value)} placeholder="Webots, landing, PID…" /></label>
         {select("path", "Path", library.paths.map((p) => [p.slug, p.title]))}
-        {select("by", "Made by", counted(entries.map((e) => e.t.source)))}
+        {select("by", "Made by", counted(entries.filter((e) => e.t.kind !== "book").map((e) => e.t.source)))}
         {select("kind", "Type", Object.entries(KINDS))}
         {select("tool", "Uses", counted(entries.flatMap((e) => e.t.tools)))}
         {select("level", "Level", LEVELS.map((l) => [l, cap(l)]))}
         <label className="check"><input type="checkbox" checked={!!get("free")} onChange={(e) => set("free", e.target.checked ? "1" : "")} />Completely free</label>
       </div>
       <p className="muted" role="status">
-        {found.length === 1 ? "1 tutorial" : `${found.length} tutorials`}
+        {plural(found.length, "result")}
         {params.size > 0 && <> <button className="link" onClick={() => setParams({}, { replace: true })}>Clear filters</button></>}
       </p>
       <ErrorText error={progress.error} />
@@ -90,6 +91,7 @@ function Search({ library }: { library: Library }) {
         ))}
       </ul>
       {found.length > shown && <button onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, found.length - shown)} more</button>}
+      <SuggestTutorial />
     </>
   );
 }

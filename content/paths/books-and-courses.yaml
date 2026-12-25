@@ -1,0 +1,480 @@
+slug: books-and-courses
+title: Books and courses
+summary: 'The books and full courses worth your time. Choose one or two: nobody needs them all.'
+position: 100
+shelf: true
+stages:
+- title: 'Books: where to start'
+  summary: If you only read one, make it Modern Robotics for arms, or Introduction to Autonomous Robots for everything else.
+  tutorials:
+  - title: Modern Robotics
+    url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
+    source: Kevin Lynch and Frank Park
+    kind: book
+    level: intermediate
+    note: The clearest full textbook on robot arms. The authors give away the book, the code and matching videos.
+  - title: Introduction to Autonomous Robots
+    url: https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots
+    source: Nikolaus Correll and others
+    kind: book
+    note: A gentle university textbook on sensors, motion, mapping and grasping. Free from the authors.
+  - title: Introduction to Robotics and Perception
+    url: https://www.roboticsbook.org/intro.html
+    source: Frank Dellaert and Seth Hutchinson
+    kind: book
+    tools: [Python]
+    note: A Georgia Tech course book made of notebooks. Each chapter is about one robot, from a trash sorter to a drone.
+  - title: Robotics, Vision and Control
+    url: https://link.springer.com/book/10.1007/978-3-031-06469-2
+    source: Peter Corke
+    kind: book
+    level: intermediate
+    cost: paid
+    tools: [Python, MATLAB]
+    note: Theory next to code that you can run. This is the Python edition, and there is a MATLAB one too.
+  - title: 'Introduction to Robotics: Mechanics and Control'
+    url: https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304
+    source: John Craig
+    kind: book
+    level: intermediate
+    cost: paid
+    note: The classic course text on robot arms.
+  - title: 'Robotics: Modelling, Planning and Control'
+    url: https://link.springer.com/book/10.1007/978-1-84628-642-1
+    source: Bruno Siciliano and others
+    kind: book
+    level: advanced
+    cost: paid
+    note: A thorough reference for arms and mobile robots, once you have the basics.
+  - title: Springer Handbook of Robotics
+    url: https://link.springer.com/book/10.1007/978-3-319-32552-1
+    source: Bruno Siciliano and Oussama Khatib
+    kind: book
+    level: advanced
+    cost: paid
+    note: Not one to read through. Look up a topic here to find out what is known about it.
+- title: 'Books: programming, maths and electronics'
+  summary: The tools you need before the robotics gets interesting.
+  tutorials:
+  - title: The Linux Command Line
+    url: https://linuxcommand.org/tlcl.php
+    source: William Shotts
+    kind: book
+    tools: [Linux]
+    note: ROS lives in a terminal. This makes you comfortable in one.
+  - title: Think Python
+    url: https://allendowney.github.io/ThinkPython/
+    source: Allen Downey
+    kind: book
+    tools: [Python]
+    note: Programming from zero, in small steps.
+  - title: Automate the Boring Stuff with Python
+    url: https://automatetheboringstuff.com/
+    source: Al Sweigart
+    kind: book
+    tools: [Python]
+    note: Learn Python by making it do chores for you.
+  - title: A Concise Introduction to Robot Programming with ROS 2
+    url: https://github.com/fmrico/book_ros2
+    source: Francisco Martín Rico
+    kind: book
+    level: intermediate
+    cost: paid
+    tools: [ROS 2, C++]
+    note: Short and practical. All the code is free here, the book itself is not.
+  - title: Introduction to Applied Linear Algebra
+    url: https://web.stanford.edu/~boyd/vmls/
+    source: Stephen Boyd and Lieven Vandenberghe
+    kind: book
+    note: Vectors, matrices and least squares, always with a use in mind.
+  - title: Mathematics for Machine Learning
+    url: https://mml-book.github.io/
+    source: Deisenroth, Faisal and Ong
+    kind: book
+    level: intermediate
+    note: Linear algebra, calculus and probability in one place.
+  - title: Practical Electronics for Inventors
+    url: https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html
+    source: Paul Scherz and Simon Monk
+    kind: book
+    cost: paid
+    note: What to keep next to you when you build real hardware.
+  - title: Arduino Workshop
+    url: https://nostarch.com/arduino-workshop-2nd-edition
+    source: John Boxall
+    kind: book
+    cost: paid
+    tools: [Arduino]
+    note: Dozens of small projects, up to motors and simple robots.
+- title: 'Books: control and drones'
+  summary: How to make a machine go where you want and stay there.
+  tutorials:
+  - title: Fundamentals of Control Theory
+    url: https://engineeringmedia.com/books
+    source: Brian Douglas
+    kind: book
+    note: By the person behind the control videos on this site. Unfinished, free and very readable.
+  - title: Feedback Systems
+    url: https://fbswiki.org/wiki/index.php/Main_Page
+    source: Karl Åström and Richard Murray
+    kind: book
+    level: intermediate
+    note: The standard modern introduction to control, free from the authors.
+  - title: 'Small Unmanned Aircraft: Theory and Practice'
+    url: https://github.com/byu-magicc/mavsim_public
+    source: Randy Beard and Tim McLain
+    kind: book
+    level: advanced
+    cost: paid
+    tools: [Python, MATLAB]
+    note: Build a full autopilot for a fixed-wing drone. The project files and extra chapters are here, the book is sold separately.
+  - title: Data-Driven Science and Engineering
+    url: https://databookuw.com/
+    source: Steve Brunton and Nathan Kutz
+    kind: book
+    level: advanced
+    cost: paid
+    tools: [Python, MATLAB]
+    note: Where control meets machine learning. Comes with videos and code.
+- title: 'Books: finding the way'
+  summary: Localisation, mapping, SLAM and path planning.
+  tutorials:
+  - title: Kalman and Bayesian Filters in Python
+    url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
+    source: Roger Labbe
+    kind: book
+    level: intermediate
+    tools: [Python]
+    note: Written as notebooks that you can run and change, with far more intuition than proofs.
+  - title: Probabilistic Robotics
+    url: https://mitpress.mit.edu/9780262201629/probabilistic-robotics/
+    source: Thrun, Burgard and Fox
+    kind: book
+    level: advanced
+    cost: paid
+    note: The book on robots that are never quite sure where they are. Still the one everybody refers to.
+  - title: Introduction to Autonomous Mobile Robots
+    url: https://mitpress.mit.edu/9780262015356/introduction-to-autonomous-mobile-robots/
+    source: Siegwart, Nourbakhsh and Scaramuzza
+    kind: book
+    level: intermediate
+    cost: paid
+    note: Wheels, sensors, localisation and navigation. A good first book on mobile robots.
+  - title: Planning Algorithms
+    url: https://lavalle.pl/planning/
+    source: Steven LaValle
+    kind: book
+    level: advanced
+    note: Path planning by the inventor of RRT. The whole book is free online.
+  - title: Introduction to Visual SLAM
+    url: https://github.com/gaoxiang12/slambook-en
+    source: Xiang Gao and Tao Zhang
+    kind: book
+    level: advanced
+    tools: [C++]
+    note: Build a small visual SLAM system chapter by chapter, with code.
+  - title: SLAM Handbook
+    url: https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release
+    source: Many SLAM researchers
+    kind: book
+    level: advanced
+    note: The current state of the field, written by the people who shape it.
+  - title: State Estimation for Robotics
+    url: https://asrl.utias.utoronto.ca/~tdb/bib/barfoot_ser24.pdf
+    source: Timothy Barfoot
+    kind: book
+    level: advanced
+    note: The maths behind sensor fusion, done properly. Free PDF.
+- title: 'Books: seeing, learning and working together'
+  summary: Computer vision, machine learning, and many robots at once.
+  tutorials:
+  - title: 'Computer Vision: Algorithms and Applications'
+    url: https://szeliski.org/Book/
+    source: Richard Szeliski
+    kind: book
+    level: intermediate
+    cost: signup
+    note: Covers almost everything in vision. The author sends you the PDF for free.
+  - title: Foundations of Computer Vision
+    url: https://visionbook.mit.edu/
+    source: Torralba, Isola and Freeman
+    kind: book
+    level: intermediate
+    note: A recent textbook that joins classic vision and deep learning. Free online.
+  - title: Multiple View Geometry in Computer Vision
+    url: https://www.robots.ox.ac.uk/~vgg/hzbook/
+    source: Richard Hartley and Andrew Zisserman
+    kind: book
+    level: advanced
+    cost: paid
+    note: The reference for cameras and 3D. Sample chapters and code are free.
+  - title: Dive into Deep Learning
+    url: https://d2l.ai/
+    source: Aston Zhang and others
+    kind: book
+    level: intermediate
+    tools: [Python]
+    note: Every idea comes with code you can run in the browser.
+  - title: Deep Learning
+    url: https://www.deeplearningbook.org/
+    source: Goodfellow, Bengio and Courville
+    kind: book
+    level: advanced
+    note: The theory in full. Free to read online.
+  - title: 'Reinforcement Learning: An Introduction'
+    url: http://incompleteideas.net/book/the-book-2nd.html
+    source: Richard Sutton and Andrew Barto
+    kind: book
+    level: intermediate
+    note: Start here for robots that learn by trial and error. Free from the authors.
+  - title: Lectures on Network Systems
+    url: https://fbullo.github.io/lns/
+    source: Francesco Bullo
+    kind: book
+    level: advanced
+    note: The maths of agreement and formation in groups of robots. Free PDF.
+  - title: Multiagent Systems
+    url: https://www.masfoundations.org/
+    source: Yoav Shoham and Kevin Leyton-Brown
+    kind: book
+    level: advanced
+    note: How independent agents compete, bargain and cooperate. Free PDF.
+- title: Courses from the IITs and IISc
+  summary: Full lecture courses on NPTEL, free to watch. Many can also be taken for a certificate when they run.
+  tutorials:
+  - title: Introduction to Robotics
+    url: https://nptel.ac.in/courses/107106090
+    source: IIT Madras (NPTEL)
+    kind: course
+    note: Mechanics, electrical drives and computer science of robots, each taught by a professor from that field.
+  - title: Robotics
+    url: https://nptel.ac.in/courses/112105249
+    source: IIT Kharagpur (NPTEL)
+    kind: course
+    level: intermediate
+    note: Dilip Kumar Pratihar on kinematics, dynamics, control, vision and motion planning.
+  - title: 'Robotics: Basics and Selected Advanced Concepts'
+    url: https://www.youtube.com/playlist?list=PLgMDNELGJ1CZT9pdEEkDylXFPLdcqxn0t
+    source: IISc Bengaluru (NPTEL)
+    kind: playlist
+    level: intermediate
+    length: 43 videos, 30 h 27 min
+    cover: s00h55Zv3p0
+    note: Ashitava Ghosal's course on arms, including parallel and flexible robots.
+  - title: Introduction to Robotics
+    url: https://nptel.ac.in/courses/112104298
+    source: IIT Kanpur (NPTEL)
+    kind: course
+    note: Ashish Dutta's introduction, with a mechanical engineer's view.
+  - title: 'Robotics and Control: Theory and Practice'
+    url: https://nptel.ac.in/courses/112107289
+    source: IIT Roorkee (NPTEL)
+    kind: course
+    level: intermediate
+    note: Goes further into control, with worked examples.
+  - title: Wheeled Mobile Robots
+    url: https://nptel.ac.in/courses/112106298
+    source: IIT Palakkad and IIT Madras (NPTEL)
+    kind: course
+    level: intermediate
+    note: Everything about robots on wheels, from geometry to control.
+  - title: Control Engineering for Robotics
+    url: https://www.youtube.com/playlist?list=PLwdnzlV3ogoX_MdgasKxhNt9nfPmyZu6c
+    source: IIT Guwahati (NPTEL)
+    kind: playlist
+    level: intermediate
+    length: 67 videos, 30 h 20 min
+    cover: XtIf2-v_ZNQ
+    note: Ends with controlling a quadrotor. YouTube lists the last lecture first.
+  - title: Control Systems
+    url: https://nptel.ac.in/courses/107106081
+    source: IIT Madras (NPTEL)
+    kind: course
+    note: A solid first course in control, by C. S. Shankar Ram.
+  - title: Computer Vision
+    url: https://nptel.ac.in/courses/106105216
+    source: IIT Kharagpur (NPTEL)
+    kind: course
+    level: intermediate
+    note: Jayanta Mukhopadhyay on geometry, features, stereo and deep learning.
+  - title: Reinforcement Learning
+    url: https://nptel.ac.in/courses/106106143
+    source: IIT Madras (NPTEL)
+    kind: course
+    level: advanced
+    note: Balaraman Ravindran's well-known course. Follows the book by Sutton and Barto.
+- title: University courses from around the world
+  summary: Real courses with lectures or notes that anyone can follow for free.
+  tutorials:
+  - title: Introduction to Robotics
+    url: https://www.youtube.com/playlist?list=PL8TPjNca6wUjmLrr91ohs-3Lf36YqxTOs
+    source: Stanford
+    kind: playlist
+    level: intermediate
+    length: 16 videos, 18 h 48 min
+    cover: 0yD3uBshJB0
+    note: Oussama Khatib's famous lectures on robot arms. Old recordings, but the subject has not changed.
+  - title: 'Programming for Robotics: ROS'
+    url: https://rsl.ethz.ch/education-students/lectures/ros.html
+    source: ETH Zürich
+    kind: course
+    tools: [ROS 2]
+    note: A short, practical ROS course with slides and exercises.
+  - title: 'Mobile robotics: online training'
+    url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGSeTU35ojkOdsscnenP2Cqx
+    source: Cyrill Stachniss
+    kind: playlist
+    level: intermediate
+    length: 28 videos, 16 h 14 min
+    cover: aGNPtwQyI-4
+    note: University lectures and five-minute explainers on Bayes filters, grid maps and more.
+  - title: F1TENTH autonomous racing
+    url: https://www.youtube.com/playlist?list=PL7rtKJAz_mPcyqpxfLZOQvFDyu4rEEtKS
+    source: University of Pennsylvania
+    kind: playlist
+    level: intermediate
+    length: 30 videos, 28 h 31 min
+    tools: [ROS]
+    cover: hXmGTKom4O8
+    note: Learn to race a small self-driving car, from driving along a wall to planning.
+  - title: MIT Robotic Manipulation
+    url: https://manipulation.csail.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    tools: [Python]
+    note: Russ Tedrake's course notes, with code you can run in the browser.
+  - title: MIT Underactuated Robotics
+    url: https://underactuated.csail.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    tools: [Python]
+    note: Russ Tedrake's course notes on walking, running and balancing.
+  - title: 'MIT 16.485: Visual Navigation for Autonomous Vehicles'
+    url: https://vnav.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    note: Open lecture notes and labs from MIT's class on vision-based navigation.
+  - title: 'Stanford CS231n: Deep Learning for Computer Vision (2025)'
+    url: https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16
+    source: Stanford
+    kind: playlist
+    level: advanced
+    length: 18 videos, 21 h 13 min
+    tools: [Python]
+    cover: 2fq9wYslV0A
+    note: Stanford's full course, for when you want to know how the networks work.
+  - title: Optimal Control and Reinforcement Learning
+    url: https://optimalcontrol.ri.cmu.edu/
+    source: Carnegie Mellon
+    kind: course
+    level: advanced
+    note: How to make robots move fast and precisely. Lectures, notes and homework are open.
+  - title: 'CS 185/285: Deep Reinforcement Learning'
+    url: https://www.youtube.com/playlist?list=PLKq1TCpsv3Y4
+    source: UC Berkeley
+    kind: playlist
+    level: advanced
+    length: 27 videos, 36 h 23 min
+    cover: DD8APgTEix4
+    note: The course on robots that learn. These are the 2026 lectures.
+  - title: Michigan Robotics online courses
+    url: https://robotics.umich.edu/academics/courses/online-courses/
+    source: University of Michigan
+    kind: course
+    note: Complete courses with videos, books and homework. ROB 101 teaches linear algebra through robots.
+- title: Online courses with exercises
+  summary: Courses that check your work as you go. Prices change, so look before you sign up.
+  tutorials:
+  - title: CS50's Introduction to Programming with Python
+    url: https://cs50.harvard.edu/python/
+    source: Harvard
+    kind: course
+    tools: [Python]
+    note: One of the best first programming courses anywhere.
+  - title: QUT Robot Academy
+    url: https://robotacademy.net.au/
+    source: QUT Robot Academy
+    kind: course
+    note: Peter Corke's short, searchable lessons on poses, rotations, arms and vision.
+  - title: ROS 2 Basics in Python
+    url: https://app.theconstruct.ai/courses/ros2-basics-in-5-days-v2-python-268/
+    source: The Construct
+    kind: course
+    cost: trial
+    tools: [ROS 2, Python]
+    note: A structured course with simulated robots to practise on.
+  - title: MATLAB Onramp
+    url: https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted
+    source: MathWorks
+    kind: course
+    cost: signup
+    tools: [MATLAB]
+    note: Two hours in the browser and you can read the MATLAB examples on this site.
+  - title: Simulink Onramp
+    url: https://matlabacademy.mathworks.com/details/simulink-onramp/simulink
+    source: MathWorks
+    kind: course
+    cost: signup
+    tools: [Simulink]
+    note: The same for Simulink, used in many control and drone tutorials.
+  - title: Modern Robotics specialization
+    url: https://www.coursera.org/specializations/modernrobotics
+    source: Northwestern (Coursera)
+    kind: course
+    level: intermediate
+    cost: paid
+    note: Six courses that follow the Modern Robotics book, ending with a robot that picks and places.
+  - title: Self-Driving Cars specialization
+    url: https://www.coursera.org/specializations/self-driving-cars
+    source: University of Toronto (Coursera)
+    kind: course
+    level: advanced
+    cost: paid
+    tools: [Python, CARLA]
+    note: Control, localisation, vision and planning for a car, with projects in the CARLA simulator.
+  - title: Self-Driving Cars with Duckietown
+    url: https://www.edx.org/learn/technology/eth-zurich-self-driving-cars-with-duckietown
+    source: ETH Zürich (edX)
+    kind: course
+    level: intermediate
+    cost: paid
+    tools: [ROS]
+    note: Get a small robot car to drive through a model town, in simulation or for real.
+  - title: Machine Learning specialization
+    url: https://www.coursera.org/specializations/machine-learning-introduction
+    source: Stanford and DeepLearning.AI (Coursera)
+    kind: course
+    cost: paid
+    tools: [Python]
+    note: Andrew Ng's introduction, the usual way into machine learning.
+  - title: Practical Deep Learning for Coders
+    url: https://course.fast.ai/
+    source: fast.ai
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: Train a working image classifier in the first lesson, learn why it works later.
+  - title: Deep Reinforcement Learning Course
+    url: https://huggingface.co/learn/deep-rl-course/unit0/introduction
+    source: Hugging Face
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: Learn the method itself first, with small games you can train at home.
+  - title: Hugging Face Robotics Course
+    url: https://huggingface.co/learn/robotics-course
+    source: Hugging Face
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: From classical robotics to robots that learn, with practical exercises.
+  - title: Physical AI learning
+    url: https://docs.nvidia.com/learning/physical-ai/
+    source: NVIDIA
+    kind: course
+    level: intermediate
+    tools: [Isaac Sim]
+    note: Free, self-paced courses on Isaac Sim and Isaac Lab. Needs a good NVIDIA graphics card.

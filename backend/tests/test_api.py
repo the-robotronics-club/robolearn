@@ -1,5 +1,10 @@
-from robolearn import catalog, links
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+from robolearn import catalog, limits, links
 from robolearn.config import settings
+from robolearn.main import app
 from robolearn.schemas import Video
 
 TUTORIAL = {
@@ -176,3 +181,82 @@ def test_unknown_addresses(anon):
     assert anon.get("/api/problems").status_code == 404
     page = anon.get("/../../backend/pyproject.toml")
     assert "setuptools" not in page.text
+
+
+def test_guessing_passwords_is_slowed_down(client_for, anon):
+    name = client_for().username
+    form = {"username": name, "password": "correct horse"}
+    for _ in range(20):  # signing in correctly never counts
+        assert anon.post("/api/auth/login", json=form).status_code == 200
+    for _ in range(10):
+        assert anon.post("/api/auth/login", json=form | {"password": "wrong"}).status_code == 401
+    refused = anon.post("/api/auth/login", json=form | {"username": name.upper()})
+    assert refused.status_code == 429 and "Try again in 15 min" in refused.json()["detail"]
+    elsewhere = TestClient(app, client=("203.0.113.9", 1))
+    assert elsewhere.post("/api/auth/login", json=form).status_code == 200, "others can still sign in"
+
+
+def test_a_limit_ends(monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr(limits.time, "monotonic", lambda: now[0])
+    limit = limits.Limit(2, minutes=1)
+    limit.use("a"), limit.use("a"), limit.use("b")
+    with pytest.raises(HTTPException):
+        limit.use("a")
+    now[0] += 61
+    limit.use("a")
+
+
+def test_the_cookie_is_secure_over_https(client_for):
+    form = {"username": client_for().username, "password": "correct horse"}
+    for base, secure in (("https://testserver", True), ("http://testserver", False)):
+        cookie = TestClient(app, base_url=base).post("/api/auth/login", json=form).headers["set-cookie"].lower()
+        assert ("secure" in cookie) == secure and "httponly" in cookie
+
+
+def test_oversized_requests_are_refused(anon):
+    assert anon.put("/api/progress", content=b"x" * 1_000_001).status_code == 413
+    assert anon.put("/api/progress", content=iter([b"x"])).status_code == 413
+
+
+def test_a_suggested_tutorial_is_kept_until_it_is_added(client_for, anon):
+    teacher, student = client_for("instructor"), client_for()
+    send = {"kind": "tutorial", "url": "https://youtu.be/abcdefghijk?t=5", "path": "drones", "note": "Very clear."}
+    url = "https://www.youtube.com/watch?v=abcdefghijk"
+    assert anon.post("/api/suggestions", json=send).json() == {"url": url}
+    assert student.post("/api/suggestions", json=send | {"note": "", "path": "no-such-path"}).status_code == 201
+    assert student.get("/api/manage/suggestions").status_code == 403
+    entry = next(e for e in teacher.get("/api/manage/suggestions").json() if e["url"] == url)
+    assert entry["path"] == "drones" and [m["by"] for m in entry["messages"]] == [student.username, None]
+
+    added = path_doc("suggested", stages=[{"title": "Start", "tutorials": [TUTORIAL | {"url": url, "kind": "video"}]}])
+    assert teacher.post("/api/manage/paths", json=added).status_code == 201
+    try:
+        assert url not in [e["url"] for e in teacher.get("/api/manage/suggestions").json()]
+        again = anon.post("/api/suggestions", json=send)
+        assert again.status_code == 409 and "Underwater robots" in again.json()["detail"]
+    finally:
+        teacher.delete("/api/manage/paths/suggested")
+
+
+def test_a_problem_is_reported_and_dismissed(client_for, anon):
+    teacher, url = client_for("instructor"), some_urls("drones", 1)[0]
+    report = {"kind": "problem", "url": url, "note": "It says that the video is private."}
+    assert anon.post("/api/suggestions", json=report).status_code == 201
+    assert anon.post("/api/suggestions", json=report | {"url": "https://example.org/nothing"}).status_code == 404
+    entry = next(e for e in teacher.get("/api/manage/suggestions").json() if e["url"] == url)
+    assert entry["messages"][0]["note"] == report["note"]
+    about = {"kind": "problem", "url": url}
+    assert anon.post("/api/manage/suggestions/dismiss", json=about).status_code == 401
+    assert teacher.post("/api/manage/suggestions/dismiss", json=about).status_code == 204
+    assert url not in [e["url"] for e in teacher.get("/api/manage/suggestions").json()]
+
+
+def test_suggestions_cannot_be_used_to_spam(client_for, anon):
+    bad = {"kind": "tutorial", "url": "javascript:alert(1)"}
+    assert anon.post("/api/suggestions", json=bad).status_code == 422
+    send = {"kind": "tutorial", "url": "https://example.org/again-and-again"}
+    codes = [anon.post("/api/suggestions", json=send).status_code for _ in range(31)]
+    assert codes.count(201) == 30 and codes[-1] == 429
+    waiting = client_for("instructor").get("/api/manage/suggestions").json()
+    assert len(next(e for e in waiting if e["url"] == send["url"])["messages"]) == 20

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api, useAction, useLibrary, type Path, type Project, type Stage, type Tutorial } from "../api";
 import { COSTS, ErrorText, KINDS, Load, Notice, cap } from "../ui";
@@ -8,23 +8,46 @@ export default function Editor() {
   return (
     <Load query={useLibrary()}>
       {({ paths }) => {
-        const path = slug ? paths.find((p) => p.slug === slug) : { slug: "", title: "", summary: "", position: paths.length, stages: [] };
+        const path = slug ? paths.find((p) => p.slug === slug) : { slug: "", title: "", summary: "", position: paths.filter((p) => !p.shelf).length, shelf: false, stages: [] };
         return path ? <Form key={slug ?? "new"} start={path} isNew={!slug} /> : <p>There is no such path. <Link to="/manage">See all paths</Link></p>;
       }}
     </Load>
   );
 }
 
+export const isYouTube = (url: string) => /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url);
+
+/** A new entry for a link. YouTube fills in the details, anything else is typed in. */
+const blank = (url: string): Tutorial => ({ title: "", url, source: "", kind: "guide", level: "beginner", length: "", cost: "free", tools: [], cover: "", note: "" });
+const fromLink = async (url: string): Promise<Tutorial> =>
+  isYouTube(url) ? { ...blank(url), ...(await api<Partial<Tutorial>>(`/manage/lookup?url=${encodeURIComponent(url)}`)) } : blank(url);
+
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
 const swap = <T,>(list: T[], i: number, j: number) => list.map((x, k) => (k === i ? list[j] : k === j ? list[i] : x));
 
 function Form({ start, isNew }: { start: Path; isNew: boolean }) {
   const navigate = useNavigate();
-  const justSaved = useLocation().state?.saved === true;
+  // Suggestions sends people here with a link to add, or with one to look at.
+  const state: { saved?: boolean; find?: string; add?: { url: string; stage: number } } = useLocation().state ?? {};
+  const justSaved = state.saved === true;
+  const [focus, setFocus] = useState(state.find);
+  const adding = useRef(false);
   const [path, setPath] = useState(start);
   const [touched, setTouched] = useState(false);
   const patch = (change: Partial<Path>) => { setTouched(true); setPath((p) => ({ ...p, ...change })); };
   const setStage = (i: number, change: Partial<Stage>) => patch({ stages: path.stages.map((s, j) => (i === j ? { ...s, ...change } : s)) });
+  useEffect(() => {
+    const add = state.add;
+    if (!add || adding.current) return;
+    adding.current = true;
+    const put = (t: Tutorial) => {
+      setTouched(true);
+      setPath((p) => ({ ...p, stages: p.stages.map((s, i) => (i === add.stage && !s.tutorials.some((x) => x.url === t.url) ? { ...s, tutorials: [...s.tutorials, t] } : s)) }));
+      setFocus(t.url);
+    };
+    // When YouTube cannot be asked, the details are typed in.
+    fromLink(add.url).catch(() => blank(add.url)).then(put);
+  }, []);
   const save = useAction(() => (isNew ? api("/manage/paths", { json: path }) : api(`/manage/paths/${path.slug}`, { method: "PUT", json: path })), () => {
     setTouched(false);
     navigate(`/manage/paths/${path.slug}`, { replace: true, state: { saved: true } });
@@ -48,7 +71,7 @@ function Form({ start, isNew }: { start: Path; isNew: boolean }) {
           </div>
           <Field label="Summary" value={s.summary} maxLength={300} set={(summary) => setStage(i, { summary })} />
           {s.tutorials.map((t, k) => (
-            <TutorialFields key={`${k}-${t.url}`} t={t} set={(change) => setStage(i, { tutorials: s.tutorials.map((x, m) => (m === k ? { ...x, ...change } : x)) })}>
+            <TutorialFields key={`${k}-${t.url}`} t={t} focus={t.url === focus} set={(change) => setStage(i, { tutorials: s.tutorials.map((x, m) => (m === k ? { ...x, ...change } : x)) })}>
               <Moves what={t.title} i={k} n={s.tutorials.length} move={(j) => setStage(i, { tutorials: swap(s.tutorials, k, j) })}
                 remove={() => setStage(i, { tutorials: s.tutorials.filter((_, m) => m !== k) })} />
             </TutorialFields>
@@ -126,11 +149,15 @@ function ProjectFields({ project, set, stage }: { project: Project | null; set: 
   );
 }
 
-function TutorialFields({ t, set, children }: { t: Tutorial; set: (change: Partial<Tutorial>) => void; children: ReactNode }) {
-  const [open, setOpen] = useState(!t.note);
+function TutorialFields({ t, set, focus, children }: { t: Tutorial; set: (change: Partial<Tutorial>) => void; focus: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(!t.note || focus);
+  const entry = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (focus) { setOpen(true); entry.current?.scrollIntoView({ block: "center" }); }
+  }, [focus]);
   const [tools, setTools] = useState(t.tools.join(", "));
   return (
-    <div className="entry">
+    <div className={focus ? "entry focus" : "entry"} ref={entry}>
       <div className="entry-head">
         <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden>{open ? "▾" : "▸"}</span> {t.title || t.url}</button>
         {children}
@@ -156,7 +183,6 @@ function TutorialFields({ t, set, children }: { t: Tutorial; set: (change: Parti
   );
 }
 
-/** Paste a link: YouTube fills in the details, anything else is typed in. */
 function AddTutorial({ add, taken }: { add: (t: Tutorial) => void; taken: string[] }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState<ApiError | null>(null);
@@ -165,11 +191,9 @@ function AddTutorial({ add, taken }: { add: (t: Tutorial) => void; taken: string
     const link = url.trim();
     setError(null);
     if (!/^https?:\/\/\S+$/.test(link)) return setError(new ApiError(0, "Paste a full link, starting with https://"));
-    const blank: Tutorial = { title: "", url: link, source: "", kind: "guide", level: "beginner", length: "", cost: "free", tools: [], cover: "", note: "" };
     setBusy(true);
     try {
-      const isYouTube = /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(link);
-      const t = isYouTube ? { ...blank, ...(await api<Partial<Tutorial>>(`/manage/lookup?url=${encodeURIComponent(link)}`)) } : blank;
+      const t = await fromLink(link);
       if (taken.includes(t.url)) throw new ApiError(0, "That tutorial is already in this stage.");
       add(t);
       setUrl("");

@@ -19,6 +19,18 @@ stages:
     kind: guide
     tools: [Python]
     note: Short, readable Python versions of nearly every algorithm on this page. Run them and change them.
+  - title: How GPS works
+    url: https://ciechanow.ski/gps/
+    source: Bartosz Ciechanowski
+    kind: guide
+    note: An interactive article that builds GPS up from scratch, and shows why it is a few metres off.
+  - title: Navigation concepts
+    url: https://docs.nav2.org/rolling/getting_started/navigation_concepts/
+    source: Nav2
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Nav2]
+    note: The parts of a real navigation system and what each of them does.
   project:
     slug: build-a-world-to-get-lost-in
     title: Build a world to get lost in
@@ -36,6 +48,27 @@ stages:
 - title: Where am I?
   summary: Localisation and sensor fusion.
   tutorials:
+  - title: Kalman filters, visually explained
+    url: https://www.youtube.com/watch?v=IFeCIbljreY
+    source: Visually Explained
+    kind: video
+    length: 11 min
+    cover: IFeCIbljreY
+    note: The idea in pictures, before any of the maths.
+  - title: How a Kalman filter works, in pictures
+    url: https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/
+    source: Bzarg
+    kind: guide
+    level: intermediate
+    note: The article many engineers learned it from. Every equation has a drawing.
+  - title: Understanding Kalman Filters
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 7 videos, 52 min
+    cover: mwn8xhgNpFY
+    note: Builds up the Kalman filter with everyday examples.
   - title: Particle filter and Monte Carlo localization
     url: https://www.youtube.com/watch?v=MsYlueVDLI0
     source: Cyrill Stachniss
@@ -76,6 +109,19 @@ stages:
     cost: trial
     tools: [ROS 1]
     note: Combine GPS, a motion sensor and odometry.
+  - title: Kalman Filter Explained Through Examples
+    url: https://kalmanfilter.net/
+    source: KalmanFilter.net
+    kind: guide
+    level: intermediate
+    note: Work the numbers by hand until it clicks.
+  - title: Kalman and Bayesian Filters in Python
+    url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
+    source: Roger Labbe
+    kind: book
+    level: intermediate
+    tools: [Python]
+    note: Written as notebooks that you can run and change, with far more intuition than proofs.
   project:
     slug: find-yourself
     title: Find yourself
@@ -93,6 +139,13 @@ stages:
 - title: What is around me?
   summary: Mapping and SLAM.
   tutorials:
+  - title: Occupancy grids in 5 minutes
+    url: https://www.youtube.com/watch?v=8ckhPViqneg
+    source: Cyrill Stachniss
+    kind: video
+    length: 5 min
+    cover: 8ckhPViqneg
+    note: 'The kind of map most robots use: squares that are free, blocked or unknown.'
   - title: Laser Mapping
     url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/laser_mapping
     source: JdeRobot
@@ -107,6 +160,21 @@ stages:
     level: advanced
     tools: [ROS 2, Python]
     note: Build the map and track the robot on it at the same time, with noisy odometry.
+  - title: Line Mapper
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/line_mapper_pr
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [Python]
+    note: Turn laser scans of a warehouse into a clean map made of lines.
+  - title: Make a map with slam_toolbox
+    url: https://www.youtube.com/watch?v=hMTxb8Y2cxI
+    source: Robotics Back-End
+    kind: video
+    length: 15 min
+    tools: [ROS 2, Nav2]
+    cover: hMTxb8Y2cxI
+    note: Step by step in ROS 2, with a simulated robot.
   - title: 'Mobile robotics: online training'
     url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGSeTU35ojkOdsscnenP2Cqx
     source: Cyrill Stachniss
@@ -130,6 +198,28 @@ stages:
     level: intermediate
     tools: [ROS 2]
     note: Make 3D maps with a depth camera or lidar.
+  - title: Factor graphs in 5 minutes
+    url: https://www.youtube.com/watch?v=uuiaqGLFYa4
+    source: Cyrill Stachniss
+    kind: video
+    level: intermediate
+    length: 5 min
+    cover: uuiaqGLFYa4
+    note: The idea that modern SLAM systems are built on.
+  - title: Factor graphs and GTSAM
+    url: https://gtsam.org/tutorials/intro.html
+    source: Frank Dellaert
+    kind: guide
+    level: advanced
+    tools: [GTSAM]
+    note: A hands-on introduction to a library used in many SLAM systems.
+  - title: slam_toolbox
+    url: https://github.com/SteveMacenski/slam_toolbox
+    source: Steve Macenski
+    kind: guide
+    level: intermediate
+    tools: [ROS 2]
+    note: The documentation for the SLAM package most ROS 2 robots start with.
   project:
     slug: draw-the-map-as-you-go
     title: Draw the map as you go
@@ -147,6 +237,11 @@ stages:
 - title: How do I get there?
   summary: Path and motion planning.
   tutorials:
+  - title: Watch path finding work
+    url: https://qiao.github.io/PathFinding.js/visual/
+    source: PathFinding.js
+    kind: exercise
+    note: Draw walls, press start and compare A*, Dijkstra and others.
   - title: A* pathfinding explained
     url: https://www.youtube.com/watch?v=-L-WgKMFuhE
     source: Sebastian Lague
@@ -194,6 +289,61 @@ stages:
     level: advanced
     tools: [C++, Python]
     note: The planning library that MoveIt uses underneath.
+  - title: 'Path planning basics: Dijkstra'
+    url: https://www.youtube.com/watch?v=ZmQIkBws4LA
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 19 min
+    tools: [ROS]
+    cover: ZmQIkBws4LA
+    note: A live class that writes the algorithm for a robot.
+  - title: RRT, RRT* and random trees
+    url: https://www.youtube.com/watch?v=Ob3BIJkQJEw
+    source: Aaron Becker
+    kind: video
+    length: 11 min
+    cover: Ob3BIJkQJEw
+    note: A lively lecture on planning by growing a tree at random.
+  - title: Dynamic Window Approach
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/dynamic_window_approach
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [Python]
+    note: Dodge obstacles by trying out many short moves and choosing the best one.
+  - title: Follow a path with pure pursuit
+    url: https://www.youtube.com/watch?v=zMdoLO4kRKg
+    source: MATLAB
+    kind: video
+    level: intermediate
+    length: 11 min
+    tools: [MATLAB]
+    cover: zMdoLO4kRKg
+    note: Having a path is half the job. This is the simplest good way to stay on it.
+  - title: Understanding Model Predictive Control
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08ozoeoXgxPSBKLyd4YEHww8
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 10 videos, 1 h 39 min
+    tools: [MATLAB]
+    cover: 8U0xiOkDcmw
+    note: How self-driving cars look a few seconds ahead before they steer.
+  - title: First-time robot setup guide
+    url: https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/
+    source: Nav2
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: Everything your own robot needs before Nav2 will work on it.
+  - title: Nav2 tuning guide
+    url: https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/
+    source: Nav2
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Nav2]
+    note: For a robot that already drives, but not well yet.
   project:
     slug: get-there
     title: Get there

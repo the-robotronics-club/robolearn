@@ -4,14 +4,16 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
-from .api import auth, learn, manage
+from .api import auth, learn, manage, suggestions
 from .catalog import CatalogError
 from .config import settings
 
 app = FastAPI(title=settings.site_name, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 
+MAX_BODY = 1_000_000  # bytes; the longest path is about 30,000
+
 api = APIRouter(prefix="/api")
-for module in (auth, learn, manage):
+for module in (auth, learn, manage, suggestions):
     api.include_router(module.router)
 
 
@@ -31,7 +33,11 @@ def broken_content(request, exc: CatalogError):
 
 
 @app.middleware("http")
-async def security_headers(request, call_next):
+async def guard(request, call_next):
+    """Refuses oversized requests, and adds the security headers."""
+    size = request.headers.get("content-length", "0")
+    if "transfer-encoding" in request.headers or not size.isdecimal() or int(size) > MAX_BODY:
+        return JSONResponse({"detail": "That is too much to send at once"}, status_code=413)
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")

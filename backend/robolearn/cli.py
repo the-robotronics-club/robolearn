@@ -48,7 +48,11 @@ def update_playlists(_args) -> None:
 def serve(args) -> None:
     import uvicorn
 
-    uvicorn.run("robolearn.main:app", host=args.host, port=args.port, reload=args.reload)
+    # A tunnel or proxy on this computer may say who the visitor is, and that they came over HTTPS.
+    uvicorn.run(
+        "robolearn.main:app", host=args.host, port=args.port, reload=args.reload,
+        proxy_headers=True, forwarded_allow_ips="127.0.0.1",
+    )
 
 
 def create_user(args) -> None:

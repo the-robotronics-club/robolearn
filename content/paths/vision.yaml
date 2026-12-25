@@ -6,6 +6,11 @@ stages:
 - title: Images and OpenCV
   summary: Colour, edges and shapes.
   tutorials:
+  - title: Image kernels explained visually
+    url: https://setosa.io/ev/image-kernels/
+    source: Setosa
+    kind: guide
+    note: Change nine numbers and watch a photo blur, sharpen or turn into edges. Five minutes well spent.
   - title: OpenCV Python Tutorials
     url: https://www.youtube.com/playlist?list=PLzMcBGfZo4-lUA8uGjeXhBUUzPYc6vZRn
     source: Tech With Tim
@@ -14,6 +19,21 @@ stages:
     tools: [OpenCV, Python]
     cover: qCR2Weh64h4
     note: 'Short practical videos: load an image, find colours and corners, use a webcam.'
+  - title: Computer vision in Webots
+    url: https://www.youtube.com/playlist?list=PLt69C9MnPchkmyi-si4zTF8zUcy3CEtDr
+    source: Soft illusion
+    kind: playlist
+    length: 6 videos, 1 h 11 min
+    tools: [Webots, OpenCV]
+    cover: yi4e5FoVWbQ
+    note: Build a robot with a camera in the simulator and make it react to what it sees.
+  - title: But what is a convolution?
+    url: https://www.youtube.com/watch?v=KuXjwB4LzSA
+    source: 3Blue1Brown
+    kind: video
+    length: 23 min
+    cover: KuXjwB4LzSA
+    note: The one operation behind blurring, edge detection and most vision networks.
   - title: OpenCV-Python tutorials
     url: https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
     source: OpenCV docs
@@ -34,6 +54,14 @@ stages:
     length: 16 videos, 2 h 47 min
     cover: 7AlwDYmjrcs
     note: Why edge and feature detectors work, by Shree Nayar of Columbia University.
+  - title: Computer vision projects
+    url: https://www.youtube.com/playlist?list=PLMoSUbG1Q_r8jFS04rot-3NzidnV54Z2q
+    source: Murtaza's Workshop
+    kind: playlist
+    length: 33 videos, 23 h 19 min
+    tools: [OpenCV, Python]
+    cover: 9iEPzbG-xLE
+    note: Gesture control, face recognition, measuring distance with a webcam. Pick one that looks fun.
   project:
     slug: count-the-coins
     title: Count the coins
@@ -51,6 +79,11 @@ stages:
 - title: Cameras and geometry
   summary: Going from pixels to metres.
   tutorials:
+  - title: Cameras and lenses
+    url: https://ciechanow.ski/cameras-and-lenses/
+    source: Bartosz Ciechanowski
+    kind: guide
+    note: An interactive article on how light becomes an image, with models that you can drag around.
   - title: Camera calibration and stereo
     url: https://www.youtube.com/playlist?list=PL2zRqk16wsdoCCLpou-dGo7QQNks1Ppzo
     source: First Principles of Computer Vision
@@ -91,6 +124,47 @@ stages:
     level: advanced
     tools: [ROS 2, Python, OpenCV]
     note: Rebuild a scene from a robot's left and right cameras.
+  - title: Find the pose of an ArUco marker
+    url: https://www.youtube.com/watch?v=bS00Vs09Upw
+    source: Kevin Wood
+    kind: video
+    length: 8 min
+    tools: [OpenCV, Python]
+    cover: bS00Vs09Upw
+    note: Print a marker and let the camera work out where it is, live.
+  - title: Depth from two cameras
+    url: https://www.youtube.com/watch?v=gffZ3S9pBUE
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 11 min
+    tools: [OpenCV, Python]
+    cover: gffZ3S9pBUE
+    note: How stereo vision measures distance, first the idea and then the code.
+  - title: Measure distance with a depth camera
+    url: https://www.youtube.com/watch?v=mFLZkdH1yLE
+    source: Pysource
+    kind: video
+    level: intermediate
+    length: 24 min
+    tools: [OpenCV, Python, RealSense]
+    cover: mFLZkdH1yLE
+    note: Read distances from an Intel RealSense, a camera found on many robots.
+  - title: Point clouds with Open3D
+    url: https://www.youtube.com/watch?v=zF3MreN1w6c
+    source: Nicolai Nielsen
+    kind: video
+    length: 16 min
+    tools: [Open3D, Python]
+    cover: zF3MreN1w6c
+    note: 'A first look at 3D data: load it, view it, clean it up.'
+  - title: Point Cloud Library tutorials
+    url: https://pcl.readthedocs.io/projects/tutorials/en/latest/
+    source: PCL
+    kind: guide
+    level: advanced
+    tools: [PCL, C++]
+    note: 'The C++ library behind much 3D robot vision: filtering, finding planes, splitting objects apart.'
   project:
     slug: a-ruler-made-from-a-camera
     title: A ruler made from a camera
@@ -125,6 +199,30 @@ stages:
     tools: [YOLO, Python]
     cover: r0RspiLG260
     note: Collect images, label them and train a detector on a free online GPU.
+  - title: But what is a neural network?
+    url: https://www.youtube.com/watch?v=aircAruvnKk
+    source: 3Blue1Brown
+    kind: video
+    length: 19 min
+    cover: aircAruvnKk
+    note: Watch this before you train anything.
+  - title: Convolutional neural networks, simply explained
+    url: https://www.youtube.com/watch?v=zfiSAzpy9NM
+    source: codebasics
+    kind: video
+    length: 24 min
+    cover: zfiSAzpy9NM
+    note: Why networks for images look the way they do.
+  - title: CNN Explainer
+    url: https://poloclub.github.io/cnn-explainer/
+    source: Georgia Tech
+    kind: guide
+    note: Look inside a working network in your browser, one layer at a time.
+  - title: Teachable Machine
+    url: https://teachablemachine.withgoogle.com/
+    source: Google
+    kind: exercise
+    note: Train a small image classifier with your webcam, without writing code.
   - title: Ultralytics quickstart
     url: https://docs.ultralytics.com/quickstart
     source: Ultralytics
@@ -147,6 +245,36 @@ stages:
     tools: [Python]
     cover: 2fq9wYslV0A
     note: Stanford's full course, for when you want to know how the networks work.
+  - title: Image Classification
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/image_classification
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [Python]
+    note: Train a network to read handwritten digits, then test it live.
+  - title: Track and count objects
+    url: https://www.youtube.com/watch?v=OS5qI9YBkfk
+    source: Roboflow
+    kind: video
+    level: intermediate
+    length: 26 min
+    tools: [YOLO, Python]
+    cover: OS5qI9YBkfk
+    note: Detection tells you what is there. Tracking tells you it is the same one as before.
+  - title: Segment Anything 2
+    url: https://github.com/facebookresearch/sam2
+    source: Meta
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: Cuts out any object in a photo or video. The notebooks are the quickest way in.
+  - title: End-to-end Visual Control
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/end_to_end_visual_control
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [Python]
+    note: Train a network that turns camera images straight into driving commands.
   project:
     slug: a-detector-for-your-own-desk
     title: A detector for your own desk
@@ -164,6 +292,13 @@ stages:
 - title: Track your own motion
   summary: Use a camera to work out how the robot has moved.
   tutorials:
+  - title: Optical Flow Teleop
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/opticalflow_teleop
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [Python]
+    note: Steer a robot by moving your hand in front of a webcam.
   - title: Visual odometry with one camera
     url: https://www.youtube.com/watch?v=N451VeA8XRA
     source: Nicolai Nielsen
@@ -197,6 +332,20 @@ stages:
     length: 68 videos, 38 h 55 min
     cover: SyB7Wg1e62A
     note: A full university course on measuring the world from images.
+  - title: Monte Carlo Visual Localization
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/montecarlo_visual_loc
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [Python]
+    note: Work out where the robot is from its camera, with a particle filter.
+  - title: ORB-SLAM3
+    url: https://github.com/UZ-SLAMLab/ORB_SLAM3
+    source: University of Zaragoza
+    kind: guide
+    level: advanced
+    tools: [C++]
+    note: One of the best-known visual SLAM systems. Run it on a recorded flight first.
   project:
     slug: out-and-back
     title: Out and back

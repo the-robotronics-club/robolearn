@@ -1,18 +1,21 @@
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { projectsOf, tutorialsOf, useLibrary } from "../api";
+import { projectsOf, tutorialsOf, useLibrary, useSuggestions } from "../api";
 import { Load, useTitle } from "../ui";
 import Editor from "./Editor";
 import People from "./People";
+import Suggestions from "./Suggestions";
 
 export default function Manage() {
   useTitle("Manage");
+  const waiting = useSuggestions().data?.length ?? 0;
   return (
     <>
-      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/people">People</NavLink></nav>
+      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/suggestions">Suggestions{waiting > 0 && <span className="badge">{waiting}</span>}</NavLink><NavLink to="/manage/people">People</NavLink></nav>
       <Routes>
         <Route index element={<PathList />} />
         <Route path="new" element={<Editor />} />
         <Route path="paths/:slug" element={<Editor />} />
+        <Route path="suggestions" element={<Suggestions />} />
         <Route path="people" element={<People />} />
       </Routes>
     </>

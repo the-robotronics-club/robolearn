@@ -2,7 +2,7 @@
 ROBOLEARN := env -u PYTHONPATH backend/.venv/bin/robolearn
 PORT ?= 8000
 
-.PHONY: setup build run dev test links playlists
+.PHONY: setup build run share dev test links playlists
 
 setup: ## install everything, build the site and create the database
 	python3 -m venv backend/.venv
@@ -14,8 +14,13 @@ setup: ## install everything, build the site and create the database
 build:
 	cd frontend && npm run build
 
-run:
+run: ## upgrades the database first, if a new version needs it
+	@$(ROBOLEARN) migrate
 	$(ROBOLEARN) serve --port $(PORT)
+
+share: ## a public address for the site that `make run` is serving, until you press Ctrl+C
+	@command -v cloudflared >/dev/null || { echo "Install cloudflared first: https://github.com/cloudflare/cloudflared/releases"; exit 1; }
+	cloudflared tunnel --no-autoupdate --url http://127.0.0.1:$(PORT)
 
 dev: ## the same with live reload, on http://localhost:5173
 	@(cd frontend && API_URL=http://127.0.0.1:$(PORT) exec node_modules/.bin/vite) & site=$$!; \

@@ -9,7 +9,7 @@ export function useTitle(title?: string) {
 }
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-export const KINDS: Record<Kind, string> = { video: "Video", playlist: "Playlist", course: "Course", guide: "Guide", exercise: "Exercise" };
+export const KINDS: Record<Kind, string> = { video: "Video", playlist: "Playlist", course: "Course", guide: "Guide", exercise: "Exercise", book: "Book" };
 export const COSTS: Record<Cost, string> = { free: "Free", signup: "Free with sign-up", trial: "First unit free", paid: "Paid" };
 
 export function Notice({ kind = "info", children }: { kind?: "info" | "error"; children: ReactNode }) {
@@ -35,17 +35,20 @@ export function Meter({ value, of, label }: { value: number; of: number; label: 
   );
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function PathMeter({ path, done }: { path: Path; done: Set<string> }) {
-  const tutorials = tutorialsOf(path), projects = projectsOf(path);
-  const watched = tutorials.filter((t) => done.has(t.url)).length;
-  const built = projects.filter((p) => done.has(projectKey(path, p))).length;
-  const of = (n: number, all: number, word: string) => (watched + built > 0 ? `${n} of ` : "") + plural(all, word);
+  const books = path.shelf ? tutorialsOf(path).filter((t) => t.kind === "book") : [];
+  const groups = [
+    { word: "book", keys: books.map((t) => t.url) },
+    { word: path.shelf ? "course" : "tutorial", keys: tutorialsOf(path).filter((t) => !books.includes(t)).map((t) => t.url) },
+    { word: "project", keys: projectsOf(path).map((p) => projectKey(path, p)) },
+  ].filter((g) => g.keys.length > 0).map((g) => ({ ...g, n: g.keys.filter((k) => done.has(k)).length }));
+  const value = groups.reduce((sum, g) => sum + g.n, 0);
   return (
     <span className="path-meter">
-      {watched + built > 0 && <Meter value={watched + built} of={tutorials.length + projects.length} label={`${path.title} finished`} />}
-      <span>{of(watched, tutorials.length, "tutorial")}{projects.length > 0 && `, ${of(built, projects.length, "project")}`}</span>
+      {value > 0 && <Meter value={value} of={groups.reduce((sum, g) => sum + g.keys.length, 0)} label={`${path.title} finished`} />}
+      <span>{groups.map((g) => (value > 0 ? `${g.n} of ` : "") + plural(g.keys.length, g.word)).join(", ")}</span>
     </span>
   );
 }
@@ -56,6 +59,7 @@ const ICONS: Record<Kind, ReactNode> = {
   exercise: <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />,
   course: <path d="M12 5l9 4-9 4-9-4zM3 13.5l9 4 9-4" />,
   guide: <path d="M6 4h9l3 3v13H6zM9 10h6M9 13h6M9 16h4" />,
+  book: <path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
 };
 
 /** The picture for a tutorial: the video's own, or a plain tile for everything else. */
@@ -72,5 +76,5 @@ export function Cover({ t, large }: { t: Tutorial; large?: boolean }) {
       </span>
     );
   }
-  return <span className={`cover tile ${t.kind}`}><svg viewBox="0 0 24 24" aria-hidden>{ICONS[t.kind]}</svg>{t.source}</span>;
+  return <span className={`cover tile ${t.kind}`}><svg viewBox="0 0 24 24" aria-hidden>{ICONS[t.kind]}</svg><span>{t.source}</span></span>;
 }

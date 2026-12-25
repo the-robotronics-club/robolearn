@@ -1,0 +1,18 @@
+{"videos": [
+{"id": "2K5l_mIEzcw", "title": "How to code a Pick and Place for your Robot in C++ with MoveIt", "seconds": 3262},
+{"id": "TaXqrQpArAw", "title": "How to code Check Collision for your Robot in C++ with MoveIt", "seconds": 2896},
+{"id": "G4PoVUuEsVM", "title": "How to Attach and Detach an Object to End Effector to your robot for Manipulation with MoveIt", "seconds": 1587},
+{"id": "6x16I3LFdjc", "title": "How to use Rviz Motion Planning plugin for your Robot", "seconds": 1605},
+{"id": "DcgW0uLZT8A", "title": "How to Get your Robot End Effector Orientation in Quaternions using ROS", "seconds": 1606},
+{"id": "IVnJLZrJdY0", "title": "How to interface the MoveIt Configuration Package to Gazebo", "seconds": 3064},
+{"id": "Ifl1m9NmeVs", "title": "How to Motion Plan a Radom Path using MoveIt C++ API", "seconds": 1005},
+{"id": "JzjO-UmU4KU", "title": "How to Program the Motion Plan of a Robot using MoveIt C++ API and interface with Gazebo", "seconds": 292},
+{"id": "VA_mQnEP5Pg", "title": "How to check collision of an object with a robot arm", "seconds": 1350},
+{"id": "mssxW3VJ1IQ", "title": "How to Program the Motion Plan of a Robot using MoveIt C++ API", "seconds": 1484},
+{"id": "KAyX4Mf5n2E", "title": "How to Simulate Pick and Place in Gazebo with MoveIt", "seconds": 2047},
+{"id": "EConCn2WQHM", "title": "How to Grasp an Object for Robotics Pick and Place", "seconds": 2158},
+{"id": "NuE5eNwg13w", "title": "How to connect a RGB Depth camera and sense the environment with MoveIt and Gazebo", "seconds": 1077},
+{"id": "VbKAoNiLCYI", "title": "How to Pick and Place an Object with Custom 6-axis Robot using MoveIt and simulate in Gazebo", "seconds": 1885},
+{"id": "jgXeIXrckBc", "title": "How to use a 2D camera in ROS and simulate in Gazebo", "seconds": 1323},
+{"id": "JSH6lAvYCwI", "title": "How to Pick and Place with ROS using 2D Camera to detect the position of the object with OpenCV", "seconds": 2053}
+]}

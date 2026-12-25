@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export type Kind = "video" | "playlist" | "course" | "guide" | "exercise";
+export type Kind = "video" | "playlist" | "course" | "guide" | "exercise" | "book";
 export type Level = "beginner" | "intermediate" | "advanced";
 export type Cost = "free" | "signup" | "trial" | "paid";
 export interface Tutorial {
@@ -9,12 +9,16 @@ export interface Tutorial {
 }
 export interface Project { slug: string; title: string; brief: string; goals: string[]; tip: string; tools: string[]; helps: string[] }
 export interface Stage { title: string; summary: string; tutorials: Tutorial[]; project: Project | null }
-export interface Path { slug: string; title: string; summary: string; position: number; stages: Stage[] }
+/** A shelf is a list to choose from, such as books, instead of a path to follow. */
+export interface Path { slug: string; title: string; summary: string; position: number; shelf: boolean; stages: Stage[] }
 /** One video of a playlist. embed is false when its owner only lets it play on YouTube. */
 export interface Video { id: string; title: string; seconds: number; embed: boolean }
 export interface Library { site_name: string; paths: Path[]; playlists: Record<string, Video[]> }
 export interface User { username: string; display_name: string; role: "student" | "instructor" | "admin" }
 export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }> }
+
+/** What visitors sent in about one link. */
+export interface Suggestion { kind: "tutorial" | "problem"; url: string; path: string; messages: { note: string; by: string | null; at: string }[] }
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -55,6 +59,7 @@ export async function api<T>(path: string, init: { method?: string; json?: unkno
 
 export const useMe = () => useQuery<User | null, ApiError>({ queryKey: ["me"], queryFn: () => api("/auth/me") });
 export const usePeople = () => useQuery<Person[], ApiError>({ queryKey: ["people"], queryFn: () => api("/manage/people") });
+export const useSuggestions = (enabled = true) => useQuery<Suggestion[], ApiError>({ queryKey: ["suggestions"], queryFn: () => api("/manage/suggestions"), enabled });
 export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
 
 /** A write that refreshes everything on screen afterwards. */

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { videoUrl, videosOf, youtubeId, type Library, type Progress, type Tutorial, type Video } from "./api";
+import { ReportProblem } from "./Suggest";
 import { COSTS, Cover, KINDS, Meter, cap } from "./ui";
 
 export function Player({ id, title, list }: { id: string; title: string; list?: boolean }) {
@@ -76,6 +77,7 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
   const watched = videos.filter((v) => progress.done.has(videoUrl(v))).length;
   const facts = [KINDS[t.kind], t.source, t.length, cap(t.level), t.cost !== "free" && COSTS[t.cost]].filter(Boolean);
   const name = useRef<HTMLElement>(null);
+  const [reporting, setReporting] = useState(false);
   const close = () => play(null);
   return (
     <li id={id} className={`tutorial${done ? " done" : ""}${here ? " here" : ""}`}>
@@ -94,11 +96,15 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
             <p className="part"><Meter value={watched} of={videos.length} label={`${t.title} finished`} />{watched} of {videos.length} videos finished</p>
           )}
         </div>
-        <label className="tick">
-          <input type="checkbox" checked={done} onChange={(e) => progress.toggle(t.url, e.target.checked)} />
-          <span>Finished<span className="sr">: {t.title}</span></span>
-        </label>
+        <div className="marks">
+          <label className="tick">
+            <input type="checkbox" checked={done} onChange={(e) => progress.toggle(t.url, e.target.checked)} />
+            <span>Finished<span className="sr">: {t.title}</span></span>
+          </label>
+          <button className="link" aria-expanded={reporting} onClick={() => setReporting(!reporting)}>Problem?<span className="sr"> Report one with {t.title}</span></button>
+        </div>
       </div>
+      {reporting && <ReportProblem t={t} close={() => setReporting(false)} />}
       {playing && (videos.length ? <Playlist t={t} videos={videos} progress={progress} close={close} /> : (
         <>
           <Player id={youtubeId(t)} title={t.title} list={t.kind === "playlist"} />

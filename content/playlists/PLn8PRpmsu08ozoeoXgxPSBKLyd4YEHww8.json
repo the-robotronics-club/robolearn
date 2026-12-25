@@ -1,0 +1,12 @@
+{"videos": [
+{"id": "8U0xiOkDcmw", "title": "Why Use Model Predictive Control? | Understanding MPC, Part 1", "seconds": 291},
+{"id": "cEWnixjNdzs", "title": "What is Model Predictive Control? | Understanding MPC, Part 2", "seconds": 368},
+{"id": "dAPRamI6k7Q", "title": "Model Predictive Control Design Parameters | Understanding MPC, Part 3", "seconds": 492},
+{"id": "hkYf-Chqwdw", "title": "Adaptive, Gain-Scheduled and Nonlinear Model Predictive Control | Understanding MPC, Part 4", "seconds": 360},
+{"id": "1MpbPd6Ri-8", "title": "How To Run Model Predictive Control Faster | Understanding MPC, Part 5", "seconds": 455},
+{"id": "evyvdvApPLY", "title": "How to Design a Model Predictive Control Controller with Simulink | Understanding MPC, Part 6", "seconds": 593},
+{"id": "aQhpvrQPxD4", "title": "Adaptive Model Predictive Control Design with Simulink | Understanding MPC, Part 7", "seconds": 501},
+{"id": "4aEWX05v9pk", "title": "Nonlinear Model Predictive Control Design | Understanding MPC, Part 8", "seconds": 1090},
+{"id": "7J4d1NEsIpM", "title": "Nonlinear Model Predictive Control Deployment to Speedgoat Hardware | Understanding MPC, Part 9", "seconds": 743},
+{"id": "DvDSkyDHb9o", "title": "System Identification and MPC Design using a Low-Cost Bi-Copter Hardware", "seconds": 1042}
+]}

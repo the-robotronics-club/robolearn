@@ -16,6 +16,7 @@ import uuid  # noqa: E402
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from robolearn import limits  # noqa: E402
 from robolearn.cli import migrate  # noqa: E402
 from robolearn.db import SessionLocal, engine  # noqa: E402
 from robolearn.main import app  # noqa: E402
@@ -28,6 +29,12 @@ def database():
     yield
     engine.dispose()
     shutil.rmtree(_TEMP, ignore_errors=True)
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    for limit in (limits.GUESSES, limits.GUESSES_IN_ALL, limits.SIGN_UPS, limits.SUGGESTIONS):
+        limit.clear()
 
 
 @pytest.fixture

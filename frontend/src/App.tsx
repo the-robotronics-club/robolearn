@@ -1,11 +1,14 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { api, useAction, useLibrary, useMe } from "./api";
+import { api, useAction, useLibrary, useMe, useSuggestions } from "./api";
 import Account from "./pages/Account";
 import Home from "./pages/Home";
 import PathPage from "./pages/PathPage";
 import Progress from "./pages/Progress";
 import Tutorials from "./pages/Tutorials";
+
+const CLUB = "The Robotronics Club, IIT Mandi";
+const CLUB_URL = "https://github.com/the-robotronics-club";
 
 const Manage = lazy(() => import("./manage/Manage"));
 
@@ -28,16 +31,20 @@ function ThemeButton() {
 }
 
 export default function App() {
-  const site = useLibrary().data?.site_name ?? "RoboLearn";
+  const library = useLibrary().data;
+  const site = library?.site_name ?? "RoboLearn";
+  const shelves = library?.paths.filter((p) => p.shelf) ?? [];
   const me = useMe();
   const { pathname, hash } = useLocation();
   const signOut = useAction(() => api("/auth/logout", { method: "POST" }));
   const user = me.data;
   const staff = user && user.role !== "student";
+  const waiting = useSuggestions(!!staff).data?.length ?? 0;
+  const inPaths = pathname === "/" || (pathname.startsWith("/paths/") && !shelves.some((p) => pathname === `/paths/${p.slug}`));
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
-    if (pathname === "/") document.title = site;
+    if (pathname === "/") document.title = `${site} · ${CLUB}`;
   }, [pathname, hash, site]);
 
   return (
@@ -45,12 +52,13 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site">
         <div className="bar">
-          <Link to="/" className="brand"><img src="/icon.svg" alt="" width={26} height={26} />{site}</Link>
+          <Link to="/" className="brand"><img src="/icon.svg" alt="" width={30} height={30} /><span>{site}<small>{CLUB}</small></span></Link>
           <nav aria-label="Main">
-            <Link to="/" className={pathname === "/" || pathname.startsWith("/paths/") ? "active" : undefined} aria-current={pathname === "/" ? "page" : undefined}>Paths</Link>
+            <Link to="/" className={inPaths ? "active" : undefined} aria-current={pathname === "/" ? "page" : undefined}>Paths</Link>
             <NavLink to="/tutorials">All tutorials</NavLink>
+            {shelves.map((p) => <NavLink key={p.slug} to={`/paths/${p.slug}`}>{p.title}</NavLink>)}
             <NavLink to="/progress">My progress</NavLink>
-            {staff && <NavLink to="/manage">Manage</NavLink>}
+            {staff && <NavLink to="/manage">Manage{waiting > 0 && <span className="badge" title={`${waiting} waiting`}>{waiting}</span>}</NavLink>}
           </nav>
           <div className="account">
             <ThemeButton />
@@ -74,6 +82,15 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <footer className="site">
+        <div>
+          <img src="/club.png" alt="" width={48} height={48} />
+          <p>
+            <strong>{site} is a project of <a href={CLUB_URL}>{CLUB}</a>.</strong><br />
+            The tutorials belong to the people who made them. <a href={`${CLUB_URL}/robolearn`}>Source code</a>
+          </p>
+        </div>
+      </footer>
     </>
   );
 }

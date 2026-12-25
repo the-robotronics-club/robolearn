@@ -28,8 +28,8 @@ class Strict(BaseModel):
 class Tutorial(Strict):
     title: _text(1, 160)
     url: Url
-    source: _text(1, 60)  # who made it: a channel, a site or a university
-    kind: Literal["video", "playlist", "course", "guide", "exercise"]
+    source: _text(1, 60)  # who made it: a channel, a site, a university or the authors
+    kind: Literal["video", "playlist", "course", "guide", "exercise", "book"]
     level: Literal["beginner", "intermediate", "advanced"] = "beginner"
     length: _text(0, 40) = ""
     cost: Literal["free", "signup", "trial", "paid"] = "free"
@@ -62,6 +62,7 @@ class LearningPath(Strict):
     title: _text(1, 80)
     summary: _text(0, 300) = ""
     position: int = 0
+    shelf: bool = False  # a list to choose from, such as books, instead of a path to follow from start to end
     stages: list[Stage] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -101,6 +102,20 @@ class ProgressIn(Strict):
 
     done: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
     undone: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
+
+
+class SuggestionIn(Strict):
+    """From a visitor: a tutorial worth adding, or a problem with one that is on the site."""
+
+    kind: Literal["tutorial", "problem"]
+    url: Url
+    note: _text(0, 500) = ""
+    path: _text(0, 64) = ""  # where it belongs, if they know
+
+
+class DismissIn(Strict):
+    kind: Literal["tutorial", "problem"]
+    url: _text(1, 500)
 
 
 class PersonIn(Strict):
