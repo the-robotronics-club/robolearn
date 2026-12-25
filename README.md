@@ -8,6 +8,10 @@ An open-source learning platform for robotics: structured learning paths through
 
 It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video. A separate page lists books and full courses. Ten small robot problems check themselves: you write a few lines of Python and watch what the robot does with them.
 
+[![RoboLearn in four and a half minutes, on YouTube](https://i.ytimg.com/vi/ZEWiM0i_2ro/maxresdefault.jpg)](https://youtu.be/ZEWiM0i_2ro)
+
+**[Watch the demo on YouTube](https://youtu.be/ZEWiM0i_2ro)**: a tour of the whole site in four and a half minutes. The members and numbers in it are made up.
+
 ## Run it
 
 You need Python 3.10 or later and Node 22. On Ubuntu, also `sudo apt install python3-venv`.
