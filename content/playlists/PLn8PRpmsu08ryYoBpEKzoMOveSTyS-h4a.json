@@ -1,0 +1,8 @@
+{"videos": [
+{"id": "6qV3YjFppuc", "title": "Understanding Sensor Fusion and Tracking, Part 1: What Is Sensor Fusion?", "seconds": 755},
+{"id": "0rlvvYgmTvI", "title": "Understanding Sensor Fusion and Tracking, Part 2: Fusing a Mag, Accel, & Gyro Estimate", "seconds": 961},
+{"id": "hN8dL55rP5I", "title": "Understanding Sensor Fusion and Tracking, Part 3: Fusing a GPS and IMU to Estimate Pose", "seconds": 841},
+{"id": "hJG08iWlres", "title": "Understanding Sensor Fusion and Tracking, Part 4: Tracking a Single Object With an IMM Filter", "seconds": 968},
+{"id": "IIt1LHIHYc4", "title": "Understanding Sensor Fusion and Tracking, Part 5: How to Track Multiple Objects at Once", "seconds": 928},
+{"id": "r0THmp0WxJI", "title": "Understanding Sensor Fusion and Tracking, Part 6: What Is Track-Level Fusion?", "seconds": 926}
+]}

@@ -1,0 +1,238 @@
+slug: ground-robots
+title: Ground robots
+summary: Wheeled robots from first simulation to driving themselves around a building.
+position: 2
+stages:
+- title: Your first simulated robot
+  summary: Get something moving before you build anything.
+  tutorials:
+  - title: Webots Crash Course
+    url: https://www.youtube.com/playlist?list=PLt69C9MnPchkLuNNc4q9SeMFA96_v4THJ
+    source: Soft illusion
+    kind: playlist
+    length: 16 videos, 2 h 43 min
+    tools: [Webots]
+    cover: 2CWHfbuEbAY
+    note: Build a robot in Webots, add sensors and write its controller.
+  - title: Build a differential drive robot in Webots
+    url: https://www.youtube.com/watch?v=AZlNoCJvHXY
+    source: Kajal Gada
+    kind: video
+    length: 20 min
+    tools: [Webots]
+    cover: AZlNoCJvHXY
+    note: Put together a two-wheeled robot in Webots R2025a, from an empty world.
+  - title: TurtleBot3 simulation
+    url: https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/
+    source: ROBOTIS
+    kind: guide
+    tools: [Gazebo, ROS 2]
+    note: The standard teaching robot, driving in Gazebo.
+  - title: Make a wall follower with ROS 2
+    url: https://www.youtube.com/watch?v=qO7Y1PCkB8g
+    source: The Construct
+    kind: video
+    length: 18 min
+    tools: [ROS 2]
+    cover: qO7Y1PCkB8g
+    note: Write a wall follower in Python or C++, in simulation and on a real robot.
+  project:
+    slug: escape-the-maze
+    title: Escape the maze
+    brief: Build a small maze in Webots and a two-wheeled robot that finds its own way out.
+    goals:
+    - The maze has at least four turns and one dead end
+    - The robot gets out by itself from two different starting points
+    - It does not touch a wall on the way
+    tip: Following one wall is enough, as long as the exit is on the outside edge.
+    tools: [Webots]
+    helps:
+    - https://www.youtube.com/watch?v=AZlNoCJvHXY
+    - https://www.youtube.com/playlist?list=PLt69C9MnPchkLuNNc4q9SeMFA96_v4THJ
+    - https://www.youtube.com/watch?v=qO7Y1PCkB8g
+- title: Solve driving problems with JdeRobot
+  summary: Short exercises that each teach one idea. Set up Robotics Academy first.
+  tutorials:
+  - title: Set up Robotics Academy
+    url: https://jderobot.github.io/RoboticsAcademy/user_guide/
+    source: JdeRobot
+    kind: guide
+    tools: [Docker]
+    note: Install Docker, download the image and open your first exercise. Do this once.
+  - title: Basic Vacuum Cleaner
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/vacuum_cleaner
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python]
+    note: Cover as much of a house as you can without a map.
+  - title: Visual Follow Line
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python, OpenCV]
+    note: Steer a racing car along a red line with a camera and a PID controller.
+  - title: Local navigation with VFF
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/obstacle_avoidance
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Get round obstacles by treating them as things that push the robot away.
+  - title: Localized Vacuum Cleaner
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/vacuum_cleaner_loc
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Clean the same house again, this time knowing where you are.
+  - title: Autoparking
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/autoparking
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Find a free space and park in it.
+  - title: Road Junction
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/car_junction
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Stop at the sign, wait for traffic to pass, then cross.
+  - title: Follow Person
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/follow_person
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, OpenCV]
+    note: Follow one person through a hospital using a neural network detector.
+  - title: Amazon Warehouse
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/amazon_warehouse/
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python]
+    note: Plan routes that carry shelves to where they are needed.
+  project:
+    slug: beat-your-own-lap-time
+    title: Beat your own lap time
+    brief: Get a clean lap in the Visual Follow Line exercise. Then make it faster, and learn what each change really does.
+    goals:
+    - The car completes three laps in a row without leaving the track
+    - Your best lap is at least 20% faster than your first clean one
+    - You keep a list of every change and what it did to the time
+    tip: Change one thing at a time. Slowing down in bends and speeding up on straights usually gains the most.
+    tools: [ROS 2, Python, OpenCV]
+    helps:
+    - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+- title: Build a real robot
+  summary: Two series that take you all the way to hardware.
+  tutorials:
+  - title: Building a mobile robot
+    url: https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT
+    source: Articulated Robotics
+    kind: playlist
+    level: intermediate
+    length: 23 videos, 8 h 35 min
+    tools: [ROS 2, Gazebo, Hardware]
+    cover: OWeLUSzxMsw
+    note: 'A complete build: design, simulation, motors, lidar, camera, navigation.'
+  - title: Building your first ROS 2 robot
+    url: https://www.youtube.com/playlist?list=PLK0b4e05LnzZFFnkMvb3O8zilh0J8VckB
+    source: The Construct
+    kind: playlist
+    length: 7 videos, 1 h 30 min
+    tools: [ROS 2, Hardware]
+    cover: o8qYwTqQJ3Y
+    note: A shorter route to a first ROS 2 robot, including the wiring.
+  - title: Build Your First ROS 2 Based Robot
+    url: https://app.theconstruct.ai/courses/build-your-first-ros2-based-robot-309/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    tools: [ROS 2]
+    note: Build, program and simulate your own robot from scratch.
+  - title: ros2_control in Gazebo
+    url: https://www.youtube.com/watch?v=_F8wVuiEmww
+    source: Aleksandar Haber
+    kind: video
+    level: intermediate
+    length: 1 h
+    tools: [ROS 2, Gazebo]
+    cover: _F8wVuiEmww
+    note: The standard way to connect ROS 2 to motors, tried out in simulation.
+  project:
+    slug: drive-exactly-one-metre
+    title: Drive exactly one metre
+    brief: Robots guess how far they have gone by counting wheel turns. Find out how good that guess is on yours, then improve it.
+    goals:
+    - Told to drive 1 m, the robot stops within 2 cm, five times in a row
+    - Told to turn a full circle, it ends within 5 degrees
+    - You drive a square both clockwise and anticlockwise, and compare where the robot thinks it is with a tape measure
+    tip: The wheel size mostly affects the distance, and the gap between the wheels mostly affects the turns. No robot yet? Use a simulated one and give it slightly wrong wheel sizes.
+    tools: [ROS 2, Hardware]
+    helps:
+    - https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT
+    - https://www.youtube.com/playlist?list=PLK0b4e05LnzZFFnkMvb3O8zilh0J8VckB
+    - https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/
+- title: Make it navigate
+  summary: Mapping, localisation and planning with ready-made packages.
+  tutorials:
+  - title: Easy SLAM with ROS using slam_toolbox
+    url: https://www.youtube.com/watch?v=ZaiA3hWaRzE
+    source: Articulated Robotics
+    kind: video
+    level: intermediate
+    length: 26 min
+    tools: [ROS 2]
+    cover: ZaiA3hWaRzE
+    note: Drive around and watch the map appear.
+  - title: Nav2 in 1 hour
+    url: https://www.youtube.com/watch?v=idQb2pB-h2Q
+    source: Robotics Back-End
+    kind: video
+    level: intermediate
+    length: 1 h 1 min
+    tools: [ROS 2]
+    cover: idQb2pB-h2Q
+    note: Map a world and send the robot across it, in an hour.
+  - title: Making robot navigation easy with Nav2 and ROS!
+    url: https://www.youtube.com/watch?v=jkoGkAd0GYk
+    source: Articulated Robotics
+    kind: video
+    level: intermediate
+    length: 23 min
+    tools: [ROS 2]
+    cover: jkoGkAd0GYk
+    note: What Nav2 does behind the scenes, then how to set it up.
+  - title: ROS 2 Navigation
+    url: https://app.theconstruct.ai/courses/ros2-navigation-galactic-109/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    tools: [ROS 2]
+    note: A structured course on mapping, localisation and path planning with Nav2.
+  - title: First-time robot setup guide
+    url: https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/
+    source: Nav2
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: Everything your own robot needs before Nav2 will work on it.
+  project:
+    slug: a-tour-guide
+    title: A tour guide
+    brief: Map a simulated house, name four places on the map, and send the robot round them.
+    goals:
+    - You make the map by driving the robot yourself
+    - It visits four named places in order and says where it is at each one
+    - 'Put a box in its way: it goes round, or says that it cannot'
+    tip: Nav2 includes a small Python library, the Simple Commander, that sends the robot to a list of places.
+    tools: [ROS 2, Gazebo, Python]
+    helps:
+    - https://www.youtube.com/watch?v=ZaiA3hWaRzE
+    - https://www.youtube.com/watch?v=idQb2pB-h2Q
+    - https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/

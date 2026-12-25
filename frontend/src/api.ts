@@ -1,0 +1,185 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export type Kind = "video" | "playlist" | "course" | "guide" | "exercise";
+export type Level = "beginner" | "intermediate" | "advanced";
+export type Cost = "free" | "signup" | "trial" | "paid";
+export interface Tutorial {
+  title: string; url: string; source: string; kind: Kind; level: Level; length: string; cost: Cost; tools: string[];
+  cover: string; note: string;
+}
+export interface Project { slug: string; title: string; brief: string; goals: string[]; tip: string; tools: string[]; helps: string[] }
+export interface Stage { title: string; summary: string; tutorials: Tutorial[]; project: Project | null }
+export interface Path { slug: string; title: string; summary: string; position: number; stages: Stage[] }
+/** One video of a playlist. embed is false when its owner only lets it play on YouTube. */
+export interface Video { id: string; title: string; seconds: number; embed: boolean }
+export interface Library { site_name: string; paths: Path[]; playlists: Record<string, Video[]> }
+export interface User { username: string; display_name: string; role: "student" | "instructor" | "admin" }
+export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }> }
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+function describe(detail: unknown): string {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((d) => {
+        const where = (d.loc ?? []).filter((p: unknown) => p !== "body").map((p: unknown) => (typeof p === "number" ? p + 1 : p)).join(" › ");
+        const what = String(d.msg ?? "").replace(/^Value error, /, "");
+        return where ? `${where}: ${what}` : what;
+      })
+      .join("\n");
+  }
+  return "Something went wrong. Try again.";
+}
+
+export async function api<T>(path: string, init: { method?: string; json?: unknown } = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      method: init.method ?? (init.json !== undefined ? "POST" : "GET"),
+      headers: init.json !== undefined ? { "Content-Type": "application/json" } : undefined,
+      body: init.json !== undefined ? JSON.stringify(init.json) : undefined,
+    });
+  } catch {
+    throw new ApiError(0, "Cannot reach the server. Check your connection and try again.");
+  }
+  if (response.status === 204) return undefined as T;
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(response.status, describe(body?.detail));
+  return body as T;
+}
+
+export const useMe = () => useQuery<User | null, ApiError>({ queryKey: ["me"], queryFn: () => api("/auth/me") });
+export const usePeople = () => useQuery<Person[], ApiError>({ queryKey: ["people"], queryFn: () => api("/manage/people") });
+export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
+
+/** A write that refreshes everything on screen afterwards. */
+export function useAction<V, T = unknown>(run: (input: V) => Promise<T>, done?: (result: T) => void) {
+  const client = useQueryClient();
+  return useMutation<T, ApiError, V>({
+    mutationFn: run,
+    onSuccess: async (result) => {
+      await client.invalidateQueries();
+      done?.(result);
+    },
+  });
+}
+
+// ---------------------------------------------------------------- progress
+
+const KEY = "finished";
+
+function readLocal(): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocal(urls: string[]) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(urls));
+  } catch { /* private browsing: ticks last until the page is closed */ }
+}
+
+/** Moves ticks made before signing in to the account. */
+export async function claimLocalProgress() {
+  const urls = readLocal();
+  if (!urls.length) return;
+  await api("/progress", { method: "PUT", json: { done: urls } });
+  localStorage.removeItem(KEY);
+}
+
+export const youtubeId = (t: Tutorial) => new URL(t.url).searchParams.get(t.kind === "playlist" ? "list" : "v") ?? "";
+export const videoUrl = (v: Video) => `https://www.youtube.com/watch?v=${v.id}`;
+export const videosOf = (library: Library, t: Tutorial) => (t.kind === "playlist" && library.playlists[youtubeId(t)]) || [];
+export const projectKey = (path: Path, project: Project) => `project:${path.slug}/${project.slug}`;
+export const tutorialsOf = (path: Path) => path.stages.flatMap((s) => s.tutorials);
+export const projectsOf = (path: Path) => path.stages.flatMap((s) => (s.project ? [s.project] : []));
+
+type Change = { done: string[]; undone: string[] };
+
+/** What a tick means for the rest: finishing the last video finishes its playlist, and the other way round. */
+export function changeFor(library: Library, done: Set<string>, key: string, on: boolean): Change {
+  const change: Change = { done: on ? [key] : [], undone: on ? [] : [key] };
+  const seen = new Set<string>();
+  for (const t of library.paths.flatMap(tutorialsOf)) {
+    const videos = videosOf(library, t).map(videoUrl);
+    if (!videos.length || seen.has(t.url)) continue;
+    seen.add(t.url);
+    if (t.url === key) {
+      // Ticking a whole playlist leaves its videos alone, so a slip of the mouse can be undone.
+      if (!on && videos.every((v) => done.has(v))) change.undone.push(...videos);
+    } else if (videos.includes(key)) {
+      const others = videos.filter((v) => v !== key);
+      if (on && others.every((v) => done.has(v))) change.done.push(t.url);
+      if (!on && done.has(t.url)) {
+        change.undone.push(t.url);
+        change.done.push(...others.filter((v) => !done.has(v)));
+      }
+    }
+  }
+  return change;
+}
+
+const apply = (list: string[], { done, undone }: Change) =>
+  list.filter((k) => !undone.includes(k)).concat(done.filter((k) => !list.includes(k) || undone.includes(k)));
+
+/** What has been finished: kept in the account when signed in, otherwise in this browser. */
+export function useProgress() {
+  const client = useQueryClient();
+  const library = useLibrary().data;
+  const me = useMe();
+  const user = me.data;
+  const queryKey = ["progress", user?.username ?? null];
+  const query = useQuery<string[], ApiError>({
+    queryKey, enabled: me.isSuccess, queryFn: () => (user ? api("/progress") : Promise.resolve(readLocal())),
+  });
+  const send = useMutation<string[], ApiError, Change, { before?: string[] }>({
+    mutationFn: async (change) => {
+      if (user) return api("/progress", { method: "PUT", json: change });
+      const next = apply(readLocal(), change);
+      writeLocal(next);
+      return next;
+    },
+    onMutate: async (change) => {
+      await client.cancelQueries({ queryKey });
+      const before = client.getQueryData<string[]>(queryKey);
+      client.setQueryData<string[]>(queryKey, (now = []) => apply(now, change));
+      return { before };
+    },
+    onError: (_error, _input, context) => client.setQueryData(queryKey, context?.before),
+  });
+  const list = query.data ?? [];
+  const toggle = (key: string, on: boolean) => {
+    if (library) send.mutate(changeFor(library, new Set(client.getQueryData<string[]>(queryKey)), key, on));
+  };
+  return { list, done: new Set(list), toggle, error: send.error, ready: query.isSuccess, signedIn: !!user };
+}
+export type Progress = ReturnType<typeof useProgress>;
+
+/** A tutorial or project, and where it is. The place doubles as its id on the page: 2-3, or 2-project. */
+export interface Item { path: Path; place: string; key: string; tutorial?: Tutorial; project?: Project }
+
+export const itemsOf = (path: Path): Item[] =>
+  path.stages.flatMap((s, i) => [
+    ...s.tutorials.map((t, j) => ({ path, place: `${i + 1}-${j + 1}`, key: t.url, tutorial: t })),
+    ...(s.project ? [{ path, place: `${i + 1}-project`, key: projectKey(path, s.project), project: s.project }] : []),
+  ]);
+
+/** Where to go on: the playlist they are in the middle of, or else the first thing after their latest tick. */
+export function nextUp(library: Library, path: Path, list: string[]): Item | undefined {
+  const done = new Set(list);
+  const items = itemsOf(path);
+  for (const key of [...list].reverse()) {
+    const at = items.findIndex((x) => x.key === key || (x.tutorial && videosOf(library, x.tutorial).some((v) => videoUrl(v) === key)));
+    if (at >= 0) return items.slice(at).find((x) => !done.has(x.key)) ?? items.find((x) => !done.has(x.key));
+  }
+  return items[0];
+}

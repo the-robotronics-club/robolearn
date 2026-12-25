@@ -1,0 +1,622 @@
+slug: drones
+title: Drones
+summary: Learn how a drone flies, fly one in Webots, program missions with JdeRobot and The Construct, then move on to PX4, ArduPilot and vision.
+position: 0
+stages:
+- title: How a drone flies
+  summary: Enough physics and control to understand what your code will be doing.
+  tutorials:
+  - title: 'Drones: the complete flight dynamics'
+    url: https://www.youtube.com/watch?v=C0KBu2ihp-s
+    source: Sabin Civil Engineering
+    kind: video
+    length: 7 min
+    cover: C0KBu2ihp-s
+    note: Animated tour of thrust, roll, pitch and yaw. Watch this first.
+  - title: Drone Simulation and Control
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
+    source: MATLAB
+    kind: playlist
+    length: 5 videos, 1 h 12 min
+    tools: [Simulink]
+    cover: hGcGPUqB67Q
+    note: Brian Douglas builds a hover controller one loop at a time, and explains why each loop is there.
+  - title: Drone Control and the Complementary Filter
+    url: https://www.youtube.com/watch?v=whSw42XddsU
+    source: Brian Douglas
+    kind: video
+    level: intermediate
+    length: 11 min
+    cover: whSw42XddsU
+    note: How a drone works out its tilt from a noisy accelerometer and a drifting gyro.
+  - title: Quadrotor dynamics
+    url: https://www.youtube.com/watch?v=UC8W3SfKGmg
+    source: University of Maryland
+    kind: video
+    level: intermediate
+    length: 10 min
+    cover: UC8W3SfKGmg
+    note: The equations of motion derived step by step, from a University of Maryland drone course.
+  - title: Mathematically design a drone PID controller
+    url: https://www.youtube.com/playlist?list=PLeuMA6tJBPKvqIveRYTqwBjjXLblVpeoh
+    source: Carbon Aeronautics
+    kind: playlist
+    level: intermediate
+    length: 6 videos, 51 min
+    cover: XjhY2tyhYZ8
+    note: Model the motors and the airframe, then calculate PID gains instead of guessing them.
+  project:
+    slug: hover-a-drone-in-50-lines-of-python
+    title: Hover a drone in 50 lines of Python
+    brief: Simulate a drone that can only go up and down. Thrust minus weight changes its speed, and its speed changes its height. Then write the controller that picks the thrust.
+    goals:
+    - From the ground, it climbs to 10 m and settles within 10 cm
+    - It never goes higher than 11 m on the way
+    - 'Make the drone 20% heavier without telling the controller: you can explain why it now stops too low, and fix it'
+    tip: Work in small time steps of about 0.01 s. Start with a PD controller. The last goal is what the I in PID is for.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+- title: Fly your first drone in Webots
+  summary: Webots is a free simulator for Windows, macOS and Linux. It ships with a DJI Mavic 2 Pro and a Crazyflie that you can fly straight away.
+  tutorials:
+  - title: Install Webots
+    url: https://cyberbotics.com/doc/guide/installation-procedure
+    source: Webots
+    kind: guide
+    tools: [Webots]
+    note: Official install steps for Windows, macOS and Linux.
+  - title: Install Webots and run your first simulation
+    url: https://www.youtube.com/watch?v=luyg3plGujg
+    source: Kajal Gada
+    kind: video
+    length: 10 min
+    tools: [Webots]
+    cover: luyg3plGujg
+    note: Install Webots and get a first robot moving, step by step.
+  - title: 'Tutorial 1: Your first simulation in Webots'
+    url: https://cyberbotics.com/doc/guide/tutorial-1-your-first-simulation-in-webots
+    source: Webots
+    kind: guide
+    length: 30 min
+    tools: [Webots]
+    note: Build a small world and write a controller. Allow about 30 minutes.
+  - title: DJI Mavic 2 Pro sample world and controllers
+    url: https://github.com/cyberbotics/webots/tree/released/projects/robots/dji/mavic
+    source: Webots
+    kind: guide
+    tools: [Webots, Python]
+    note: 'The drone world that comes with Webots: a keyboard controller in C and a waypoint patrol in Python. Open it from File > Open Sample World.'
+  - title: PD position controller for the Mavic 2 Pro
+    url: https://www.youtube.com/watch?v=vXC9_T7ekWE
+    source: Alfian Learning Center
+    kind: video
+    level: intermediate
+    length: 4 min
+    tools: [Webots]
+    cover: vXC9_T7ekWE
+    note: Changes the sample Mavic controller so the drone holds its position, and moves when you ask it to from the keyboard. In Indonesian.
+  - title: Crazyflie wall following in Webots
+    url: https://www.bitcraze.io/documentation/repository/crazyflie-simulation/main/user_guides/webots_wall_following/
+    source: Bitcraze
+    kind: exercise
+    level: intermediate
+    tools: [Webots, Python]
+    note: A palm-sized drone follows the walls of a flat using its distance sensors. Written for Webots R2023b.
+  project:
+    slug: fly-a-square-and-land
+    title: Fly a square and land
+    brief: Turn the Mavic that comes with Webots into a drone that takes off, flies a square and lands, without anyone touching the keyboard.
+    goals:
+    - It takes off and climbs to 10 m by itself
+    - It passes within 2 m of all four corners of a 20 m square
+    - It comes back to where it started and lands gently, then stops its propellers
+    tip: Set the robot's controller field to mavic2pro_patrol and make your own copy of that Python file. The corners are its waypoints list. To land, lower target_altitude a little at every step.
+    tools: [Webots, Python]
+    helps:
+    - https://github.com/cyberbotics/webots/tree/released/projects/robots/dji/mavic
+    - https://cyberbotics.com/doc/guide/tutorial-1-your-first-simulation-in-webots
+    - https://www.youtube.com/watch?v=vXC9_T7ekWE
+- title: Connect Webots to ROS 2
+  summary: ROS 2 is the software most robots run on. These show how to drive a Webots robot from it.
+  tutorials:
+  - title: How to use Webots with ROS 2
+    url: https://www.youtube.com/watch?v=ZJ-YlVE3CBw
+    source: The Construct
+    kind: video
+    length: 13 min
+    tools: [Webots, ROS 2]
+    cover: ZJ-YlVE3CBw
+    note: A short, practical start to using Webots and ROS 2 together.
+  - title: Webots ROS2 Tutorial Series
+    url: https://www.youtube.com/playlist?list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ
+    source: Soft illusion
+    kind: playlist
+    length: 13 videos, 4 h 12 min
+    tools: [Webots, ROS 2]
+    cover: jU_FD1_zAqo
+    note: A complete series, from setting up the workspace to topics, services and sensors.
+  - title: Webots tutorials in the ROS 2 documentation
+    url: https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Webots/Simulation-Webots.html
+    source: ROS 2 docs
+    kind: guide
+    level: intermediate
+    tools: [Webots, ROS 2]
+    note: 'The official set: install the bridge, write a robot driver, add obstacle avoidance.'
+  - title: Mavic 2 Pro with ROS 2
+    url: https://github.com/cyberbotics/webots_ros2/wiki/Example-Mavic-2-Pro
+    source: Webots
+    kind: guide
+    level: intermediate
+    tools: [Webots, ROS 2]
+    note: Launch the Webots Mavic from ROS 2 and fly it from the keyboard.
+  - title: Crazyflie mapping in Webots with ROS 2
+    url: https://www.youtube.com/watch?v=pwSQBwguT-I
+    source: Bitcraze
+    kind: video
+    level: intermediate
+    length: 3 min
+    tools: [Webots, ROS 2]
+    cover: pwSQBwguT-I
+    note: A demo of a Crazyflie mapping a room in Webots. The project it links to is a good one to rebuild.
+  project:
+    slug: send-the-mavic-on-a-round-trip-from-ros-2
+    title: Send the Mavic on a round trip from ROS 2
+    brief: Replace the keyboard with your own ROS 2 node. It reads the drone's GPS and publishes velocity commands.
+    goals:
+    - One launch file starts Webots and your node
+    - The drone climbs, flies 20 m away, turns round and comes back
+    - It stops within 2 m of where it began
+    - If your node stops, you know what the drone does next, and why
+    tip: The example listens for Twist messages on cmd_vel, so get it moving with the keyboard first. Then use ros2 topic list to find the GPS.
+    tools: [Webots, ROS 2, Python]
+    helps:
+    - https://github.com/cyberbotics/webots_ros2/wiki/Example-Mavic-2-Pro
+    - https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Webots/Simulation-Webots.html
+- title: Program drones with JdeRobot
+  summary: Robotics Academy gives you a simulated drone, a code editor in your browser and a problem to solve. It is free and runs on your own computer with Docker.
+  tutorials:
+  - title: Set up Robotics Academy
+    url: https://jderobot.github.io/RoboticsAcademy/user_guide/
+    source: JdeRobot
+    kind: guide
+    tools: [Docker]
+    note: Install Docker, download the image and open your first exercise. Do this once.
+  - title: Position Control
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/position_control
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python]
+    note: Write a PID controller that flies the drone from beacon to beacon.
+  - title: Drone Gymkhana
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/drone_gymkhana
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python]
+    note: Fly a course of waypoints in order.
+  - title: Follow Road
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/follow_road
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python, OpenCV]
+    note: Pick out the road with a colour filter and keep the drone above it.
+  - title: Follow Turtlebot
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/follow_turtlebot
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python, OpenCV]
+    note: Track a moving ground robot from the air.
+  - title: Visual Lander
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/visual_lander
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, OpenCV]
+    note: Find a beacon with the camera and land on it.
+  - title: Labyrinth Escape
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/labyrinth_escape
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, OpenCV]
+    note: Get out of a maze by reading signs on the ground.
+  - title: Rescue People
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/rescue_people
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, OpenCV]
+    note: Search an area, recognise faces and record where each person is.
+  - title: Package Delivery
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/package_delivery
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Pick up a box at a warehouse and fly it to a house.
+  - title: Power Tower Inspection
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/power_tower_inspection
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python]
+    note: Fly along a power line and inspect its towers, wires and insulators.
+  - title: Drone Hangar
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/drone_hangar
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python]
+    note: Escape a hangar full of moving obstacles.
+  - title: Drone Cat and Mouse
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/Drones/drone_cat_mouse
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python]
+    note: Chase a second drone that is trying to get away.
+  project:
+    slug: draw-your-initial-in-the-sky
+    title: Draw your initial in the sky
+    brief: Open the Position Control exercise and, once you have solved it, make the drone trace the first letter of your name.
+    goals:
+    - Your letter is a list of points, separate from the code that flies them
+    - The drone passes within half a metre of every point
+    - You save its position as it flies, and the plot is readable as your letter
+    tip: Draw the letter on squared paper first and read the points off it. HAL.get_position() tells you where the drone is.
+    tools: [ROS 2, Python]
+    helps:
+    - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/position_control
+    - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/drone_gymkhana
+- title: Drones and ROS with The Construct
+  summary: Video lessons and online courses with a ready-made ROS computer in the browser.
+  tutorials:
+  - title: ROS 2 Drones, episode 1
+    url: https://www.youtube.com/watch?v=gbJyFI-wvvU
+    source: The Construct
+    kind: video
+    length: 8 min
+    tools: [ROS 2, PX4]
+    cover: gbJyFI-wvvU
+    note: See a PX4 drone flying under ROS 2, with a project you can copy.
+  - title: 'ROS 2 Drones, episode 2: changing the world'
+    url: https://www.youtube.com/watch?v=MHConKf7H30
+    source: The Construct
+    kind: video
+    length: 15 min
+    tools: [ROS 2, PX4]
+    cover: MHConKf7H30
+    note: How the simulation files fit together, and how to change the world the drone flies in.
+  - title: Programming Drones with ROS
+    url: https://app.theconstruct.ai/courses/programming-drones-with-ros-24/
+    source: The Construct
+    kind: course
+    cost: trial
+    tools: [ROS 1]
+    note: The basics of programming an autonomous drone. It uses the older ROS 1.
+  - title: How to start programming drones using ROS
+    url: https://www.youtube.com/watch?v=f7b5tSZW1Ig
+    source: The Construct
+    kind: video
+    length: 15 min
+    tools: [ROS 1, Gazebo]
+    cover: f7b5tSZW1Ig
+    note: Fly a simulated Parrot AR.Drone with a few lines of Python. It is from 2017 and uses ROS 1, so watch it for the ideas.
+  project:
+    slug: build-a-world-worth-flying-in
+    title: Build a world worth flying in
+    brief: 'Make your own Gazebo world for the simulated drone: a yard, a warehouse, a race course, whatever you like.'
+    goals:
+    - It has at least five obstacles, two of them close enough to fly between
+    - The drone takes off, flies between them and lands without touching anything
+    - Someone else can start it by following your notes
+    tip: Add one object at a time and restart after each. A broken world file is much easier to fix that way.
+    tools: [Gazebo, ROS 2]
+    helps:
+    - https://www.youtube.com/watch?v=MHConKf7H30
+    - https://www.youtube.com/watch?v=gbJyFI-wvvU
+    - https://www.youtube.com/watch?v=DsjJtC8QTQY
+- title: 'PX4: real autopilot software'
+  summary: PX4 runs on real drones. You can run exactly the same software against a simulated one in Gazebo.
+  tutorials:
+  - title: 'PX4 vs ArduPilot: which should a beginner choose?'
+    url: https://www.youtube.com/watch?v=Mi0c0HTc7lE
+    source: Anis Koubaa
+    kind: video
+    length: 8 min
+    tools: [PX4, ArduPilot]
+    cover: Mi0c0HTc7lE
+    note: Which of the two big open-source autopilots to start with, and why.
+  - title: Getting started with PX4 development
+    url: https://docs.px4.io/main/en/dev_setup/getting_started
+    source: PX4
+    kind: guide
+    level: intermediate
+    tools: [PX4]
+    note: Install the tools and build PX4. Keep the troubleshooting page open.
+  - title: Gazebo simulation
+    url: https://docs.px4.io/main/en/sim_gazebo_gz/
+    source: PX4
+    kind: guide
+    level: intermediate
+    tools: [PX4, Gazebo]
+    note: Start a simulated X500 with one command, and see which other vehicles and worlds are available.
+  - title: PX4 simulation on Windows with WSL
+    url: https://www.youtube.com/watch?v=sZbJOSk8Cc4
+    source: Alireza Ghaderi
+    kind: video
+    level: intermediate
+    length: 34 min
+    tools: [PX4, Gazebo]
+    cover: sZbJOSk8Cc4
+    note: The full setup on a Windows computer, using WSL.
+  - title: Fly a PX4 drone with Python and MAVSDK
+    url: https://www.youtube.com/watch?v=B33fBQLwW3g
+    source: Anis Koubaa
+    kind: video
+    level: intermediate
+    length: 11 min
+    tools: [PX4, Python]
+    cover: B33fBQLwW3g
+    note: Take off, fly a square and run a mission from Python, using the 2026 version of MAVSDK.
+  - title: ROS 2 and PX4 for beginners
+    url: https://www.youtube.com/watch?v=-oroXuus-3I
+    source: Anis Koubaa
+    kind: video
+    level: intermediate
+    length: 12 min
+    tools: [PX4, ROS 2, Gazebo]
+    cover: -oroXuus-3I
+    note: Starts from zero and ends with your own ROS 2 node flying the drone.
+  - title: 'ROS 2 and PX4: simulated offboard mode'
+    url: https://www.youtube.com/watch?v=8gKIP0OqHdQ
+    source: ARK Electronics
+    kind: video
+    level: intermediate
+    length: 17 min
+    tools: [PX4, ROS 2]
+    cover: 8gKIP0OqHdQ
+    note: The classic walkthrough of offboard control, where your code sends the position setpoints.
+  - title: ROS 2 and PX4 series
+    url: https://www.youtube.com/playlist?list=PLUepQApgwSoyIdgrab7oNXktWxaxzTcKm
+    source: ARK Electronics
+    kind: playlist
+    level: intermediate
+    length: 8 videos, 1 h 40 min
+    tools: [PX4, ROS 2]
+    cover: 8FG5RX88vR0
+    note: Follow-ups on teleoperation, ArUco marker detection and precision landing.
+  - title: ROS 2 offboard control example
+    url: https://docs.px4.io/main/en/ros2/offboard_control
+    source: PX4
+    kind: guide
+    level: intermediate
+    tools: [PX4, ROS 2]
+    note: The official reference code for controlling a drone from ROS 2.
+  - title: Custom flight modes using PX4 and ROS 2
+    url: https://www.youtube.com/watch?v=boLXuAxdF0U
+    source: RIIS LLC
+    kind: video
+    level: advanced
+    length: 49 min
+    tools: [PX4, ROS 2]
+    cover: boLXuAxdF0U
+    note: Write a flight mode in ROS 2 that PX4 treats like one of its own.
+  project:
+    slug: survey-a-field
+    title: Survey a field
+    brief: Write a Python script that makes a simulated PX4 drone fly up and down over a field in parallel lines, as if it were photographing crops.
+    goals:
+    - It covers a field of 100 by 50 m with lines 10 m apart
+    - The size of the field and the gap between lines are numbers at the top of the script
+    - It lands within 2 m of where it took off
+    - Pressing Ctrl-C at any moment brings the drone home instead of leaving it in the air
+    tip: Work out the turning points in metres first and plot them. Only then turn them into a flight.
+    tools: [PX4, Python]
+    helps:
+    - https://www.youtube.com/watch?v=B33fBQLwW3g
+    - https://docs.px4.io/main/en/sim_gazebo_gz/
+- title: 'ArduPilot: the other big autopilot'
+  summary: Another free autopilot for real drones. It works with both Gazebo and Webots.
+  tutorials:
+  - title: Drone Software Development Tutorials
+    url: https://www.youtube.com/playlist?list=PLy9nLDKxDN683GqAiJ4IVLquYBod_2oA6
+    source: Intelligent Quads
+    kind: playlist
+    length: 23 videos, 3 h 43 min
+    tools: [ArduPilot, Gazebo, ROS 1]
+    cover: AP1UC0DlIrE
+    note: 'Step by step: install the simulator, add Gazebo, then program missions.'
+  - title: Set up the ArduPilot simulator
+    url: https://ardupilot.org/dev/docs/SITL-setup-landingpage.html
+    source: ArduPilot
+    kind: guide
+    tools: [ArduPilot]
+    note: Official setup for running ArduPilot without a drone.
+  - title: 'Webots and ArduPilot: an introduction'
+    url: https://www.youtube.com/watch?v=6K4RULy1cD4
+    source: Ian
+    kind: video
+    length: 11 min
+    tools: [Webots, ArduPilot]
+    cover: 6K4RULy1cD4
+    note: Fly an ArduPilot drone inside Webots.
+  - title: ArduPilot with Webots
+    url: https://ardupilot.org/dev/docs/sitl-with-webots-python.html
+    source: ArduPilot
+    kind: guide
+    level: intermediate
+    tools: [Webots, ArduPilot, Python]
+    note: The official page for connecting the two, using a Python controller.
+  - title: Pymavlink Tutorials
+    url: https://www.youtube.com/playlist?list=PLy9nLDKxDN68cwdt5EznyAul6R8mUSNou
+    source: Intelligent Quads
+    kind: playlist
+    level: intermediate
+    length: 5 videos, 54 min
+    tools: [ArduPilot, Python]
+    cover: kecnaxlUiTY
+    note: 'Talk to a drone directly from Python: connect, arm, take off, move.'
+  - title: ArduPilot with ROS 2
+    url: https://ardupilot.org/dev/docs/ros2.html
+    source: ArduPilot
+    kind: guide
+    level: advanced
+    tools: [ArduPilot, ROS 2]
+    note: Connect ArduPilot to ROS 2, then launch it with Gazebo.
+  project:
+    slug: write-your-own-flight-recorder
+    title: Write your own flight recorder
+    brief: Connect to the ArduPilot simulator from Python, fly a short trip and record what happened.
+    goals:
+    - Your script arms the drone, takes off, visits three points and returns
+    - Height, speed and battery go into a CSV file once a second
+    - You plot the flight and can point to take-off, each turn and landing
+    tip: Get the recorder working while you fly by hand in the simulator. Then add the flying.
+    tools: [ArduPilot, Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLy9nLDKxDN68cwdt5EznyAul6R8mUSNou
+    - https://ardupilot.org/dev/docs/SITL-setup-landingpage.html
+- title: Give the drone eyes
+  summary: Use the camera to follow, recognise and land.
+  tutorials:
+  - title: Learn drone programming with Python
+    url: https://www.youtube.com/watch?v=k-yDYgc8AmU
+    source: freeCodeCamp
+    kind: video
+    length: 1 h 48 min
+    tools: [Python, OpenCV]
+    cover: k-yDYgc8AmU
+    note: 'A full course in a simulator: basic movement first, then five computer vision missions.'
+  - title: 'Drone programming with Python: 3-hour course'
+    url: https://www.youtube.com/watch?v=LmEcyQnfpDA
+    source: Murtaza's Workshop
+    kind: video
+    length: 3 h 33 min
+    tools: [Python, OpenCV]
+    cover: LmEcyQnfpDA
+    note: Four projects on a Tello, including face tracking and line following.
+  - title: Detect ArUco markers with OpenCV
+    url: https://pyimagesearch.com/2020/12/21/detecting-aruco-markers-with-opencv-and-python/
+    source: PyImageSearch
+    kind: guide
+    tools: [OpenCV, Python]
+    note: These printed markers are the usual way to show a drone where to land.
+  - title: Precision landing with PX4, ROS 2 and ArUco markers
+    url: https://www.youtube.com/watch?v=ykVh8xER_1s
+    source: PX4
+    kind: video
+    level: advanced
+    length: 27 min
+    tools: [PX4, ROS 2, OpenCV]
+    cover: ykVh8xER_1s
+    note: 'A complete landing system: find the marker, estimate where it is, descend onto it.'
+  project:
+    slug: keep-a-marker-in-the-middle
+    title: Keep a marker in the middle
+    brief: Print an ArUco marker, hold it in front of a webcam and have your program say which way a drone should move to centre it.
+    goals:
+    - The marker is found and outlined in live video
+    - The commands get smaller as it nears the middle, and reach zero when it is there
+    - When the marker disappears, the command is to hover, within half a second
+    - 'Stretch: send the same commands to a simulated drone'
+    tip: 'Two small controllers do it: one for left and right, one for up and down. The error is the distance in pixels from the middle.'
+    tools: [OpenCV, Python]
+    helps:
+    - https://pyimagesearch.com/2020/12/21/detecting-aruco-markers-with-opencv-and-python/
+    - https://www.youtube.com/watch?v=k-yDYgc8AmU
+    - https://jderobot.github.io/RoboticsAcademy/exercises/Drones/visual_lander
+- title: Fly without GPS
+  summary: Indoors or underground, the drone has to work out its own position.
+  tutorials:
+  - title: 'MIT 16.485: Visual Navigation for Autonomous Vehicles'
+    url: https://vnav.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    note: Open lecture notes and labs from MIT's class on vision-based navigation.
+  - title: Principles of Perception and Planning for Aerial Vehicles
+    url: https://nptel.ac.in/courses/101106001
+    source: NPTEL
+    kind: course
+    level: advanced
+    note: A full university course on how aerial vehicles sense and plan.
+  - title: AI driven Perception, Learning and Mapping for Drones
+    url: https://nptel.ac.in/courses/108108001
+    source: NPTEL
+    kind: course
+    level: advanced
+    note: A full university course on learning-based vision and mapping for drones.
+  - title: Visual-inertial calibration and live OpenVINS demo
+    url: https://www.youtube.com/watch?v=rBT5O5TEOV4
+    source: Patrick Geneva
+    kind: video
+    level: advanced
+    length: 52 min
+    tools: [ROS 1]
+    cover: rBT5O5TEOV4
+    note: Calibrate a camera and motion sensor, then track position live with OpenVINS.
+  - title: OpenVINS documentation
+    url: https://docs.openvins.com/
+    source: OpenVINS
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: Install and run an open-source system that tracks position from a camera and motion sensor.
+  project:
+    slug: measure-the-drift
+    title: Measure the drift
+    brief: Run OpenVINS on recorded flights from the EuRoC dataset and find out how far its position wanders from the truth.
+    goals:
+    - It runs from start to finish on one easy and one difficult flight
+    - You plot the estimated path on top of the true one
+    - You can say how many metres of error there are at the end of each, and where most of it crept in
+    tip: Begin with an easy flight. The OpenVINS documentation lists the EuRoC recordings and suggests settings for them.
+    tools: [OpenVINS]
+    helps:
+    - https://docs.openvins.com/
+    - https://www.youtube.com/watch?v=rBT5O5TEOV4
+    - https://vnav.mit.edu/
+- title: Build a real one
+  summary: When you are ready for hardware. Take the propellers off for every bench test.
+  tutorials:
+  - title: Build & Fly Your First Drone
+    url: https://www.youtube.com/playlist?list=PLRkbz9iyd71M
+    source: Anis Koubaa
+    kind: playlist
+    length: 18 videos, 2 h 58 min
+    tools: [Hardware]
+    cover: RN_qYSW3EfE
+    note: Choosing the frame, motors, battery and radio, explained for beginners.
+  - title: Build and program your own Arduino drone
+    url: https://www.youtube.com/playlist?list=PLeuMA6tJBPKsAfRfFuGrEljpBow5hPVD4
+    source: Carbon Aeronautics
+    kind: playlist
+    level: intermediate
+    length: 23 videos, 2 h 55 min
+    tools: [Hardware, Arduino]
+    cover: QvRxxjaLjxg
+    note: Write your own flight controller on a Teensy board, one sensor at a time.
+  - title: PX4 getting started tips and tutorials
+    url: https://www.youtube.com/playlist?list=PLYy2pGCdhu7xEaNN8krzAKxv74L1mD4OV
+    source: PX4
+    kind: playlist
+    length: 14 videos, 2 h 54 min
+    tools: [PX4, Hardware]
+    cover: 0d23O_RUOmI
+    note: Official videos on QGroundControl and getting a PX4 drone ready.
+  project:
+    slug: a-hover-you-can-trust
+    title: A hover you can trust
+    brief: Get your drone to hover calmly outdoors, and prove that it was ready before it left the ground.
+    goals:
+    - You have a written checklist of at least ten items, and you use it before every flight
+    - With the propellers off, every motor spins the right way and stops when you disarm
+    - It hovers for one minute inside a circle 2 m wide
+    - Afterwards you read the flight log and find one thing to improve
+    tip: Look up the drone rules where you live before the first flight. Choose an empty field with no wind, and keep people well back.
+    tools: [Hardware]
+    helps:
+    - https://www.youtube.com/playlist?list=PLRkbz9iyd71M
+    - https://www.youtube.com/playlist?list=PLYy2pGCdhu7xEaNN8krzAKxv74L1mD4OV

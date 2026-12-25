@@ -1,0 +1,14 @@
+{"videos": [
+{"id": "S-UHiFsn-GI", "title": "Overview | Camera Calibration", "seconds": 191},
+{"id": "qByYk6JggQU", "title": "Linear Camera Model | Camera Calibration", "seconds": 1185},
+{"id": "GUbWsXU1mac", "title": "Camera Calibration | Camera Calibration", "seconds": 467},
+{"id": "2XM2Rb2pfyQ", "title": "Intrinsic and Extrinsic Matrices | Camera Calibration", "seconds": 266},
+{"id": "hUVyDabn1Mg", "title": "Simple Stereo | Camera Calibration", "seconds": 994},
+{"id": "dUDMQ6dwWDA", "title": "Overview | Uncalibrated Stereo", "seconds": 316},
+{"id": "v30I-BqGfuI", "title": "Problem of Uncalibrated Stereo | Uncalibrated Stereo", "seconds": 305},
+{"id": "6kpBqfgSPRc", "title": "Epipolar Geometry | Uncalibrated Stereo", "seconds": 882},
+{"id": "_rfKoEBGK7E", "title": "Stereo Vision in Nature | Uncalibrated Stereo", "seconds": 840},
+{"id": "izpYAwJ0Hlw", "title": "Estimating Fundamental Matrix | Uncalibrated Stereo", "seconds": 346},
+{"id": "erpiFudDBlg", "title": "Finding Correspondences | Uncalibrated Stereo", "seconds": 368},
+{"id": "OYwm4VM6uNg", "title": "Computing Depth | Uncalibrated Stereo", "seconds": 548}
+]}

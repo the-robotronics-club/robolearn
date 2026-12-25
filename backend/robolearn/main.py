@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+from fastapi import APIRouter, FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+
+from .api import auth, learn, manage
+from .catalog import CatalogError
+from .config import settings
+
+app = FastAPI(title=settings.site_name, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+
+api = APIRouter(prefix="/api")
+for module in (auth, learn, manage):
+    api.include_router(module.router)
+
+
+@api.get("/{path:path}", include_in_schema=False)
+def unknown_endpoint(path: str):
+    raise HTTPException(404, "No such endpoint")
+
+
+app.include_router(api)
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+
+@app.exception_handler(CatalogError)
+def broken_content(request, exc: CatalogError):
+    """A path file was edited into something unreadable: say which file and why."""
+    return JSONResponse({"detail": f"A content file has a mistake in it. {exc}"}, status_code=500)
+
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    # YouTube refuses to play embedded videos unless it is told which site they are on.
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def frontend(path: str):
+    """Serve the built frontend; unknown paths get index.html so client-side routes work."""
+    root = settings.frontend_dist.resolve()
+    target = (root / path).resolve()
+    if path and target.is_file() and target.is_relative_to(root):
+        return FileResponse(target)
+    index = root / "index.html"
+    if not index.exists():
+        raise HTTPException(404, "The frontend has not been built; run 'make build'")
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})

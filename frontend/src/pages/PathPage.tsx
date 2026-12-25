@@ -1,0 +1,104 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { itemsOf, projectKey, useLibrary, useProgress, type Item, type Library, type Path, type Progress, type Project } from "../api";
+import { TutorialRow } from "../Tutorial";
+import { ErrorText, Load, PathMeter, useTitle } from "../ui";
+
+export default function PathPage() {
+  const { slug } = useParams();
+  return (
+    <Load query={useLibrary()}>
+      {(library) => {
+        const path = library.paths.find((p) => p.slug === slug);
+        return path ? <Stages path={path} library={library} /> : <><h1>Path not found</h1><p><Link to="/">See all paths</Link></p></>;
+      }}
+    </Load>
+  );
+}
+
+function Stages({ path, library }: { path: Path; library: Library }) {
+  useTitle(path.title);
+  const { hash, state, key } = useLocation();
+  const here = hash.slice(1);
+  const progress = useProgress();
+  const { done, error, signedIn, ready } = progress;
+  const [playing, play] = useState<string | null>(null);
+  // Every tutorial by its address, preferring this path for the ones that appear in several.
+  const places = useMemo(() => {
+    const all = [path, ...library.paths].flatMap(itemsOf).filter((x) => x.tutorial);
+    return new Map(all.reverse().map((x) => [x.key, x]));
+  }, [path, library]);
+
+  useEffect(() => {
+    if (!here || !ready) return;
+    const item = itemsOf(path).find((x) => x.place === here);
+    if (state?.play && item?.tutorial) play(item.key);
+    requestAnimationFrame(() => document.getElementById(here)?.scrollIntoView());
+  }, [here, key, ready]);
+
+  return (
+    <div className="path">
+      <aside>
+        <nav aria-label="Stages">
+          <ol>
+            {path.stages.map((s, i) => {
+              const keys = [...s.tutorials.map((t) => t.url), ...(s.project ? [projectKey(path, s.project)] : [])];
+              const finished = keys.filter((k) => done.has(k)).length;
+              return (
+                <li key={i}>
+                  <Link to={`#stage-${i + 1}`}>{s.title}</Link>
+                  <span className={finished === keys.length ? "count good" : "count"}>{finished}/{keys.length}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </aside>
+      <div>
+        <h1>{path.title}</h1>
+        <p className="lead">{path.summary}</p>
+        <PathMeter path={path} done={done} />
+        {!signedIn && done.size > 0 && <p className="muted hint">Your ticks are saved in this browser. <Link to="/login">Sign in</Link> to keep them everywhere.</p>}
+        <ErrorText error={error} />
+        {path.stages.map((s, i) => (
+          <section key={i} id={`stage-${i + 1}`} className="stage">
+            <h2>{i + 1}. {s.title}</h2>
+            <p>{s.summary}</p>
+            <ul className="tutorials">
+              {s.tutorials.map((t, j) => (
+                <TutorialRow key={t.url} id={`${i + 1}-${j + 1}`} here={here === `${i + 1}-${j + 1}`} t={t} library={library} progress={progress} playing={playing === t.url} play={play} />
+              ))}
+            </ul>
+            {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places} />}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ id, project, tick, progress, places }: { id: string; project: Project; tick: string; progress: Progress; places: Map<string, Item> }) {
+  const done = progress.done.has(tick);
+  const helps = project.helps.map((url) => places.get(url)).filter((x) => x !== undefined);
+  return (
+    <article id={id} className={done ? "project done" : "project"}>
+      <div className="project-head">
+        <h3><span>Project</span> {project.title}</h3>
+        <label className="tick">
+          <input type="checkbox" checked={done} onChange={(e) => progress.toggle(tick, e.target.checked)} />
+          <span>Built it<span className="sr">: {project.title}</span></span>
+        </label>
+      </div>
+      <p>{project.brief}</p>
+      <h4>It works when</h4>
+      <ul>{project.goals.map((g) => <li key={g}>{g}</li>)}</ul>
+      {project.tip && <p><strong>Tip:</strong> {project.tip}</p>}
+      {helps.length > 0 && (
+        <p className="helps">
+          <strong>Look back at:</strong> {helps.map((x, i) => <span key={x.key}>{i > 0 && ", "}<Link to={`/paths/${x.path.slug}#${x.place}`}>{x.tutorial!.title}</Link></span>)}
+        </p>
+      )}
+      {project.tools.length > 0 && <p className="facts">Uses {project.tools.join(", ")}</p>}
+    </article>
+  );
+}

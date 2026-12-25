@@ -1,0 +1,76 @@
+import type { UseQueryResult } from "@tanstack/react-query";
+import { useEffect, useState, type ReactNode } from "react";
+import { projectKey, projectsOf, tutorialsOf, type ApiError, type Cost, type Kind, type Path, type Tutorial } from "./api";
+
+export function useTitle(title?: string) {
+  useEffect(() => {
+    if (title) document.title = `${title} · RoboLearn`;
+  }, [title]);
+}
+
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const KINDS: Record<Kind, string> = { video: "Video", playlist: "Playlist", course: "Course", guide: "Guide", exercise: "Exercise" };
+export const COSTS: Record<Cost, string> = { free: "Free", signup: "Free with sign-up", trial: "First unit free", paid: "Paid" };
+
+export function Notice({ kind = "info", children }: { kind?: "info" | "error"; children: ReactNode }) {
+  return <div className={`notice ${kind}`} role={kind === "error" ? "alert" : "status"}>{children}</div>;
+}
+
+export const ErrorText = ({ error }: { error: ApiError | null }) => (error ? <Notice kind="error">{error.message}</Notice> : null);
+
+/** Loading and error states for a query, then its content. */
+export function Load<T>({ query, children }: { query: UseQueryResult<T, ApiError>; children: (data: T) => ReactNode }) {
+  if (query.data !== undefined) return <>{children(query.data)}</>;
+  if (query.error) {
+    return <Notice kind="error">{query.error.message} <button className="link" onClick={() => query.refetch()}>Try again</button></Notice>;
+  }
+  return <p className="muted loading">Loading…</p>;
+}
+
+export function Meter({ value, of, label }: { value: number; of: number; label: string }) {
+  return (
+    <span className="meter" role="img" aria-label={`${label}: ${value} of ${of}`}>
+      <span style={{ width: `${of ? (100 * value) / of : 0}%` }} />
+    </span>
+  );
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+export function PathMeter({ path, done }: { path: Path; done: Set<string> }) {
+  const tutorials = tutorialsOf(path), projects = projectsOf(path);
+  const watched = tutorials.filter((t) => done.has(t.url)).length;
+  const built = projects.filter((p) => done.has(projectKey(path, p))).length;
+  const of = (n: number, all: number, word: string) => (watched + built > 0 ? `${n} of ` : "") + plural(all, word);
+  return (
+    <span className="path-meter">
+      {watched + built > 0 && <Meter value={watched + built} of={tutorials.length + projects.length} label={`${path.title} finished`} />}
+      <span>{of(watched, tutorials.length, "tutorial")}{projects.length > 0 && `, ${of(built, projects.length, "project")}`}</span>
+    </span>
+  );
+}
+
+const ICONS: Record<Kind, ReactNode> = {
+  video: <path d="M9 7l8 5-8 5z" />,
+  playlist: <path d="M9 7l8 5-8 5z" />,
+  exercise: <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />,
+  course: <path d="M12 5l9 4-9 4-9-4zM3 13.5l9 4 9-4" />,
+  guide: <path d="M6 4h9l3 3v13H6zM9 10h6M9 13h6M9 16h4" />,
+};
+
+/** The picture for a tutorial: the video's own, or a plain tile for everything else. */
+export function Cover({ t, large }: { t: Tutorial; large?: boolean }) {
+  const [size, setSize] = useState(large ? "sddefault" : "mqdefault");
+  const [failed, setFailed] = useState(false);
+  if (t.cover && !failed) {
+    return (
+      <span className="cover">
+        <img src={`https://i.ytimg.com/vi/${t.cover}/${size}.jpg`} alt="" loading={large ? "eager" : "lazy"} referrerPolicy="no-referrer"
+          onError={() => (size === "mqdefault" ? setFailed(true) : setSize("mqdefault"))} />
+        <svg className="play" viewBox="0 0 24 24" aria-hidden>{ICONS.video}</svg>
+        {t.length && <span className="length">{t.length}</span>}
+      </span>
+    );
+  }
+  return <span className={`cover tile ${t.kind}`}><svg viewBox="0 0 24 24" aria-hidden>{ICONS[t.kind]}</svg>{t.source}</span>;
+}

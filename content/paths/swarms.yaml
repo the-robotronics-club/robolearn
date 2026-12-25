@@ -1,0 +1,377 @@
+slug: swarms
+title: Swarms and robot teams
+summary: 'Several robots sharing one job: drone swarms, fleets and the software that keeps them organised.'
+position: 8
+stages:
+- title: Simple rules, group behaviour
+  summary: Birds and ants have no leader. Robots can work the same way.
+  tutorials:
+  - title: Controlling robotic swarms
+    url: https://www.youtube.com/watch?v=stzQNjtDg0g
+    source: Brian Douglas
+    kind: video
+    length: 14 min
+    cover: stzQNjtDg0g
+    note: A lab visit that shows how simple rules add up to teamwork. Start here.
+  - title: Engineering a swarm
+    url: https://www.youtube.com/watch?v=E6iJx4ePQCc
+    source: The Royal Institution
+    kind: video
+    length: 44 min
+    cover: E6iJx4ePQCc
+    note: Sabine Hauert on where robot swarms are useful, and why we can trust them.
+  - title: 'Coding adventure: boids'
+    url: https://www.youtube.com/watch?v=bqtqltqcQhw
+    source: Sebastian Lague
+    kind: video
+    length: 9 min
+    cover: bqtqltqcQhw
+    note: Flocking from three rules, beautifully shown.
+  - title: Code a flocking simulation
+    url: https://www.youtube.com/watch?v=mhjuuHl6qHM
+    source: The Coding Train
+    kind: video
+    length: 42 min
+    tools: [JavaScript]
+    cover: mhjuuHl6qHM
+    note: Write the same thing yourself in the browser, line by line.
+  - title: Flocking model
+    url: https://ccl.northwestern.edu/netlogo/models/Flocking
+    source: NetLogo
+    kind: exercise
+    tools: [NetLogo]
+    note: Change the rules and watch what the flock does.
+  - title: Multi-robot systems and collective motion
+    url: https://www.youtube.com/watch?v=abVLo_yTJ8s
+    source: Prorok Lab, Cambridge
+    kind: video
+    level: intermediate
+    length: 1 h 7 min
+    cover: abVLo_yTJ8s
+    note: A university lecture that puts these ideas on firm ground.
+  project:
+    slug: a-flock-of-a-hundred
+    title: A flock of a hundred
+    brief: 'Write a flock from the three rules: keep apart, line up, stay together. Use any language you like.'
+    goals:
+    - A hundred dots start at random and form groups by themselves
+    - 'Put an obstacle in the way: the flock splits and joins up again'
+    - Switch off each rule in turn and describe what happens
+    tip: Each dot may only look at others nearby. If it can see them all, it is no longer a swarm.
+    tools: [Python, JavaScript]
+    helps:
+    - https://www.youtube.com/watch?v=mhjuuHl6qHM
+    - https://www.youtube.com/watch?v=bqtqltqcQhw
+    - https://ccl.northwestern.edu/netlogo/models/Flocking
+- title: Decide who does what
+  summary: Behaviour trees organise one robot's jobs. Learning lets a group work out its own plan.
+  tutorials:
+  - title: Behaviour trees in 5 minutes
+    url: https://www.youtube.com/watch?v=KeShMInMjro
+    source: Petter Ögren
+    kind: video
+    length: 5 min
+    cover: KeShMInMjro
+    note: What a behaviour tree is and why robots use them.
+  - title: Behaviour trees for ROS 2
+    url: https://www.youtube.com/watch?v=KO4S0Lsba6I
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 8 min
+    tools: [ROS 2]
+    cover: KO4S0Lsba6I
+    note: Put behaviour trees to work in ROS 2.
+  - title: BehaviorTree.CPP documentation
+    url: https://www.behaviortree.dev/docs/intro/
+    source: BehaviorTree.CPP
+    kind: guide
+    level: intermediate
+    tools: [C++]
+    note: The library Nav2 uses, with step-by-step tutorials.
+  - title: Introduction to multi-agent reinforcement learning
+    url: https://www.youtube.com/watch?v=qgb0gyrpiGk
+    source: MATLAB
+    kind: video
+    level: intermediate
+    length: 15 min
+    cover: qgb0gyrpiGk
+    note: What changes when several robots learn at the same time.
+  - title: PettingZoo
+    url: https://pettingzoo.farama.org/
+    source: Farama Foundation
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: Ready-made worlds in Python for training several agents together.
+  project:
+    slug: share-out-the-jobs
+    title: Share out the jobs
+    brief: Three robots, twelve deliveries on a grid. Let the robots bid for each job, and give it to the lowest bidder.
+    goals:
+    - Every job is done exactly once
+    - The total distance is clearly shorter than when jobs are given out at random
+    - 'One robot breaks down half-way: the others take over its jobs'
+    tip: A robot's bid is the extra distance the job would add to its route, and not only how far away it is now.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=KeShMInMjro
+    - https://www.youtube.com/watch?v=abVLo_yTJ8s
+    - https://www.youtube.com/watch?v=qgb0gyrpiGk
+- title: Plan paths that do not collide
+  summary: Ten robots, one warehouse, and nobody should have to reverse.
+  tutorials:
+  - title: Multi-robot path planning
+    url: https://www.youtube.com/watch?v=VJkFHIUHHXw
+    source: Prorok Lab, Cambridge
+    kind: video
+    level: intermediate
+    length: 53 min
+    cover: VJkFHIUHHXw
+    note: The main ways to plan for many robots, and what each one costs.
+  - title: Conflict-based search
+    url: https://www.youtube.com/watch?v=FnrZyL6965o
+    source: Jonathan Symons
+    kind: video
+    level: intermediate
+    length: 14 min
+    cover: FnrZyL6965o
+    note: Plan for each robot alone, then fix the clashes one at a time.
+  - title: Multi-agent path planning in Python
+    url: https://github.com/atb033/multi_agent_path_planning
+    source: Ashwin Bose
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: Readable code for several of the methods in the lectures.
+  - title: Multi-agent path finding
+    url: https://mapf.info/
+    source: mapf.info
+    kind: guide
+    level: advanced
+    note: 'The research community''s home page: tutorials, benchmarks and a competition.'
+  - title: Multi-robot planning
+    url: https://www.youtube.com/watch?v=Wcvw8qyUan8
+    source: Marija Popović
+    kind: video
+    level: advanced
+    length: 1 h 12 min
+    cover: Wcvw8qyUan8
+    note: A lecture on deciding where a team should go, as well as how.
+  project:
+    slug: everybody-swap
+    title: Everybody swap
+    brief: Eight robots stand round the edge of a grid. Each has to reach the opposite side, all at the same time, without a collision.
+    goals:
+    - No two robots are ever in one square, and none swap places head-on
+    - A separate piece of code checks this for you
+    - It is much quicker than sending them one by one, and you can say how much
+    tip: Start by planning for the robots in order, each one avoiding those before it. Then try conflict-based search and compare.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=FnrZyL6965o
+    - https://github.com/atb033/multi_agent_path_planning
+    - https://www.youtube.com/watch?v=VJkFHIUHHXw
+- title: Teams on the ground
+  summary: Several robots on one map.
+  tutorials:
+  - title: Set up identical robots in ROS 2
+    url: https://www.youtube.com/watch?v=Hw0HY6fMARc
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 14 min
+    tools: [ROS 2]
+    cover: Hw0HY6fMARc
+    note: Launch several copies of a robot without their messages mixing.
+  - title: Multi-robot navigation in ROS 2
+    url: https://www.youtube.com/watch?v=cGUueuIAFgw
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 4 min
+    tools: [ROS 2]
+    cover: cGUueuIAFgw
+    note: Adapt Nav2 so robots can share a space.
+  - title: Programming Multiple Robots with ROS 2
+    url: https://osrf.github.io/ros2multirobotbook/
+    source: Open Robotics
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: A free book on running mixed fleets with Open-RMF.
+  - title: Robotarium
+    url: https://www.robotarium.gatech.edu/
+    source: Georgia Tech
+    kind: exercise
+    level: intermediate
+    cost: signup
+    tools: [Python, MATLAB]
+    note: Write swarm code in a simulator, then have it run on real robots at Georgia Tech.
+  - title: Robotarium simulator for Python
+    url: https://github.com/robotarium/robotarium_python_simulator
+    source: Georgia Tech
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: Runs on your own computer, with nothing to sign up for.
+  - title: Simulate several fleets with Open-RMF
+    url: https://www.youtube.com/watch?v=9lWiIlkmH1w
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 5 min
+    tools: [ROS 2, Gazebo]
+    cover: 9lWiIlkmH1w
+    note: Taught by one of the main Open-RMF developers.
+  - title: Draw a building for Open-RMF
+    url: https://www.youtube.com/watch?v=POLjIOs2MaM
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 5 min
+    tools: [ROS 2, Gazebo]
+    cover: POLjIOs2MaM
+    note: Make the map that fleets share, then turn it into a simulation.
+  - title: Open-RMF demos
+    url: https://github.com/open-rmf/rmf_demos
+    source: Open Robotics
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Gazebo]
+    note: Ready-made buildings with mixed fleets. The quickest way to see it working.
+  - title: Fleet management with Open-RMF and VDA5050
+    url: https://www.youtube.com/playlist?list=PL7WgDt1mGvJZdPyar7xpHH4HDRZpteAp4
+    source: Nhat Tran Robotics
+    kind: playlist
+    level: advanced
+    length: 10 videos, 1 h 42 min
+    tools: [ROS 2]
+    cover: L0Zu4yaiQOU
+    note: Connects Open-RMF to VDA5050, a standard for warehouse vehicles.
+  - title: ARGoS
+    url: https://www.argos-sim.info/
+    source: ARGoS
+    kind: guide
+    level: advanced
+    tools: [C++]
+    note: A simulator made for very large numbers of robots.
+  project:
+    slug: two-robots-one-doorway
+    title: Two robots, one doorway
+    brief: Two simulated robots start in different rooms and have to change places through a door that only fits one.
+    goals:
+    - Both run at once in ROS 2, and neither obeys the other's commands
+    - They change places without touching, five times in a row
+    - You can explain how they decide who goes first
+    tip: Give each robot its own namespace first and drive both by hand. Add navigation after that.
+    tools: [ROS 2, Gazebo]
+    helps:
+    - https://www.youtube.com/watch?v=Hw0HY6fMARc
+    - https://www.youtube.com/watch?v=cGUueuIAFgw
+    - https://github.com/open-rmf/rmf_demos
+- title: Drone swarms
+  summary: More than one drone in the air.
+  tutorials:
+  - title: Drone Swarming with Ardupilot
+    url: https://www.youtube.com/playlist?list=PLy9nLDKxDN6-34W07yZECzp_Yc2WmWIYH
+    source: Intelligent Quads
+    kind: playlist
+    level: intermediate
+    length: 3 videos, 28 min
+    tools: [ArduPilot, Gazebo]
+    cover: r15Tc6e2K7Y
+    note: Simulate several ArduPilot drones and control them together.
+  - title: Several PX4 drones in Gazebo
+    url: https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation
+    source: PX4
+    kind: guide
+    level: intermediate
+    tools: [PX4, Gazebo]
+    note: Start as many simulated drones as your computer can manage. Linux only.
+  - title: gym-pybullet-drones
+    url: https://github.com/learnsyslab/gym-pybullet-drones
+    source: Learning Systems Lab
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: A light Python simulator for small drones, alone or in groups.
+  - title: Two ArduPilot drones in Webots
+    url: https://www.youtube.com/watch?v=xPY7vWZvkIE
+    source: Mohammad Hefny
+    kind: video
+    level: intermediate
+    length: 9 min
+    tools: [Webots, ArduPilot]
+    cover: xPY7vWZvkIE
+    note: A demo of two ArduPilot drones flying in one Webots world.
+  - title: Drone show basics with MAVSDK
+    url: https://www.youtube.com/watch?v=dg5jyhV15S8
+    source: Alireza Ghaderi
+    kind: video
+    level: intermediate
+    length: 27 min
+    tools: [PX4, Python]
+    cover: dg5jyhV15S8
+    note: How drone shows work, starting with one drone following a path.
+  - title: Design a drone show in Blender
+    url: https://www.youtube.com/playlist?list=PLugH8MPHvzvQtgdtnnsQn28eWh54bYBGs
+    source: COLLMOT
+    kind: playlist
+    length: 8 videos, 20 min
+    tools: [Skybrush]
+    cover: n9Pd8fXS2j4
+    note: Eight very short lessons from the makers of Skybrush, a free tool for drone shows.
+  - title: Skybrush Studio for complete beginners
+    url: https://www.youtube.com/watch?v=jmGiABzYrOo
+    source: Stan Humphries
+    kind: video
+    length: 57 min
+    tools: [Skybrush]
+    cover: jmGiABzYrOo
+    note: The same tool, starting from the basics of Blender.
+  - title: Crazyflie swarm, step by step
+    url: https://www.bitcraze.io/documentation/repository/crazyflie-lib-python/master/user-guides/sbs_swarm_interface/
+    source: Bitcraze
+    kind: guide
+    level: advanced
+    tools: [Python, Hardware]
+    note: Make real Crazyflies hover and fly a square together. You need two or more, and a positioning system.
+  - title: Crazyswarm2 tutorials
+    url: https://imrclab.github.io/crazyswarm2/tutorials.html
+    source: Crazyswarm2
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: Drive, map and navigate with tiny Crazyflie drones from ROS 2. Aimed at advanced users.
+  - title: Aerostack2
+    url: https://aerostack2.org/
+    source: Aerostack2
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Gazebo]
+    note: An open framework for running several drones in ROS 2. JdeRobot uses it too.
+  - title: Aerial swarm tools and applications
+    url: https://www.youtube.com/watch?v=LnTmqx08K3k
+    source: RSS 2024 workshop
+    kind: video
+    level: advanced
+    length: 3 h 51 min
+    tools: [ROS 2]
+    cover: LnTmqx08K3k
+    note: A half-day workshop with tutorials on the main aerial swarm tools.
+  project:
+    slug: three-drones-in-formation
+    title: Three drones in formation
+    brief: Fly three simulated drones as a triangle. They move together, turn together and land together.
+    goals:
+    - They hold a triangle with sides of 5 m while flying 50 m forward
+    - The triangle makes a quarter turn and keeps its shape
+    - No two drones are ever closer than 2 m, and your program checks this throughout
+    - If one drone stops answering, the others hover
+    tip: Plan the path of one invisible point in the middle. Each drone only has to keep its own place around it.
+    tools: [PX4, Python]
+    helps:
+    - https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation
+    - https://github.com/learnsyslab/gym-pybullet-drones
+    - https://www.youtube.com/playlist?list=PLy9nLDKxDN6-34W07yZECzp_Yc2WmWIYH

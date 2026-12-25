@@ -1,0 +1,18 @@
+{"videos": [
+{"id": "7AlwDYmjrcs", "title": "Overview | Edge Detection", "seconds": 118},
+{"id": "G8yp6f9V_6c", "title": "What is an Edge? | Edge Detection", "seconds": 315},
+{"id": "lOEBsQodtEQ", "title": "Edge Detection Using Gradients | Edge Detection", "seconds": 644},
+{"id": "uNP6ZwQ3r6A", "title": "Edge Detection Using Laplacian | Edge Detection", "seconds": 759},
+{"id": "hUC1uoigH6s", "title": "Canny Edge Detector | Edge Detection", "seconds": 362},
+{"id": "Z_HwkG90Yvw", "title": "Corner Detection | Edge Detection", "seconds": 898},
+{"id": "3VkkDd0rEoE", "title": "Overview | Boundary Detection", "seconds": 163},
+{"id": "QQI4jUYRUc8", "title": "Fitting Lines and Curves | Boundary Detection", "seconds": 813},
+{"id": "FROJUMk9P3Y", "title": "Active Contours | Boundary Detection", "seconds": 1134},
+{"id": "XRBc_xkZREg", "title": "Hough Transform | Boundary Detection", "seconds": 1300},
+{"id": "_mGxmZWs9Zw", "title": "Generalized Hough Transform | Boundary Detection", "seconds": 583},
+{"id": "KgsHoJYJ4S8", "title": "Overview | SIFT Detector", "seconds": 406},
+{"id": "wcqbiHonfbo", "title": "What is an Interest Point? | SIFT Detector", "seconds": 417},
+{"id": "zItstOggP7M", "title": "Detecting Blobs | SIFT Detector", "seconds": 892},
+{"id": "ram-jbLJjFg", "title": "SIFT Detector | SIFT Detector", "seconds": 572},
+{"id": "IBcsS8_gPzE", "title": "SIFT Descriptor | SIFT Detector", "seconds": 623}
+]}

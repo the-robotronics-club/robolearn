@@ -1,0 +1,9 @@
+{"videos": [
+{"id": "mwn8xhgNpFY", "title": "Why Use Kalman Filters? | Understanding Kalman Filters, Part 1", "seconds": 407},
+{"id": "4OerJmPpkRg", "title": "State Observers | Understanding Kalman Filters, Part 2", "seconds": 466},
+{"id": "ul3u2yLPwU0", "title": "Optimal State Estimator | Understanding Kalman Filters, Part 3", "seconds": 403},
+{"id": "VFXf1lIZ3p8", "title": "Optimal State Estimator Algorithm | Understanding Kalman Filters, Part 4", "seconds": 517},
+{"id": "Vefia3JMeHE", "title": "Nonlinear State Estimators | Understanding Kalman Filters, Part 5", "seconds": 442},
+{"id": "ouRM4sgoVs8", "title": "How to Use a Kalman Filter in Simulink | Understanding Kalman Filters, Part 6", "seconds": 539},
+{"id": "bCsOdnADuAM", "title": "How to Use an Extended Kalman Filter in Simulink | Understanding Kalman Filters, Part 7", "seconds": 335}
+]}

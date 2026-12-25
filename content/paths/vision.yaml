@@ -1,0 +1,212 @@
+slug: vision
+title: Computer vision
+summary: Turn camera images into something a robot can act on.
+position: 4
+stages:
+- title: Images and OpenCV
+  summary: Colour, edges and shapes.
+  tutorials:
+  - title: OpenCV Python Tutorials
+    url: https://www.youtube.com/playlist?list=PLzMcBGfZo4-lUA8uGjeXhBUUzPYc6vZRn
+    source: Tech With Tim
+    kind: playlist
+    length: 8 videos, 2 h 16 min
+    tools: [OpenCV, Python]
+    cover: qCR2Weh64h4
+    note: 'Short practical videos: load an image, find colours and corners, use a webcam.'
+  - title: OpenCV-Python tutorials
+    url: https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
+    source: OpenCV docs
+    kind: guide
+    tools: [OpenCV, Python]
+    note: The official tutorials. Dip in when you need a particular tool.
+  - title: Basic Computer Vision
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/basic_computer_vision
+    source: JdeRobot
+    kind: exercise
+    tools: [ROS 2, Python, OpenCV]
+    note: A set of warm-up exercises with OpenCV.
+  - title: Edges, boundaries and SIFT
+    url: https://www.youtube.com/playlist?list=PL2zRqk16wsdqXEMpHrc4Qnb5rA1Cylrhx
+    source: First Principles of Computer Vision
+    kind: playlist
+    level: intermediate
+    length: 16 videos, 2 h 47 min
+    cover: 7AlwDYmjrcs
+    note: Why edge and feature detectors work, by Shree Nayar of Columbia University.
+  project:
+    slug: count-the-coins
+    title: Count the coins
+    brief: Take a photo of coins on a table. Your program outlines each one and says how many there are.
+    goals:
+    - It is right for five photos with different numbers of coins
+    - It still works when the light changes
+    - Two coins that touch count as two
+    tip: Blur first, then separate coins from table. Leave touching coins until everything else works.
+    tools: [OpenCV, Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLzMcBGfZo4-lUA8uGjeXhBUUzPYc6vZRn
+    - https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
+    - https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/basic_computer_vision
+- title: Cameras and geometry
+  summary: Going from pixels to metres.
+  tutorials:
+  - title: Camera calibration and stereo
+    url: https://www.youtube.com/playlist?list=PL2zRqk16wsdoCCLpou-dGo7QQNks1Ppzo
+    source: First Principles of Computer Vision
+    kind: playlist
+    level: intermediate
+    length: 12 videos, 1 h 52 min
+    cover: S-UHiFsn-GI
+    note: How a camera turns a 3D scene into an image, and how to undo it with two views.
+  - title: Camera calibration in OpenCV
+    url: https://www.youtube.com/watch?v=H5qbRTikxI4
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 14 min
+    tools: [OpenCV, Python]
+    cover: H5qbRTikxI4
+    note: Calibrate your own camera with a printed chessboard.
+  - title: Perception with AprilTags for ROS 2
+    url: https://www.youtube.com/watch?v=A7NRBvEDK2M
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 2 min
+    tools: [ROS 2]
+    cover: A7NRBvEDK2M
+    note: Work out where a tag is relative to the robot.
+  - title: Marker Based Visual Loc
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/marker_visual_loc
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, OpenCV]
+    note: Locate a robot in a room using AprilTags.
+  - title: 3D Reconstruction
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/3d_reconstruction
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python, OpenCV]
+    note: Rebuild a scene from a robot's left and right cameras.
+  project:
+    slug: a-ruler-made-from-a-camera
+    title: A ruler made from a camera
+    brief: Calibrate your phone or webcam, then use it to measure real things on a table.
+    goals:
+    - Your calibration has an average error of less than one pixel
+    - It measures a book to within 5 mm
+    - Measure the same book near the edge of the picture, with and without calibration, and explain the difference
+    tip: Print a marker of a known size and lay it flat beside the object. It tells you how many millimetres one pixel is worth.
+    tools: [OpenCV, Python]
+    helps:
+    - https://www.youtube.com/watch?v=H5qbRTikxI4
+    - https://www.youtube.com/playlist?list=PL2zRqk16wsdoCCLpou-dGo7QQNks1Ppzo
+    - https://pyimagesearch.com/2020/12/21/detecting-aruco-markers-with-opencv-and-python/
+- title: Find objects
+  summary: Classic detection, then neural networks.
+  tutorials:
+  - title: Object detection with OpenCV for ROS 2
+    url: https://www.youtube.com/watch?v=pK_SvyOm8pg
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 5 min
+    tools: [ROS 2, OpenCV]
+    cover: pK_SvyOm8pg
+    note: Detect objects with OpenCV inside a ROS 2 node.
+  - title: Train a YOLO model on your own objects
+    url: https://www.youtube.com/watch?v=r0RspiLG260
+    source: Edje Electronics
+    kind: video
+    length: 21 min
+    tools: [YOLO, Python]
+    cover: r0RspiLG260
+    note: Collect images, label them and train a detector on a free online GPU.
+  - title: Ultralytics quickstart
+    url: https://docs.ultralytics.com/quickstart
+    source: Ultralytics
+    kind: guide
+    tools: [YOLO, Python]
+    note: Install YOLO and run a first detection in a few minutes.
+  - title: Object Detection
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/object_detection
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Run a deep learning detector on your webcam and draw the boxes.
+  - title: 'Stanford CS231n: Deep Learning for Computer Vision (2025)'
+    url: https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16
+    source: Stanford
+    kind: playlist
+    level: advanced
+    length: 18 videos, 21 h 13 min
+    tools: [Python]
+    cover: 2fq9wYslV0A
+    note: Stanford's full course, for when you want to know how the networks work.
+  project:
+    slug: a-detector-for-your-own-desk
+    title: A detector for your own desk
+    brief: Teach a neural network to find three things that you own, such as a mug, keys and a pen.
+    goals:
+    - You take and label at least 100 photos, and keep 20 of them back for testing
+    - It finds most of the objects in the test photos, and you can say exactly how many
+    - It runs live on a webcam
+    - You find three situations that fool it
+    tip: Different backgrounds and lighting help more than many similar photos do.
+    tools: [YOLO, Python]
+    helps:
+    - https://www.youtube.com/watch?v=r0RspiLG260
+    - https://docs.ultralytics.com/quickstart
+- title: Track your own motion
+  summary: Use a camera to work out how the robot has moved.
+  tutorials:
+  - title: Visual odometry with one camera
+    url: https://www.youtube.com/watch?v=N451VeA8XRA
+    source: Nicolai Nielsen
+    kind: video
+    level: intermediate
+    length: 49 min
+    tools: [OpenCV, Python]
+    cover: N451VeA8XRA
+    note: Build visual odometry from one camera, step by step.
+  - title: Visual odometry with a stereo camera
+    url: https://www.youtube.com/watch?v=WV3ZiPqd2G4
+    source: Nicolai Nielsen
+    kind: video
+    level: intermediate
+    length: 36 min
+    tools: [OpenCV, Python]
+    cover: WV3ZiPqd2G4
+    note: The same with two cameras, on real driving data.
+  - title: Visual 3D Odometry
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/visual_odom
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python, OpenCV]
+    note: Write your own version and test it on a video or on the KITTI driving data.
+  - title: Photogrammetry I and II
+    url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGRYjqjdZxTEQPZuFHQa7O7Y
+    source: Cyrill Stachniss
+    kind: playlist
+    level: advanced
+    length: 68 videos, 38 h 55 min
+    cover: SyB7Wg1e62A
+    note: A full university course on measuring the world from images.
+  project:
+    slug: out-and-back
+    title: Out and back
+    brief: Work out how a camera moved from its pictures alone, first on a dataset and then on your own video.
+    goals:
+    - You run it on a driving sequence from KITTI and draw your path over the true one
+    - You give the error at the end as a percentage of the distance driven
+    - You film a walk that ends where it began, and see how far apart your two ends are
+    tip: One camera cannot tell a small room from a large one, so your own path has the right shape but no size in metres.
+    tools: [OpenCV, Python]
+    helps:
+    - https://www.youtube.com/watch?v=N451VeA8XRA
+    - https://www.youtube.com/watch?v=WV3ZiPqd2G4

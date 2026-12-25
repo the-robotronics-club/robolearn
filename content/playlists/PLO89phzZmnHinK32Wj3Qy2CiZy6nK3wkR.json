@@ -1,0 +1,9 @@
+{"videos": [
+{"id": "V1QlBsXahBM", "title": "Fanuc Robot Tutorial 1: Starting the Robot, Clearing Faults, and Jogging Modes (Joint and World)", "seconds": 587, "embed": false},
+{"id": "Cyf6BeEfJEc", "title": "Fanuc Robot Tutorial 2: Defining User Frames and Moving in User Frames", "seconds": 830, "embed": false},
+{"id": "gz8mamoZoZY", "title": "Fanuc Robot Tutorial 3: Introduction to Robot Coding - Write a Simple Code Using Teach Method", "seconds": 1035, "embed": false},
+{"id": "ks5LmRnQnxU", "title": "FANUC ARC Mate 100iB Welding Robot at RIT Robotics Lab - Six Axis High-speed Welding Robot", "seconds": 156},
+{"id": "Fjc-FXUxCIg", "title": "Inverse Kinematics of Robots - Learn Automation and Robotics", "seconds": 1092},
+{"id": "Ry0TiVmAfQA", "title": "Solve Inverse Kinematics of Robots in MATLAB", "seconds": 1235},
+{"id": "dsCiOhUU2MA", "title": "FANUC Robots in ROS2: Simulate and Control FANUC Robots in ROS2, Rviz, and MoveIt2", "seconds": 624}
+]}

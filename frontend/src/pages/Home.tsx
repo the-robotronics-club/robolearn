@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { itemsOf, nextUp, tutorialsOf, useLibrary, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
+import { Player } from "../Tutorial";
+import { Cover, Load, PathMeter } from "../ui";
+
+export default function Home() {
+  return <Load query={useLibrary()}>{(library) => <Paths library={library} />}</Load>;
+}
+
+function Paths({ library }: { library: Library }) {
+  const { paths } = library;
+  const { done, list } = useProgress();
+  const [playing, setPlaying] = useState(false);
+  const [first, ...rest] = paths;
+  if (!first) return <><h1>No paths yet</h1><p>Add one on the Manage page, or put a file in content/paths.</p></>;
+  const opener = tutorialsOf(first).find((t) => t.kind === "video");
+  // The path with the latest tick comes first.
+  const latest = (p: Path) => Math.max(...itemsOf(p).flatMap((x) => [x.key, ...(x.tutorial ? videosOf(library, x.tutorial).map(videoUrl) : [])]).map((k) => list.lastIndexOf(k)));
+  const started = paths.map((p) => ({ p, at: latest(p) })).filter((x) => x.at >= 0).sort((a, b) => b.at - a.at).map((x) => x.p);
+  return (
+    <>
+      <section className="opening">
+        <div>
+          <h1>Learn robotics from people who build robots</h1>
+          <p>Videos, courses and exercises from The Construct, JdeRobot, YouTube and the people behind the tools, in an order that makes sense, with something to build after every step. Most are free.</p>
+          <p className="actions">
+            <Link className="button primary" to={`/paths/${first.slug}`}>Start with {first.title.toLowerCase()}</Link>
+            {rest[0] && <Link to={`/paths/${rest[0].slug}`}>New to all this? {rest[0].title}</Link>}
+          </p>
+        </div>
+        {opener && (playing ? <Player id={youtubeId(opener)} title={opener.title} /> : (
+          <button className="opener" onClick={() => setPlaying(true)}>
+            <Cover t={opener} large />
+            <span className="caption">{opener.title}<small>{opener.source}</small></span>
+          </button>
+        ))}
+      </section>
+      {started.length > 0 && (
+        <section>
+          <h2>Pick up where you left off</h2>
+          <ul className="next">{started.slice(0, 3).map((p) => <Next key={p.slug} path={p} library={library} list={list} />)}</ul>
+        </section>
+      )}
+      <h2>Paths</h2>
+      <ul className="paths">
+        {paths.map((p) => (
+          <li key={p.slug}>
+            <Collage path={p} />
+            <h3><Link to={`/paths/${p.slug}`}>{p.title}</Link></h3>
+            <p>{p.summary}</p>
+            <PathMeter path={p} done={done} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** Three pictures from three different makers, so a path shows what is inside it. */
+function Collage({ path }: { path: Path }) {
+  const seen = new Set<string>();
+  const pictures = tutorialsOf(path).filter((t) => t.cover && !seen.has(t.source) && seen.add(t.source)).slice(1, 4);
+  return (
+    <div className="collage" aria-hidden>
+      {pictures.map((t) => <img key={t.url} src={`https://i.ytimg.com/vi/${t.cover}/mqdefault.jpg`} alt="" loading="lazy" referrerPolicy="no-referrer" />)}
+    </div>
+  );
+}
+
+function Next({ path, library, list }: { path: Path; library: Library; list: string[] }) {
+  const done = new Set(list);
+  const next = nextUp(library, path, list);
+  const videos = next?.tutorial ? videosOf(library, next.tutorial) : [];
+  const at = videos.findIndex((v) => !done.has(videoUrl(v)));
+  return (
+    <li>
+      <span className="muted">{path.title}</span>
+      {next ? (
+        <Link className="strong" to={`/paths/${path.slug}#${next.place}`} state={{ play: true }}>
+          {next.project ? `Project: ${next.project.title}` : next.tutorial!.title}
+        </Link>
+      ) : <span className="strong">All finished</span>}
+      {at > 0 && <span>Video {at + 1} of {videos.length}: {videos[at].title}</span>}
+      <PathMeter path={path} done={done} />
+    </li>
+  );
+}

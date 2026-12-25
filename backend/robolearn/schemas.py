@@ -1,0 +1,108 @@
+"""Request bodies, and the shape of the files in content/paths/."""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+
+def _http_url(value: str) -> str:
+    if not value.startswith(("https://", "http://")):
+        raise ValueError("must start with https:// or http://")
+    return value
+
+
+def _text(low: int, high: int):
+    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=low, max_length=high)]
+
+
+Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=64)]
+Url = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500), AfterValidator(_http_url)]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Tutorial(Strict):
+    title: _text(1, 160)
+    url: Url
+    source: _text(1, 60)  # who made it: a channel, a site or a university
+    kind: Literal["video", "playlist", "course", "guide", "exercise"]
+    level: Literal["beginner", "intermediate", "advanced"] = "beginner"
+    length: _text(0, 40) = ""
+    cost: Literal["free", "signup", "trial", "paid"] = "free"
+    tools: list[_text(1, 30)] = Field(default_factory=list, max_length=8)
+    cover: Annotated[str, StringConstraints(pattern=r"^([\w-]{11})?$")] = ""  # YouTube video id for the picture
+    note: _text(0, 300) = ""
+
+
+class Project(Strict):
+    """Something to build at the end of a stage. Nobody marks it: learners tick it when it works."""
+
+    slug: Slug  # ticks are stored under this, so do not change it once people have started
+    title: _text(1, 100)
+    brief: _text(1, 500)
+    goals: list[_text(1, 200)] = Field(min_length=1, max_length=6)  # "You are done when..."
+    tip: _text(0, 400) = ""
+    tools: list[_text(1, 30)] = Field(default_factory=list, max_length=8)
+    helps: list[Url] = Field(default_factory=list, max_length=6)  # tutorials, from any path
+
+
+class Stage(Strict):
+    title: _text(1, 100)
+    summary: _text(0, 300) = ""
+    tutorials: list[Tutorial] = Field(default_factory=list)
+    project: Project | None = None
+
+
+class LearningPath(Strict):
+    slug: Slug
+    title: _text(1, 80)
+    summary: _text(0, 300) = ""
+    position: int = 0
+    stages: list[Stage] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _projects_are_distinct(self) -> LearningPath:
+        slugs = [s.project.slug for s in self.stages if s.project]
+        if twice := {s for s in slugs if slugs.count(s) > 1}:
+            raise ValueError(f"two projects have the same name: {', '.join(sorted(twice))}")
+        return self
+
+
+class Video(Strict):
+    id: Annotated[str, StringConstraints(pattern=r"^[\w-]{11}$")]
+    title: str
+    seconds: int = 0
+    embed: bool = True  # False: its owner only lets it play on YouTube
+
+
+class Playlist(Strict):
+    """The videos of a YouTube playlist, saved in content/playlists/ by links.save_playlist."""
+
+    videos: list[Video]
+
+
+class RegisterIn(Strict):
+    username: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{3,24}$")]
+    password: Annotated[str, StringConstraints(min_length=8, max_length=200)]
+    display_name: _text(0, 60) = ""
+
+
+class LoginIn(Strict):
+    username: str = Field(max_length=64)
+    password: str = Field(max_length=200)
+
+
+class ProgressIn(Strict):
+    """Addresses of tutorials and videos, and project keys such as project:drones/square."""
+
+    done: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
+    undone: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
+
+
+class PersonIn(Strict):
+    role: Literal["student", "instructor", "admin"] | None = None
+    is_active: bool | None = None

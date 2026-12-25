@@ -1,0 +1,373 @@
+slug: legged
+title: Legged robots and humanoids
+summary: Balance, walking, and teaching a robot to move by trial and error in simulation.
+position: 6
+stages:
+- title: Why walking is hard
+  summary: Balance and the simple models behind it.
+  tutorials:
+  - title: Walking robot pattern generation
+    url: https://www.youtube.com/watch?v=axK-YVEGReo
+    source: MATLAB
+    kind: video
+    level: intermediate
+    length: 18 min
+    tools: [Simulink]
+    cover: axK-YVEGReo
+    note: The inverted pendulum and zero moment point, with a walking robot in simulation.
+  - title: Model-based control of humanoid walking
+    url: https://www.youtube.com/watch?v=jnJbXdp2wak
+    source: MATLAB
+    kind: video
+    level: intermediate
+    length: 20 min
+    tools: [Simulink]
+    cover: jnJbXdp2wak
+    note: 'The simplest useful model of walking: a mass on a stick. Pairs well with the video above.'
+  - title: MIT Underactuated Robotics
+    url: https://underactuated.csail.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    tools: [Python]
+    note: Russ Tedrake's course notes on walking, running and balancing.
+  - title: Underactuated Robotics 2024, lecture 1
+    url: https://www.youtube.com/watch?v=uyyBT-MHhLE
+    source: MIT
+    kind: video
+    level: advanced
+    length: 1 h 25 min
+    cover: uyyBT-MHhLE
+    note: The first lecture of the same course. The rest of the 2024 lectures are on the channel.
+  - title: Humanoid robots, a lecture from the same course
+    url: https://www.youtube.com/watch?v=cRu4EqBswbk
+    source: MIT
+    kind: video
+    level: advanced
+    length: 1 h 19 min
+    cover: cRu4EqBswbk
+    note: Lecture 16 of the 2024 class, on humanoids.
+  - title: Introduction to trajectory optimization
+    url: https://www.youtube.com/watch?v=wlkRYMVUZTs
+    source: Matthew Kelly
+    kind: video
+    level: advanced
+    length: 47 min
+    cover: wlkRYMVUZTs
+    note: How to let a computer work out a whole movement, such as a step, at once.
+  - title: Gait and trajectory optimization for legged robots
+    url: https://www.youtube.com/watch?v=KhWuLvb934g
+    source: ETH Zürich
+    kind: video
+    level: advanced
+    length: 29 min
+    cover: KhWuLvb934g
+    note: The same idea applied to when and where each foot lands.
+  project:
+    slug: keep-a-stick-from-falling
+    title: Keep a stick from falling
+    brief: Balance a stick on a cart that can only move left and right. A robot standing on two legs has the same problem.
+    goals:
+    - You simulate the cart and stick, and without control the stick falls
+    - Your controller keeps it upright for a minute, starting 10 degrees off
+    - It recovers from a sideways push, and you find how hard a push is too much
+    - The cart ends up back in the middle
+    tip: Work out which way the cart has to move when the stick leans to the right before you write any code.
+    tools: [Python]
+    helps:
+    - https://underactuated.csail.mit.edu/
+    - https://www.youtube.com/watch?v=axK-YVEGReo
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+- title: Take the first steps in simulation
+  summary: Get a legged robot moving with ordinary code before you train one.
+  tutorials:
+  - title: Quadruped robot basics
+    url: https://www.youtube.com/watch?v=O_2swSMecB4
+    source: robot mania
+    kind: video
+    length: 11 min
+    cover: O_2swSMecB4
+    note: The basic theory of four-legged robots. The project files use ROS 1.
+  - title: Spot sample world
+    url: https://github.com/cyberbotics/webots/tree/released/projects/robots/boston_dynamics/spot
+    source: Webots
+    kind: guide
+    tools: [Webots]
+    note: 'Comes with Webots: a robot dog that stands, sits and moves its legs, with the C code to change.'
+  - title: NAO sample worlds
+    url: https://github.com/cyberbotics/webots/tree/released/projects/robots/softbank/nao
+    source: Webots
+    kind: guide
+    tools: [Webots, Python]
+    note: A small humanoid to walk around with the keyboard. One of the sample controllers is in Python.
+  - title: MuJoCo tutorial notebook
+    url: https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb
+    source: Google DeepMind
+    kind: guide
+    tools: [MuJoCo, Python]
+    note: Learn MuJoCo in the browser, with nothing to install.
+  - title: MuJoCo Python tutorials
+    url: https://www.youtube.com/playlist?list=PLc7bpbeTIk760SRoSDHfqi07RHa0Yv-bx
+    source: Pranav Bhounsule
+    kind: playlist
+    level: intermediate
+    length: 36 videos, 10 h 44 min
+    tools: [MuJoCo, Python]
+    cover: 1NMBDDLC_gM
+    note: Many small examples, starting with installation and pendulums.
+  - title: CHAMP quadruped controller
+    url: https://github.com/chvmp/champ/tree/ros2
+    source: CHAMP
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Gazebo]
+    note: Open-source walking code for ROS 2, with several well-known robot dogs already set up.
+  project:
+    slug: teach-a-leg-to-step
+    title: Teach a leg to step
+    brief: 'Make a leg with two joints move its foot round a step: flat along the ground, then up and forward.'
+    goals:
+    - You choose the path of the foot, and your code finds the joint angles
+    - The foot stays level while it is on the ground
+    - Four legs step in a trot, with opposite corners moving together
+    - 'Stretch: a simulated robot walks 1 m without falling'
+    tip: Draw the path of the foot as an animation before you connect it to a simulator.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=O_2swSMecB4
+    - https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb
+    - https://github.com/cyberbotics/webots/tree/released/projects/robots/boston_dynamics/spot
+- title: Learn by trial and error
+  summary: Reinforcement learning, the way most legged robots learn to walk today.
+  tutorials:
+  - title: Reinforcement learning meets control theory
+    url: https://www.youtube.com/watch?v=0MNVhXEX9to
+    source: Steve Brunton
+    kind: video
+    length: 26 min
+    cover: 0MNVhXEX9to
+    note: What reinforcement learning is, before any code.
+  - title: Deep Reinforcement Learning Course
+    url: https://huggingface.co/learn/deep-rl-course/unit0/introduction
+    source: Hugging Face
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: Learn the method itself first, with small games you can train at home.
+  - title: Spinning Up in Deep RL
+    url: https://spinningup.openai.com/en/latest/
+    source: OpenAI
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: A short written introduction, with small, readable code for the main algorithms.
+  - title: Reinforcement learning for robotics, part 1
+    url: https://www.youtube.com/watch?v=kGish1q_WC8
+    source: DigiKey
+    kind: video
+    level: intermediate
+    length: 56 min
+    tools: [MuJoCo, Python]
+    cover: kGish1q_WC8
+    note: Import a balancing robot into MuJoCo, the first step of a series on training it.
+  - title: Reinforcement learning, from simulation to a real robot
+    url: https://www.youtube.com/watch?v=bPtiN8MS-LE
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 19 min
+    tools: [MuJoCo, Python]
+    cover: bPtiN8MS-LE
+    note: Train a controller in MuJoCo, then run it on a real pendulum.
+  - title: MuJoCo Playground
+    url: https://github.com/google-deepmind/mujoco_playground
+    source: Google DeepMind
+    kind: guide
+    level: advanced
+    tools: [MuJoCo, Python]
+    note: Ready-made robots and training tasks from the team behind MuJoCo.
+  project:
+    slug: teach-a-hopper-to-hop
+    title: Teach a hopper to hop
+    brief: Train a one-legged robot to move forward, using the Hopper world from Gymnasium.
+    goals:
+    - You first solve a small problem, such as Pendulum, to check that your setup learns
+    - The hopper moves forward without falling for ten seconds
+    - You plot how the reward grew during training
+    - You change the reward and describe how the movement changed
+    tip: 'Use a ready-made algorithm, such as PPO or SAC from Stable-Baselines3. Save videos along the way: the early ones are the funniest.'
+    tools: [MuJoCo, Python]
+    helps:
+    - https://huggingface.co/learn/deep-rl-course/unit0/introduction
+    - https://spinningup.openai.com/en/latest/
+    - https://www.youtube.com/watch?v=kGish1q_WC8
+- title: Train a robot dog
+  summary: Isaac Lab trains thousands of simulated robots at once. It needs an NVIDIA graphics card.
+  tutorials:
+  - title: Isaac Sim in under half an hour
+    url: https://www.youtube.com/watch?v=SjVqOqEXXrY
+    source: Articulated Robotics
+    kind: video
+    length: 27 min
+    tools: [Isaac Sim]
+    cover: SjVqOqEXXrY
+    note: A quick, honest look around Isaac Sim.
+  - title: 'Isaac Sim and Isaac Lab: full guide'
+    url: https://www.youtube.com/watch?v=tQziqSx-F80
+    source: Nikodem Bartnik
+    kind: video
+    level: intermediate
+    length: 1 h
+    tools: [Isaac Sim]
+    cover: tQziqSx-F80
+    note: Build a robot in Isaac Sim, then train it in Isaac Lab.
+  - title: Isaac Lab quickstart
+    url: https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/quickstart.html
+    source: Isaac Lab
+    kind: guide
+    level: intermediate
+    tools: [Isaac Sim]
+    note: Install it and train a first example.
+  - title: Isaac Lab 3.0 tutorial
+    url: https://www.youtube.com/watch?v=bMsU9jtkGeA
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 8 min
+    tools: [Isaac Sim]
+    cover: bMsU9jtkGeA
+    note: A quick look at training a policy in version 3.
+  - title: Train a custom quadruped to walk
+    url: https://www.youtube.com/watch?v=z62oU4hM1xM
+    source: robot mania
+    kind: video
+    level: advanced
+    length: 13 min
+    tools: [Isaac Sim]
+    cover: z62oU4hM1xM
+    note: Teach your own four-legged robot to walk.
+  - title: Secrets of a walking robot
+    url: https://www.youtube.com/watch?v=8wJVWRbssu8
+    source: Skyentific
+    kind: video
+    level: advanced
+    length: 31 min
+    tools: [Isaac Sim]
+    cover: 8wJVWRbssu8
+    note: Lessons from training a home-built two-legged robot, mistakes included.
+  project:
+    slug: from-flat-floor-to-rough-ground
+    title: From flat floor to rough ground
+    brief: Train a simulated robot dog on a flat floor, then find out what it takes to cross uneven ground.
+    goals:
+    - On the flat, it follows commands to walk forward, sideways and turn
+    - You put that same policy on rough ground and count how often it falls
+    - You train a second one on rough ground and compare the two
+    tip: Isaac Lab has example tasks for both. No NVIDIA card? MuJoCo Playground has a notebook that opens in Google Colab.
+    tools: [Isaac Sim, Python]
+    helps:
+    - https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/quickstart.html
+    - https://www.youtube.com/watch?v=z62oU4hM1xM
+    - https://github.com/google-deepmind/mujoco_playground
+- title: Real legged robots
+  summary: Build a small one, or program one you can buy.
+  tutorials:
+  - title: Arduino robot dog, from first sketch to walking
+    url: https://www.youtube.com/watch?v=6iZg_NbQ3vc
+    source: LubLune Projects
+    kind: video
+    length: 19 min
+    tools: [Hardware, Arduino]
+    cover: 6iZg_NbQ3vc
+    note: The whole build in one video, with free 3D models, code and a parts list.
+  - title: Mini Robot Dog
+    url: https://www.youtube.com/playlist?list=PLpwJoq86vov_qzmadB1zj6aVKObH3WbeH
+    source: James Bruton
+    kind: playlist
+    level: intermediate
+    length: 8 videos, 1 h 59 min
+    tools: [Hardware]
+    cover: DfBF26DaT-M
+    note: Builds an affordable robot dog and explains each decision, including the leg maths.
+  - title: Mini Pupper manual
+    url: https://minipupperdocs.readthedocs.io/en/latest/
+    source: Mini Pupper
+    kind: guide
+    tools: [Hardware, ROS 2]
+    note: Assembly, calibration and ROS for a small open-source robot dog sold as a kit.
+  - title: 'Stanford CS 123: AI-enabled robots'
+    url: https://cs123-stanford.readthedocs.io/en/latest/
+    source: Stanford
+    kind: course
+    level: intermediate
+    tools: [ROS 2, Hardware]
+    note: Stanford's class on legged robots, built round Pupper, a small robot dog.
+  - title: Unitree RL Gym
+    url: https://github.com/unitreerobotics/unitree_rl_gym
+    source: Unitree
+    kind: guide
+    level: advanced
+    tools: [Python]
+    note: Official code to train Unitree's Go2, H1 and G1 robots and move the result to hardware.
+  - title: Visualise a Unitree G1 with ROS 2
+    url: https://www.youtube.com/watch?v=QOH7fhIY2VY
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 19 min
+    tools: [ROS 2]
+    cover: QOH7fhIY2VY
+    note: See a Unitree G1 humanoid's joints live in RViz.
+  - title: Unitree MuJoCo simulator
+    url: https://github.com/unitreerobotics/unitree_mujoco
+    source: Unitree
+    kind: guide
+    level: advanced
+    tools: [MuJoCo, Python, C++]
+    note: No robot? This accepts the same commands as a real Unitree, so your program can move over later.
+  - title: Map a house with a Unitree Go2
+    url: https://www.youtube.com/watch?v=AKoEiuY3EVI
+    source: Make Or Code
+    kind: video
+    level: intermediate
+    length: 30 min
+    tools: [ROS 2, Hardware]
+    cover: AKoEiuY3EVI
+    note: A standard Go2, ROS 2 and an honest look at what works and what does not.
+  - title: Developing on the Unitree G1 humanoid
+    url: https://www.youtube.com/playlist?list=PLQVvvaa0QuDdNJ7QbjYeDaQd6g5vfR8km
+    source: sentdex
+    kind: playlist
+    level: intermediate
+    length: 8 videos, 5 h 10 min
+    tools: [Python, Hardware]
+    cover: pPTo62O__CU
+    note: Follow a programmer working out a new humanoid, from unboxing to navigation and arms.
+  - title: Open Duck Mini
+    url: https://github.com/apirrone/Open_Duck_Mini
+    source: Open Duck
+    kind: guide
+    level: advanced
+    tools: [Hardware, Python]
+    note: A 42 cm walking duck you can print and build for under $400 in parts. Still a work in progress.
+  - title: Berkeley Humanoid Lite
+    url: https://berkeley-humanoid-lite.gitbook.io/docs
+    source: UC Berkeley
+    kind: guide
+    level: advanced
+    tools: [Hardware, Isaac Sim]
+    note: Build a 3D-printed humanoid for under $5,000, then make it walk.
+  project:
+    slug: stand-up-and-say-hello
+    title: Stand up and say hello
+    brief: 'Give a legged robot a small routine: stand up, sit down, wave a leg. Use a real one or a simulated one.'
+    goals:
+    - It moves smoothly from pose to pose, with no sudden jumps
+    - It runs through the routine five times without falling
+    - One key stops everything and lowers the robot gently
+    tip: No robot? The Spot world in Webots already has functions to stand, sit and lie down. Add your own. With a real robot, start with it held off the ground.
+    tools: [Webots, Hardware]
+    helps:
+    - https://github.com/cyberbotics/webots/tree/released/projects/robots/boston_dynamics/spot
+    - https://www.youtube.com/watch?v=6iZg_NbQ3vc
+    - https://github.com/unitreerobotics/unitree_mujoco

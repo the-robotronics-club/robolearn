@@ -1,0 +1,10 @@
+{"videos": [
+{"id": "qCR2Weh64h4", "title": "OpenCV Python Tutorial #1 - Introduction & Images", "seconds": 892},
+{"id": "wlYPhdTbRmk", "title": "OpenCV Python Tutorial #2 - Image Fundamentals and Manipulation", "seconds": 943},
+{"id": "rKcwcARdg9M", "title": "OpenCV Python Tutorial #3 - Cameras and VideoCapture", "seconds": 1036},
+{"id": "bPSfyK_DJAg", "title": "OpenCV Python Tutorial #4 - Drawing (Lines, Images, Circles & Text)", "seconds": 831},
+{"id": "ddSo8Nb0mTw", "title": "OpenCV Python Tutorial #5 - Colors and Color Detection", "seconds": 846},
+{"id": "I7lCpTOfxF4", "title": "OpenCV Python Tutorial #6 - Corner Detection", "seconds": 1303},
+{"id": "T-0lZWYWE9Y", "title": "OpenCV Python Tutorial #7 - Template Matching (Object Detection)", "seconds": 1342},
+{"id": "mPCZLOVTEc4", "title": "OpenCV Python Tutorial #8 - Face and Eye Detection", "seconds": 968}
+]}

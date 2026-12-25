@@ -1,0 +1,7 @@
+{"videos": [
+{"id": "hGcGPUqB67Q", "title": "Drone Simulation and Control, Part 1: Setting Up the Control Problem", "seconds": 852},
+{"id": "GK1t8YIvGM8", "title": "Drone Simulation and Control, Part 2: How Do You Get a Drone to Hover?", "seconds": 803},
+{"id": "3Gtb5Eq1Lvk", "title": "Drone Simulation and Control, Part 3: How to Build the Flight Code", "seconds": 1081},
+{"id": "gEmGfo36INc", "title": "Drone Simulation and Control, Part 4: How to Build a Model for Simulation", "seconds": 706},
+{"id": "BqrRfoH-19s", "title": "Drone Simulation and Control, Part 5: Tuning the PID controller", "seconds": 869}
+]}

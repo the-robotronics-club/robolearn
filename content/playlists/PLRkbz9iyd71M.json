@@ -1,0 +1,20 @@
+{"videos": [
+{"id": "RN_qYSW3EfE", "title": "How Does a Drone Fly? Thrust, Roll, Pitch & Yaw Explained Simply (Beginner Physics)", "seconds": 433},
+{"id": "dDKStevyEmA", "title": "Drone Frame Size Explained: 250 vs 450 vs 650 mm (Which One Should a Beginner Pick?)", "seconds": 458},
+{"id": "blbiELtWHKY", "title": "How to Choose Drone Motors and Propellers: 2212, 920KV and 10x4.5 Explained", "seconds": 575},
+{"id": "A9Ro9xz8W2M", "title": "How to Choose a Drone Battery and ESC: 3S, 2200 mAh, 50C and Flight Time Explained", "seconds": 437},
+{"id": "Mi0c0HTc7lE", "title": "PX4 vs ArduPilot: Which Drone Flight Software Should a Beginner Choose?", "seconds": 533},
+{"id": "UgR99V1OTEk", "title": "PX4 + QGroundControl Setup from Zero: Configure Your Drone Step by Step", "seconds": 535},
+{"id": "BCQhrWiWIcU", "title": "The 10 PX4 Parameters Every Beginner Must Know (QGroundControl)", "seconds": 499},
+{"id": "hq7_uQpiLrg", "title": "How PX4 Controls Your Drone: The 4 Control Loops and PID, Explained", "seconds": 473},
+{"id": "1AiZvhxoBNU", "title": "Why Won't My Drone Arm? 6 Common PX4 Reasons and How to Fix Them", "seconds": 496},
+{"id": "kSSuDPQPpxA", "title": "Program a Drone with Python: DroneKit Tutorial (Take Off, Fly a Square, Land in Simulation)", "seconds": 652},
+{"id": "B33fBQLwW3g", "title": "Fly a PX4 Drone with Python: MAVSDK 4 Tutorial (Take Off, Offboard Square, Mission in Simulation)", "seconds": 676},
+{"id": "XlRxKufhCho", "title": "What is MAVLink? (2026 Edition) The Language of Drones, Byte by Byte, with Python and PX4", "seconds": 714},
+{"id": "-oroXuus-3I", "title": "ROS 2 + PX4 for Beginners (2026): Fly a Drone from Your Own ROS 2 Node in Gazebo", "seconds": 708},
+{"id": "JdQtcZ4DvuM", "title": "RC Radios Explained (2026): Transmitters, Receivers, ExpressLRS, CRSF, S.BUS for PX4 & ArduPilot", "seconds": 852},
+{"id": "a6ruGMlmNzQ", "title": "Connect Your RC Radio to PX4 (2026): Bind, Wire, Calibrate in QGroundControl, Failsafe Test", "seconds": 637},
+{"id": "wbpq9NnSlKw", "title": "PX4 Simulators Compared (2026): Gazebo, jMAVSim, JSBSim, AirSim, Project AirSim, Isaac Sim", "seconds": 725},
+{"id": "Kr7yuHCh8_Q", "title": "PX4 Flight Modes in Practice (2026): Position, Altitude, Stabilized, Hold, Return, Land", "seconds": 496},
+{"id": "Sw2J-0_GIr0", "title": "An AI Agent Flies a Drone: Claude vs GPT vs Gemini (Python + PX4, code from scratch)", "seconds": 783}
+]}

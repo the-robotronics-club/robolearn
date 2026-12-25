@@ -1,0 +1,338 @@
+slug: industrial
+title: Industrial robots
+summary: Program the arms used in factories, and the controllers that run the machines around them, with free training.
+position: 7
+stages:
+- title: Meet the factory robot
+  summary: What these robots are made of, how they are described, and how people stay safe around them.
+  tutorials:
+  - title: Introduction to Fanuc robots
+    url: https://www.youtube.com/watch?v=sAOfJgvAiD0
+    source: RealPars
+    kind: video
+    length: 8 min
+    tools: [FANUC]
+    cover: sAOfJgvAiD0
+    note: 'A short tour of a real one: cabinet, arm, moving it by hand, batteries.'
+  - title: Industrial Robotics and Automation Course
+    url: https://www.youtube.com/playlist?list=PLXDsvE7qtfNdt9oYEhJ_LMXDUGu6bH-L6
+    source: Arun Dayal Udai
+    kind: playlist
+    level: intermediate
+    length: 53 videos, 42 h 34 min
+    cover: McqDT1DMlh8
+    note: 'A full university-style course: anatomy, datasheets, kinematics and applications.'
+  - title: Industrial robot systems and their hazards
+    url: https://www.osha.gov/otm/section-4-safety-hazards/chapter-4
+    source: OSHA
+    kind: guide
+    note: The US safety agency on robot types, what goes wrong, and how to prevent it.
+  - title: How to ensure a robot is safe
+    url: https://www.youtube.com/watch?v=7BeXbJscCAg
+    source: Pilz UK
+    kind: video
+    level: intermediate
+    length: 57 min
+    cover: 7BeXbJscCAg
+    note: A machine safety company on working close to robots.
+  - title: New ISO 10218:2025 for industrial robots
+    url: https://www.youtube.com/watch?v=lWS1ifmb32U
+    source: WSPS
+    kind: video
+    level: advanced
+    length: 1 h 33 min
+    cover: lWS1ifmb32U
+    note: Webinar on what changed in the main robot safety standard.
+  project:
+    slug: choose-a-robot-for-the-job
+    title: Choose a robot for the job
+    brief: A small factory wants to lift 8 kg boxes from a conveyor to a pallet 1.5 m away. Read real datasheets and recommend a robot.
+    goals:
+    - You compare three real robots on payload, reach and repeatability
+    - You allow for the weight of the gripper
+    - You sketch the cell from above, and everything is within reach
+    - You list five ways someone could get hurt, and what prevents each one
+    tip: Payload falls when the load is held far from the wrist. Look for the load diagram in the datasheet.
+    helps:
+    - https://www.youtube.com/playlist?list=PLXDsvE7qtfNdt9oYEhJ_LMXDUGu6bH-L6
+    - https://www.osha.gov/otm/section-4-safety-hazards/chapter-4
+    - https://www.youtube.com/watch?v=sAOfJgvAiD0
+- title: Program a real arm
+  summary: 'Each maker has its own language, but the ideas carry over: points, frames, moves and signals.'
+  tutorials:
+  - title: Universal Robots free e-learning
+    url: https://academy.universal-robots.com/free-e-learning/
+    source: Universal Robots
+    kind: course
+    cost: signup
+    tools: [Universal Robots]
+    note: Interactive lessons covering all of their robots and the latest software.
+  - title: Efficient programming for UR robots
+    url: https://www.youtube.com/watch?v=ClAjLjFxtWk
+    source: Joshua Youngers
+    kind: video
+    level: intermediate
+    length: 30 min
+    tools: [Universal Robots]
+    cover: ClAjLjFxtWk
+    note: Walks through a complete program that runs lathes in a real workshop.
+  - title: 'FANUC: create your first program'
+    url: https://www.youtube.com/watch?v=7miAJodFLgA
+    source: Future Robotics
+    kind: video
+    length: 26 min
+    tools: [FANUC]
+    cover: 7miAJodFLgA
+    note: A first program, written on the teach pendant.
+  - title: Fanuc robot tutorials
+    url: https://www.youtube.com/playlist?list=PLO89phzZmnHinK32Wj3Qy2CiZy6nK3wkR
+    source: Aleksandar Haber
+    kind: playlist
+    length: 7 videos, 1 h 33 min
+    tools: [FANUC]
+    cover: V1QlBsXahBM
+    note: Start the robot, define user frames, then write a simple program.
+  - title: 'KUKA: create and run a program'
+    url: https://www.youtube.com/watch?v=eNFAn2PkEs8
+    source: Future Robotics
+    kind: video
+    length: 28 min
+    tools: [KUKA]
+    cover: eNFAn2PkEs8
+    note: Program basics, and the difference between Select and Open.
+  - title: What a tool centre point is, and how to teach it
+    url: https://www.youtube.com/watch?v=UCqg6f0CScM
+    source: Future Robotics
+    kind: video
+    level: intermediate
+    length: 25 min
+    tools: [KUKA]
+    cover: UCqg6f0CScM
+    note: Shown on a KUKA. Every other robot arm needs one too.
+  - title: Learning RAPID basics
+    url: https://www.youtube.com/watch?v=36kbsUZQnls
+    source: Leopoldo Armesto
+    kind: video
+    length: 8 min
+    tools: [RobotStudio]
+    cover: 36kbsUZQnls
+    note: The language of ABB robots, first of a set of short lessons.
+  - title: ABB Robotics Academy online learning
+    url: https://www.abb.com/global/en/areas/robotics/services/training/online-learning
+    source: ABB Robotics
+    kind: course
+    cost: signup
+    tools: [RobotStudio]
+    note: ABB's own free courses. Choose one and they e-mail you the link.
+  project:
+    slug: stack-a-pallet
+    title: Stack a pallet
+    brief: 'Program an arm to stack twelve boxes on a pallet: three by two, two layers high. Any maker''s simulator will do.'
+    goals:
+    - You teach no more than four points and calculate the rest
+    - Changing one number makes the stack three layers high
+    - The arm always comes in from above and never drags a box
+    tip: Set up a frame on the corner of the pallet. Every box is then a simple step along its sides.
+    tools: [RobotStudio, Universal Robots]
+    helps:
+    - https://www.youtube.com/playlist?list=PLO89phzZmnHh3kBtxcVBc5umHsc1hoPH0
+    - https://academy.universal-robots.com/free-e-learning/
+    - https://www.youtube.com/watch?v=UCqg6f0CScM
+- title: Simulate a robot cell
+  summary: Plan the work on screen before anyone touches the robot.
+  tutorials:
+  - title: RoboDK basic guide
+    url: https://www.youtube.com/watch?v=xZ2_JEbS_E0
+    source: RoboDK
+    kind: video
+    length: 8 min
+    tools: [RoboDK]
+    cover: xZ2_JEbS_E0
+    note: What RoboDK does, in eight minutes.
+  - title: Getting started with RoboDK
+    url: https://robodk.com/doc/en/Getting-Started.html
+    source: RoboDK
+    kind: guide
+    tools: [RoboDK]
+    note: Load a robot, set targets and simulate a program. Works with many robot brands.
+  - title: RoboDK Academy
+    url: https://academy.robodk.com/
+    source: RoboDK
+    kind: course
+    cost: signup
+    tools: [RoboDK]
+    note: Seven short courses, from finding your way around to pick and place and moving mechanisms.
+  - title: RoboDK API for Python
+    url: https://robodk.com/doc/en/PythonAPI/index.html
+    source: RoboDK
+    kind: guide
+    level: intermediate
+    tools: [RoboDK, Python]
+    note: Build simulations and write robot programs from Python, for many brands.
+  - title: RobotStudio tutorials
+    url: https://www.youtube.com/playlist?list=PLdG9DWheQeVKSRt_1fnptHCbHlEUP0-0t
+    source: ABB Robotics
+    kind: playlist
+    length: 76 videos, 7 h 30 min
+    tools: [RobotStudio]
+    cover: gLQQtWKNmyE
+    note: ABB's own short videos on RobotStudio.
+  - title: ABB RobotStudio Tutorials
+    url: https://www.youtube.com/playlist?list=PLO89phzZmnHh3kBtxcVBc5umHsc1hoPH0
+    source: Aleksandar Haber
+    kind: playlist
+    level: intermediate
+    length: 30 videos, 8 h 47 min
+    tools: [RobotStudio]
+    cover: Yg6RY-cGw54
+    note: 'Longer lessons: tool frames, work objects and writing RAPID programs.'
+  project:
+    slug: save-two-seconds
+    title: Save two seconds
+    brief: Simulate a cell where a robot moves parts from a table to a tray. Time it, then make it faster.
+    goals:
+    - The robot moves six parts, and you know the time for one part
+    - You make it at least 15% faster with no collisions
+    - You can say which change helped most
+    tip: Look for long detours and full stops before you raise the speed. Rounding the corners of a path often saves more.
+    tools: [RoboDK]
+    helps:
+    - https://robodk.com/doc/en/Getting-Started.html
+    - https://academy.robodk.com/
+    - https://robodk.com/doc/en/PythonAPI/index.html
+- title: Run the whole cell with a PLC
+  summary: A PLC is the rugged computer that tells the robot, conveyors and sensors when to act. Ladder logic is its most common language.
+  tutorials:
+  - title: What is ladder logic?
+    url: https://www.youtube.com/watch?v=qaI48NCUvkA
+    source: RealPars
+    kind: video
+    length: 8 min
+    tools: [PLC]
+    cover: qaI48NCUvkA
+    note: Where it comes from, and a motor start circuit built step by step.
+  - title: Ladder logic tutorial
+    url: https://www.plcacademy.com/ladder-logic-tutorial/
+    source: PLC Academy
+    kind: guide
+    tools: [PLC]
+    note: The same basics to read at your own speed.
+  - title: Intro to PLC programming, full course
+    url: https://www.youtube.com/watch?v=RaL22dGGUd8
+    source: LeMaster Tech
+    kind: video
+    length: 2 h 38 min
+    tools: [PLC]
+    cover: RaL22dGGUd8
+    note: Nine chapters on what a PLC is and how to program one.
+  - title: Siemens PLC training
+    url: https://www.youtube.com/playlist?list=PLln3BHg93SQ_X5rPjqP8gLLxQnNSMHuj-
+    source: RealPars
+    kind: playlist
+    length: 52 videos, 6 h 1 min
+    tools: [PLC]
+    cover: y2eWdLk0-Ho
+    note: Short, clearly drawn lessons. Dip in for the topic you need.
+  - title: OpenPLC with Factory I/O
+    url: https://www.youtube.com/playlist?list=PLb-0ok9BPLj4kNVPOq5jPVxdnheWG-Aex
+    source: seafox c
+    kind: playlist
+    level: intermediate
+    length: 15 videos, 2 h 36 min
+    tools: [PLC, Factory I/O]
+    cover: 9N6YaS3BqLM
+    note: Run a virtual factory with OpenPLC, a free PLC. Factory I/O itself is free for 30 days.
+  - title: Factory I/O manual and samples
+    url: https://docs.factoryio.com/
+    source: Factory I/O
+    kind: guide
+    level: intermediate
+    cost: paid
+    tools: [PLC, Factory I/O]
+    note: How to connect the 3D factory to different PLCs. Windows only, free for 30 days.
+  project:
+    slug: a-conveyor-that-counts
+    title: A conveyor that counts
+    brief: Write a PLC program for a conveyor that hands boxes to a robot six at a time.
+    goals:
+    - Start and stop buttons work, and the belt keeps running after you let go of start
+    - After six boxes the belt stops for five seconds, then carries on
+    - The emergency stop beats everything else
+    - Releasing the emergency stop does not start the belt again
+    tip: 'Write the list of inputs and outputs before the first rung. This is practice only: a real emergency stop must be wired as a safety circuit and not just programmed.'
+    tools: [PLC]
+    helps:
+    - https://www.youtube.com/watch?v=qaI48NCUvkA
+    - https://www.youtube.com/watch?v=RaL22dGGUd8
+    - https://www.youtube.com/playlist?list=PLb-0ok9BPLj4kNVPOq5jPVxdnheWG-Aex
+- title: Bring in ROS
+  summary: Open-source tools for industrial robots.
+  tutorials:
+  - title: ROS-Industrial training
+    url: https://industrial-training-master.readthedocs.io/en/latest/
+    source: ROS-Industrial
+    kind: course
+    level: intermediate
+    tools: [ROS 2, C++]
+    note: The material from ROS-Industrial's own training classes, free to follow by yourself.
+  - title: Warehouse automation with ROS 2
+    url: https://www.youtube.com/watch?v=Cp92M5YNb_s
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 23 min
+    tools: [ROS 2]
+    cover: Cp92M5YNb_s
+    note: Combine a camera and a gripper to sort goods in a warehouse.
+  - title: Pick and Place
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/pick_place
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, MoveIt]
+    note: Pick up objects with a simulated arm and gripper, using ROS 2 and MoveIt 2.
+  - title: Machine Vision
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/machine_vision
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, MoveIt]
+    note: Find the objects with a camera first, avoid the unknown ones, then pick.
+  - title: Universal Robots ROS 2 driver
+    url: https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/rolling/index.html
+    source: Universal Robots
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Universal Robots]
+    note: The maker's documentation for watching and controlling a UR arm from ROS 2.
+  - title: UR arms in Gazebo
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation
+    source: Universal Robots
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Gazebo, Universal Robots]
+    note: Try the arm in simulation, with example files from the maker.
+  - title: UR arm and Robotiq gripper in MoveIt 2
+    url: https://www.youtube.com/watch?v=jeS-lhr614s
+    source: Aleksandar Haber
+    kind: video
+    level: intermediate
+    length: 36 min
+    tools: [ROS 2, MoveIt, Universal Robots]
+    cover: jeS-lhr614s
+    note: Put a gripper on the arm, then plan its moves in ROS 2 Jazzy.
+  project:
+    slug: look-after-a-machine
+    title: Look after a machine
+    brief: A simulated arm loads parts into a machine, waits for it to finish, and takes them out again, all from ROS 2.
+    goals:
+    - The arm loads the part, moves clear, and waits for a message that the machine is done
+    - It takes the part out and puts it in a second place
+    - It handles five parts without help
+    - If the message never comes, it gives up after a while and says so
+    tip: The machine can be a tiny node of your own that waits ten seconds and then answers.
+    tools: [ROS 2, MoveIt, Gazebo]
+    helps:
+    - https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation
+    - https://www.youtube.com/watch?v=jeS-lhr614s
+    - https://industrial-training-master.readthedocs.io/en/latest/

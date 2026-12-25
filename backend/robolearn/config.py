@@ -1,0 +1,41 @@
+"""Runtime configuration, read once from environment variables."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    return default if raw is None else raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+@dataclass(frozen=True)
+class Settings:
+    site_name: str = field(default_factory=lambda: os.environ.get("SITE_NAME", "RoboLearn"))
+    data_dir: Path = field(
+        default_factory=lambda: Path(os.environ.get("ROBOLEARN_DATA_DIR", REPO_ROOT / "data"))
+    )
+    content_dir: Path = field(
+        default_factory=lambda: Path(os.environ.get("ROBOLEARN_CONTENT_DIR", REPO_ROOT / "content"))
+    )
+    frontend_dist: Path = field(
+        default_factory=lambda: Path(
+            os.environ.get("ROBOLEARN_FRONTEND_DIST", REPO_ROOT / "frontend" / "dist")
+        )
+    )
+    database_url_override: str | None = field(default_factory=lambda: os.environ.get("DATABASE_URL"))
+    # Set COOKIE_SECURE=1 whenever the site is served over HTTPS.
+    cookie_secure: bool = field(default_factory=lambda: _bool("COOKIE_SECURE", False))
+    session_days: int = field(default_factory=lambda: int(os.environ.get("SESSION_DAYS", "14")))
+
+    @property
+    def database_url(self) -> str:
+        return self.database_url_override or f"sqlite:///{self.data_dir / 'robolearn.db'}"
+
+
+settings = Settings()

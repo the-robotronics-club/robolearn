@@ -1,0 +1,33 @@
+# PYTHONPATH is cleared because a sourced ROS environment leaks packages into the virtualenv.
+ROBOLEARN := env -u PYTHONPATH backend/.venv/bin/robolearn
+PORT ?= 8000
+
+.PHONY: setup build run dev test links playlists
+
+setup: ## install everything, build the site and create the database
+	python3 -m venv backend/.venv
+	env -u PYTHONPATH backend/.venv/bin/pip install -q -e 'backend[dev]'
+	cd frontend && npm ci --no-fund --no-audit
+	$(MAKE) build
+	$(ROBOLEARN) migrate
+
+build:
+	cd frontend && npm run build
+
+run:
+	$(ROBOLEARN) serve --port $(PORT)
+
+dev: ## the same with live reload, on http://localhost:5173
+	@(cd frontend && API_URL=http://127.0.0.1:$(PORT) exec node_modules/.bin/vite) & site=$$!; \
+	trap 'kill $$site 2>/dev/null' EXIT INT TERM; \
+	$(ROBOLEARN) serve --port $(PORT) --reload
+
+test:
+	cd frontend && npm run check
+	cd backend && ./run-tests.sh
+
+links: ## check that every tutorial is still online
+	$(ROBOLEARN) check-links
+
+playlists: ## fetch the list of videos in every YouTube playlist again
+	$(ROBOLEARN) update-playlists

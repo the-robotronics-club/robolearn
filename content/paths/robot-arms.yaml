@@ -1,0 +1,207 @@
+slug: robot-arms
+title: Robot arms
+summary: Work out where the hand is, plan a path for it, then pick something up.
+position: 3
+stages:
+- title: Where is the hand?
+  summary: 'Forward and inverse kinematics: turning joint angles into positions and back again.'
+  tutorials:
+  - title: Inverse Kinematics and Robot Motion
+    url: https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
+    source: QUT Robot Academy
+    kind: course
+    note: A clear masterclass by Peter Corke.
+  - title: Kinematics and dynamics, from theory to simulation
+    url: https://www.youtube.com/watch?v=oMwpsOjmWRM
+    source: Kevin Wood
+    kind: video
+    level: intermediate
+    length: 2 h 18 min
+    tools: [ROS 2, Python]
+    cover: oMwpsOjmWRM
+    note: The theory, then the same thing in Python on a simulated UR arm.
+  - title: Basic Arm Kinematics
+    url: https://app.theconstruct.ai/courses/basic-arm-kinematics-111/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    note: The basic ideas, with simulated arms to try them on.
+  - title: 'Modern Robotics: all videos'
+    url: https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
+    source: Northwestern University
+    kind: playlist
+    level: intermediate
+    length: 97 videos, 7 h 26 min
+    cover: jVu-Hijns70
+    note: Short videos that go with a free university textbook.
+  - title: 'Modern Robotics: free book and code'
+    url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
+    source: Northwestern University
+    kind: guide
+    level: intermediate
+    note: The textbook as a free PDF, with software in Python, MATLAB and Mathematica.
+  project:
+    slug: check-your-maths-against-the-simulator
+    title: Check your maths against the simulator
+    brief: Write your own function that turns the six joint angles of a real arm, such as a UR5e, into the position of its hand. Then see whether ROS agrees.
+    goals:
+    - For ten random sets of angles, you and ROS agree to within 1 mm
+    - Your own inverse kinematics finds angles for ten positions that can be reached
+    - You can show one position where the arm struggles, and explain why
+    tip: Makers publish the arm's dimensions as a DH table. If only some of the positions match, look for a frame that is turned by 90 degrees.
+    tools: [Python, ROS 2]
+    helps:
+    - https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
+    - https://www.youtube.com/watch?v=oMwpsOjmWRM
+    - https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
+- title: Move it with MoveIt 2
+  summary: The motion planner used on most ROS arms.
+  tutorials:
+  - title: MoveIt 2 crash course
+    url: https://www.youtube.com/watch?v=-xDyxxRiW7M
+    source: Robotics Back-End
+    kind: video
+    level: intermediate
+    length: 1 h 5 min
+    tools: [ROS 2, MoveIt]
+    cover: -xDyxxRiW7M
+    note: Set MoveIt up for a six-axis arm and make it move.
+  - title: MoveIt 2 Humble Tutorials
+    url: https://www.youtube.com/playlist?list=PL2V08eX0CdgCDz5QnHNcr7wNAaYSCNGcD
+    source: PickNik (MoveIt)
+    kind: playlist
+    level: intermediate
+    length: 3 videos, 32 min
+    tools: [ROS 2, MoveIt, C++]
+    cover: rH0RylxeQ5g
+    note: Three short videos from the people who maintain MoveIt.
+  - title: ROS 2 motion planning using C++
+    url: https://www.youtube.com/watch?v=63zWAwmAKQI
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 59 min
+    tools: [ROS 2, MoveIt, C++]
+    cover: 63zWAwmAKQI
+    note: Control an arm from your own C++ program.
+  - title: Configure MoveIt 2 for a simulated arm
+    url: https://www.youtube.com/watch?v=c2Cm5bYHNFo
+    source: Automatic Addison
+    kind: video
+    level: advanced
+    length: 1 h 12 min
+    tools: [ROS 2, MoveIt, Gazebo]
+    cover: c2Cm5bYHNFo
+    note: The full configuration for a simulated arm on ROS 2 Jazzy.
+  - title: MoveIt tutorials
+    url: https://moveit.picknik.ai/main/doc/tutorials/tutorials.html
+    source: MoveIt
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, MoveIt]
+    note: The official tutorials, in order.
+  project:
+    slug: round-the-pole
+    title: Round the pole
+    brief: Put a pole between a simulated arm and its goal, and have MoveIt find a way round.
+    goals:
+    - Your program adds the pole, then plans and runs a movement that misses it
+    - 'Move the pole and run it again: the arm takes another route'
+    - 'Ask for somewhere out of reach: the program says so clearly and does not move'
+    tip: Look at the pole in RViz before you plan. If it is not drawn there, the planner does not know about it either.
+    tools: [ROS 2, MoveIt]
+    helps:
+    - https://moveit.picknik.ai/main/doc/tutorials/tutorials.html
+    - https://www.youtube.com/watch?v=-xDyxxRiW7M
+    - https://www.youtube.com/watch?v=63zWAwmAKQI
+- title: Pick things up
+  summary: Put planning, grippers and cameras together.
+  tutorials:
+  - title: Pick and Place
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/pick_place
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, MoveIt]
+    note: Pick up objects with a simulated arm and gripper, using ROS 2 and MoveIt 2.
+  - title: Machine Vision
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/machine_vision
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python, MoveIt]
+    note: Find the objects with a camera first, avoid the unknown ones, then pick.
+  - title: Mobile Manipulation
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/mobile_manipulation
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python, MoveIt]
+    note: 'An arm on wheels: drive there, then pick and place.'
+  - title: ROS 2 Manipulation Basics
+    url: https://app.theconstruct.ai/courses/ros2-manipulation-basics-81/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    tools: [ROS 2, MoveIt]
+    note: MoveIt and perception for grasping, with a simulated arm.
+  - title: Pick and place with MoveIt Task Constructor
+    url: https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html
+    source: MoveIt
+    kind: guide
+    level: advanced
+    tools: [ROS 2, MoveIt]
+    note: Describe a pick and place as a series of stages, and let the planner join them up.
+  project:
+    slug: sort-by-colour
+    title: Sort by colour
+    brief: A camera looks down at a table of coloured blocks. The arm puts each colour in its own box.
+    goals:
+    - It sorts six blocks of two colours, starting from places you did not plan for
+    - It gets all six right, three times in a row
+    - If a block slips out of the gripper, the program notices and tries again
+    tip: 'Make each part work alone first: find a block, reach a point, close the gripper. Then join them.'
+    tools: [ROS 2, MoveIt, OpenCV]
+    helps:
+    - https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/machine_vision
+    - https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/pick_place
+    - https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html
+- title: Go deeper
+  summary: 'Modern manipulation: cameras, contact and learning.'
+  tutorials:
+  - title: MIT Robotic Manipulation
+    url: https://manipulation.csail.mit.edu/
+    source: MIT
+    kind: course
+    level: advanced
+    tools: [Python]
+    note: Russ Tedrake's course notes, with code you can run in the browser.
+  - title: Hugging Face Robotics Course
+    url: https://huggingface.co/learn/robotics-course
+    source: Hugging Face
+    kind: course
+    level: intermediate
+    tools: [Python]
+    note: From classical robotics to robots that learn, with practical exercises.
+  - title: LeRobot
+    url: https://huggingface.co/docs/lerobot/index
+    source: Hugging Face
+    kind: guide
+    level: advanced
+    tools: [Python, Hardware]
+    note: Train a low-cost real arm, or a simulated one, to copy what you show it.
+  project:
+    slug: learn-from-examples
+    title: Learn from examples
+    brief: Train a robot to do a simulated task by showing it recordings, using LeRobot and one of the ready-made datasets.
+    goals:
+    - You watch ten of the recordings and describe what a good one looks like
+    - Your trained policy runs in the simulator and you count how often it succeeds in 50 tries
+    - You train again with half of the recordings and compare
+    tip: PushT, where the robot pushes a T-shaped block into place, is a good first choice. You need a graphics card, or patience.
+    tools: [Python]
+    helps:
+    - https://huggingface.co/docs/lerobot/index
+    - https://huggingface.co/learn/robotics-course

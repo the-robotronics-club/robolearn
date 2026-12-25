@@ -1,0 +1,211 @@
+slug: navigation
+title: Autonomous navigation
+summary: 'The algorithms underneath: where am I, what is around me, and how do I get there?'
+position: 5
+stages:
+- title: The big picture
+  summary: Start here for a map of the subject.
+  tutorials:
+  - title: Autonomous Navigation
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08rLRGrnF-S6TyGrmcA2X7kg
+    source: MATLAB
+    kind: playlist
+    length: 6 videos, 1 h 34 min
+    cover: Fw8JQ5Q-ZwU
+    note: Six videos covering particle filters, SLAM, planning and how to judge a planner.
+  - title: PythonRobotics
+    url: https://atsushisakai.github.io/PythonRobotics/
+    source: PythonRobotics
+    kind: guide
+    tools: [Python]
+    note: Short, readable Python versions of nearly every algorithm on this page. Run them and change them.
+  project:
+    slug: build-a-world-to-get-lost-in
+    title: Build a world to get lost in
+    brief: Write a small two-dimensional world in Python with walls and one robot. You will use it for the rest of this path.
+    goals:
+    - The walls come from a text file, so making a new map is easy
+    - The robot can drive and turn, and every move goes slightly wrong at random
+    - It can measure the distance to the nearest wall in eight directions
+    - You draw where the robot is, and where it would be if every move were perfect
+    tip: 'Keep it simple: a grid of squares and one matplotlib picture. Give the size of the errors names, because you will want to change them.'
+    tools: [Python]
+    helps:
+    - https://atsushisakai.github.io/PythonRobotics/
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08rLRGrnF-S6TyGrmcA2X7kg
+- title: Where am I?
+  summary: Localisation and sensor fusion.
+  tutorials:
+  - title: Particle filter and Monte Carlo localization
+    url: https://www.youtube.com/watch?v=MsYlueVDLI0
+    source: Cyrill Stachniss
+    kind: video
+    level: intermediate
+    length: 1 h 6 min
+    cover: MsYlueVDLI0
+    note: A full lecture on the particle filter and how it finds a robot on a map.
+  - title: Monte Carlo Laser Localization
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/montecarlo_laser_loc/
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Write a particle filter that finds the robot using its laser.
+  - title: Sensor fusion in ROS 2
+    url: https://www.youtube.com/watch?v=ajjqebzFI44
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 33 min
+    tools: [ROS 2]
+    cover: ajjqebzFI44
+    note: Combine wheel odometry and a motion sensor with the robot_localization package.
+  - title: Understanding Sensor Fusion and Tracking
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08ryYoBpEKzoMOveSTyS-h4a
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 6 videos, 1 h 30 min
+    cover: 6qV3YjFppuc
+    note: Finding orientation and position from several imperfect sensors.
+  - title: Fuse Sensor Data to Improve Localization
+    url: https://app.theconstruct.ai/courses/fuse-sensor-data-to-improve-localization-37/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    tools: [ROS 1]
+    note: Combine GPS, a motion sensor and odometry.
+  project:
+    slug: find-yourself
+    title: Find yourself
+    brief: Drop the robot somewhere in your world without telling it where. Let it work that out with a particle filter.
+    goals:
+    - It starts with 1,000 guesses spread over the whole map
+    - As it drives, the guesses gather round the real robot
+    - 'Pick the robot up and put it somewhere else: it notices, and finds itself again'
+    tip: The last goal fails until you add a few random guesses at every step. A map that looks the same everywhere cannot be solved, so make yours uneven.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=MsYlueVDLI0
+    - https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/montecarlo_laser_loc/
+    - https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
+- title: What is around me?
+  summary: Mapping and SLAM.
+  tutorials:
+  - title: Laser Mapping
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/laser_mapping
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Explore a warehouse and draw its map as you go.
+  - title: Laser SLAM
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/laser_slam
+    source: JdeRobot
+    kind: exercise
+    level: advanced
+    tools: [ROS 2, Python]
+    note: Build the map and track the robot on it at the same time, with noisy odometry.
+  - title: 'Mobile robotics: online training'
+    url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGSeTU35ojkOdsscnenP2Cqx
+    source: Cyrill Stachniss
+    kind: playlist
+    level: intermediate
+    length: 28 videos, 16 h 14 min
+    cover: aGNPtwQyI-4
+    note: University lectures and five-minute explainers on Bayes filters, grid maps and more.
+  - title: SLAM course
+    url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_
+    source: Cyrill Stachniss
+    kind: playlist
+    level: advanced
+    length: 22 videos, 22 h
+    cover: U6vr3iNrwRA
+    note: The full 22-lecture course, recorded in 2013.
+  - title: RTAB-Map tutorials
+    url: https://github.com/introlab/rtabmap/wiki/Tutorials
+    source: RTAB-Map
+    kind: guide
+    level: intermediate
+    tools: [ROS 2]
+    note: Make 3D maps with a depth camera or lidar.
+  project:
+    slug: draw-the-map-as-you-go
+    title: Draw the map as you go
+    brief: Now give the robot a blank map and let it fill in the walls from its own measurements.
+    goals:
+    - With its true position known, the map it draws matches your text file
+    - Each square holds a probability, so one bad reading does not leave a false wall
+    - 'Use the slightly wrong position instead: you can see the map smear, and explain what SLAM adds'
+    tip: Mark the squares that a beam passed through as empty, as well as the square where it stopped as full.
+    tools: [Python]
+    helps:
+    - https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/laser_mapping
+    - https://www.youtube.com/playlist?list=PLgnQpQtFTOGSeTU35ojkOdsscnenP2Cqx
+    - https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_
+- title: How do I get there?
+  summary: Path and motion planning.
+  tutorials:
+  - title: A* pathfinding explained
+    url: https://www.youtube.com/watch?v=-L-WgKMFuhE
+    source: Sebastian Lague
+    kind: video
+    length: 12 min
+    cover: -L-WgKMFuhE
+    note: The A* algorithm in 12 minutes, with clear animation.
+  - title: Introduction to the A* Algorithm
+    url: https://www.redblobgames.com/pathfinding/a-star/introduction.html
+    source: Red Blob Games
+    kind: guide
+    note: 'An interactive page: drag the walls and watch the search change.'
+  - title: Global Navigation
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/global_navigation
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Guide a taxi across a city with a gradient path planner.
+  - title: Visibility Graph Navigation
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/visibility_graph
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Find the shortest route through a warehouse using the corners of obstacles.
+  - title: RRT Navigation
+    url: https://jderobot.github.io/RoboticsAcademy/exercises/MobileRobots/rrt
+    source: JdeRobot
+    kind: exercise
+    level: intermediate
+    tools: [ROS 2, Python]
+    note: Grow a random tree until it reaches the goal, then drive the route.
+  - title: Path Planning Basics
+    url: https://app.theconstruct.ai/courses/path-planning-basics-70/
+    source: The Construct
+    kind: course
+    level: intermediate
+    cost: trial
+    note: The theory behind the planners used most often.
+  - title: OMPL tutorials
+    url: https://ompl.kavrakilab.org/tutorials.html
+    source: OMPL
+    kind: guide
+    level: advanced
+    tools: [C++, Python]
+    note: The planning library that MoveIt uses underneath.
+  project:
+    slug: get-there
+    title: Get there
+    brief: Plan a route through your world with A* and have the robot follow it to the goal.
+    goals:
+    - It finds the shortest route, and says so when there is none
+    - The robot reaches the goal in spite of its errors
+    - 'Put up a new wall while it is driving: it plans again and still arrives'
+    - It keeps one square away from walls whenever there is room
+    tip: For the last goal, make squares beside a wall cost more instead of forbidding them.
+    tools: [Python]
+    helps:
+    - https://www.redblobgames.com/pathfinding/a-star/introduction.html
+    - https://www.youtube.com/watch?v=-L-WgKMFuhE
+    - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/global_navigation

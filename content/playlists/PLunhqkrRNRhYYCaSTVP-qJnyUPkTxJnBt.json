@@ -1,0 +1,12 @@
+{"videos": [
+{"id": "2lIV3dRvHmQ", "title": "Five Things You Need Before Starting With ROS | Getting Ready to Build Robots with ROS #1", "seconds": 520},
+{"id": "NW97xLF7CYQ", "title": "Setting Up Your Network for ROS | Getting Ready to Build Robots with ROS #2", "seconds": 564},
+{"id": "uWzOk0nkTcI", "title": "How to install ROS | Getting Ready to Build Robots with ROS #3", "seconds": 230},
+{"id": "KAASuA3_4eg", "title": "10 things you need to know about ROS! | Getting Ready to Build Robots with ROS #4", "seconds": 1012},
+{"id": "Y_SyQXTL2XU", "title": "Making Your First ROS Package | Getting Ready to Build Robots with ROS #5", "seconds": 622},
+{"id": "QyvHhY4Y_Y8", "title": "The ROS Transform System (TF) | Getting Ready to Build Robots with ROS #6", "seconds": 913},
+{"id": "CwdbsvcpOHM", "title": "How do we describe a robot? With URDF! | Getting Ready to build Robots with ROS #7", "seconds": 1654},
+{"id": "laWn7_cj434", "title": "Simulating Robots with Gazebo and ROS | Getting Ready to Build Robots with ROS #8", "seconds": 1643},
+{"id": "kjFoWj0GC5E", "title": "How to install ROS and Linux on your current PC | Getting Ready to build Robots with ROS", "seconds": 763},
+{"id": "fH4gkIFZ6W8", "title": "How to upgrade your ROS project to the New Gazebo", "seconds": 1503}
+]}

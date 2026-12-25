@@ -1,0 +1,273 @@
+slug: foundations
+title: Foundations
+summary: 'Linux, Python, a little maths and ROS 2: what the other paths expect you to know. Skip whatever you already do.'
+position: 1
+stages:
+- title: Computer basics
+  summary: Robots run Linux. You need to be comfortable in a terminal.
+  tutorials:
+  - title: Linux Command Line for Beginners
+    url: https://www.youtube.com/watch?v=16d2lHc0Pe8
+    source: Keep On Coding
+    kind: video
+    length: 59 min
+    tools: [Linux]
+    cover: 16d2lHc0Pe8
+    note: The commands you will use every day, in one hour.
+  - title: Linux for Robotics
+    url: https://app.theconstruct.ai/courses/linux-for-robotics-noetic-185/
+    source: The Construct
+    kind: course
+    cost: signup
+    tools: [Linux]
+    note: The same ground, practised on a simulated robot in your browser.
+  - title: Git and GitHub crash course
+    url: https://www.youtube.com/watch?v=mAFoROnOfHs
+    source: freeCodeCamp
+    kind: video
+    length: 1 h 21 min
+    tools: [Git]
+    cover: mAFoROnOfHs
+    note: Commits, branches, merging and pull requests.
+  - title: Learn Git Branching
+    url: https://learngitbranching.js.org/
+    source: Learn Git Branching
+    kind: exercise
+    tools: [Git]
+    note: Git as a visual puzzle game in the browser.
+  - title: The Missing Semester of Your CS Education
+    url: https://missing.csail.mit.edu/
+    source: MIT
+    kind: course
+    tools: [Linux, Git]
+    note: 'Shell, editors, debugging and version control: the things courses assume you know.'
+  project:
+    slug: set-up-any-computer-with-one-command
+    title: Set up any computer with one command
+    brief: Write a shell script that prepares a fresh Linux machine the way you like it, and keep it on GitHub.
+    goals:
+    - One command installs your tools and creates your folders
+    - Running it twice does no harm
+    - You added a feature on a branch and merged it
+    tip: Try it in a container or a virtual machine, so that a mistake costs nothing.
+    tools: [Linux, Git]
+    helps:
+    - https://www.youtube.com/watch?v=16d2lHc0Pe8
+    - https://www.youtube.com/watch?v=mAFoROnOfHs
+    - https://learngitbranching.js.org/
+- title: Programming
+  summary: Start with Python. Learn C++ once you want speed or work with existing robot code.
+  tutorials:
+  - title: Python Fundamentals for Robotics
+    url: https://www.youtube.com/playlist?list=PLNWNEEf8BvG7DXAtbYTQ_DtUwxWSIgFxD
+    source: Automatic Addison
+    kind: playlist
+    length: 16 videos, 5 h 3 min
+    tools: [Python]
+    cover: yFklUjC7hio
+    note: Python from the first line, with robot examples throughout.
+  - title: Python 3 for Robotics
+    url: https://app.theconstruct.ai/courses/python-3-for-robotics-58/
+    source: The Construct
+    kind: course
+    cost: signup
+    tools: [Python]
+    note: Python practised on a simulated robot.
+  - title: The Python Tutorial
+    url: https://docs.python.org/3/tutorial/
+    source: Python docs
+    kind: guide
+    tools: [Python]
+    note: The official tutorial. A good reference once you know the basics.
+  - title: Learn C++
+    url: https://www.learncpp.com/
+    source: LearnCpp
+    kind: course
+    tools: [C++]
+    note: A thorough free C++ course that starts from nothing.
+  - title: C++ for Robotics
+    url: https://app.theconstruct.ai/courses/c-for-robotics-59/
+    source: The Construct
+    kind: course
+    cost: signup
+    tools: [C++]
+    note: The basics of C++, practised on a simulated robot.
+  project:
+    slug: read-a-robot-s-diary
+    title: Read a robot's diary
+    brief: A robot wrote down the time and its x and y position ten times a second. Find out what it did. Make the file yourself first, for example from a circle with a little noise added.
+    goals:
+    - Your program prints the total distance and the top speed
+    - It draws the path, with start and finish marked
+    - It copes with a missing or broken line in the file
+    - 'Stretch: write it again in C++ and get the same numbers'
+    tip: Noise makes the top speed look far too high. Average a few readings before you trust it.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLNWNEEf8BvG7DXAtbYTQ_DtUwxWSIgFxD
+    - https://docs.python.org/3/tutorial/
+    - https://www.learncpp.com/
+- title: Maths for robots
+  summary: How to describe where things are and which way they face.
+  tutorials:
+  - title: Essence of linear algebra
+    url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+    source: 3Blue1Brown
+    kind: playlist
+    length: 16 videos, 3 h 1 min
+    cover: fNk_zzaMoSs
+    note: Shows what vectors and matrices do before asking you to calculate anything.
+  - title: Coordinate Transformations for Robotics
+    url: https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
+    source: Articulated Robotics
+    kind: playlist
+    length: 2 videos, 21 min
+    cover: NGPn9nvLPmg
+    note: Rotation and translation between frames, with a robot in mind.
+  - title: QUT Robot Academy
+    url: https://robotacademy.net.au/
+    source: QUT Robot Academy
+    kind: course
+    note: Peter Corke's short, searchable lessons on poses, rotations, arms and vision.
+  project:
+    slug: a-robot-arm-on-your-screen
+    title: A robot arm on your screen
+    brief: 'Draw an arm with two joints. Change the angles and it moves. Then do it backwards: click somewhere and the hand goes there.'
+    goals:
+    - Two sliders move the two joints
+    - The hand position you calculate matches the drawing
+    - Clicking a point makes the arm reach it
+    - If the point is too far away, it says so instead of breaking
+    tip: Write one function that turns angles into positions and check it at 0 and 90 degrees. The way back takes a little trigonometry.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+    - https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
+    - https://robotacademy.net.au/
+- title: Control and estimation
+  summary: Making a robot do what you asked, and working out what it is really doing.
+  tutorials:
+  - title: Understanding PID Control
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+    source: MATLAB
+    kind: playlist
+    length: 7 videos, 1 h 26 min
+    cover: wkfEZmsQqiA
+    note: What each PID term does, then wind-up, noise and tuning.
+  - title: Classical Control Theory
+    url: https://www.youtube.com/playlist?list=PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk
+    source: Brian Douglas
+    kind: playlist
+    level: intermediate
+    length: 46 videos, 9 h 59 min
+    cover: oBc_BHxw78s
+    note: 'Goes deeper: transfer functions, stability and how to design a controller.'
+  - title: Understanding Kalman Filters
+    url: https://www.youtube.com/playlist?list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr
+    source: MATLAB
+    kind: playlist
+    level: intermediate
+    length: 7 videos, 52 min
+    cover: mwn8xhgNpFY
+    note: Builds up the Kalman filter with everyday examples.
+  - title: Kalman Filter Explained Through Examples
+    url: https://kalmanfilter.net/
+    source: KalmanFilter.net
+    kind: guide
+    level: intermediate
+    note: Work the numbers by hand until it clicks.
+  - title: Kalman and Bayesian Filters in Python
+    url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
+    source: Roger Labbe
+    kind: guide
+    level: intermediate
+    tools: [Python]
+    note: 'A free book of notebooks: read a little, change the code, run it again.'
+  project:
+    slug: hold-a-room-at-21-degrees
+    title: Hold a room at 21 degrees
+    brief: Simulate a cold room with a heater and a cheap thermometer that is often a degree wrong. Keep the temperature steady.
+    goals:
+    - A PID controller brings the room from 10 to 21 degrees with less than one degree of overshoot
+    - It recovers after someone opens the window
+    - A Kalman filter gives a smoother temperature than the thermometer does, and closer to the truth
+    - You plot the true, measured and estimated temperatures together
+    tip: In a simulation you know the true temperature. Use it only to check your work, never inside the controller.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+    - https://kalmanfilter.net/
+    - https://www.youtube.com/playlist?list=PLn8PRpmsu08pzi6EMiYnR-076Mh-q3tWr
+- title: ROS 2
+  summary: The common software layer for robots. Nearly every other path uses it.
+  tutorials:
+  - title: Getting Ready to Build Robots with ROS!
+    url: https://www.youtube.com/playlist?list=PLunhqkrRNRhYYCaSTVP-qJnyUPkTxJnBt
+    source: Articulated Robotics
+    kind: playlist
+    length: 10 videos, 2 h 37 min
+    tools: [ROS 2]
+    cover: 2lIV3dRvHmQ
+    note: What ROS is, how to install it and the ideas behind it, explained clearly.
+  - title: ROS 2 Humble tutorials for beginners
+    url: https://www.youtube.com/playlist?list=PLLSegLrePWgJudpPUof4-nVFHGkB62Izy
+    source: Robotics Back-End
+    kind: playlist
+    length: 11 videos, 2 h 54 min
+    tools: [ROS 2]
+    cover: 0aPbWsyENA8
+    note: 'Hands-on from the first video: nodes, topics, services and parameters.'
+  - title: Learn ROS 2 Jazzy crash course
+    url: https://www.youtube.com/watch?v=Se5pvRlTX8s
+    source: The Construct
+    kind: video
+    length: 4 h 4 min
+    tools: [ROS 2]
+    cover: Se5pvRlTX8s
+    note: Four hours covering the basics on ROS 2 Jazzy, with the code included.
+  - title: ROS 2 Basics in Python
+    url: https://app.theconstruct.ai/courses/ros2-basics-in-5-days-v2-python-268/
+    source: The Construct
+    kind: course
+    cost: trial
+    tools: [ROS 2, Python]
+    note: A structured course with simulated robots to practise on.
+  - title: Official ROS 2 tutorials
+    url: https://docs.ros.org/en/jazzy/Tutorials.html
+    source: ROS 2 docs
+    kind: guide
+    tools: [ROS 2]
+    note: Work through the beginner sections in order.
+  - title: Create a URDF with ROS 2
+    url: https://www.youtube.com/watch?v=dZ_CyyEvBE0
+    source: Robotics Back-End
+    kind: video
+    level: intermediate
+    length: 59 min
+    tools: [ROS 2]
+    cover: dZ_CyyEvBE0
+    note: Describe your own robot in a URDF file and see it in RViz.
+  - title: Gazebo Sim with ROS 2
+    url: https://www.youtube.com/watch?v=DsjJtC8QTQY
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 56 min
+    tools: [Gazebo, ROS 2]
+    cover: DsjJtC8QTQY
+    note: Put a robot into the current Gazebo and drive it from ROS 2.
+  project:
+    slug: teach-a-turtle-to-draw
+    title: Teach a turtle to draw
+    brief: Turtlesim is the small practice robot that comes with ROS 2. Write a node that makes it draw a five-pointed star.
+    goals:
+    - The turtle uses its own position to decide when to turn, instead of a timer
+    - The size of the star is a parameter
+    - One launch file starts everything
+    - A second node reports how far the turtle has travelled
+    tip: Get one straight line and one exact turn working first. The star is those two, five times over.
+    tools: [ROS 2, Python]
+    helps:
+    - https://docs.ros.org/en/jazzy/Tutorials.html
+    - https://www.youtube.com/playlist?list=PLLSegLrePWgJudpPUof4-nVFHGkB62Izy
+    - https://www.youtube.com/watch?v=Se5pvRlTX8s

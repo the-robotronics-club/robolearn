@@ -1,0 +1,16 @@
+{"videos": [
+{"id": "0d23O_RUOmI", "title": "📖 \"Getting Started\" guide for QGroundControl (Planning a Mission)", "seconds": 1004},
+{"id": "qzMKAAhoPJY", "title": "🎯 How to contribute to PX4 \"upstream\", become an open source contributor", "seconds": 563},
+{"id": "tMbMGiMs1cQ", "title": "💻 Setting up your PX4 development environment on macOS — Getting Started with Drone Development", "seconds": 385},
+{"id": "OtValQdAdrU", "title": "💻 Setting up your PX4 development environment on Linux — Getting Started with Drone Development", "seconds": 370},
+{"id": "jBTikChu02E", "title": "🤖  PX4 MAVROS Python Tutorial (Part 1)", "seconds": 707},
+{"id": "m6glbv7daj0", "title": "🚀 Getting started with MAVSDK and SITL(Software In the Loop Simulation)", "seconds": 258},
+{"id": "rxt0aBnBeJI", "title": "🚀 PX4 MAVROS Python Tutorial (Part 2)", "seconds": 891},
+{"id": "doM0upLSGgo", "title": "✈️ Getting Started with the NXPHoverGames Drone Kit 🤠", "seconds": 446},
+{"id": "Nbc7fzxFlYo", "title": "📌 PX4 Autopilot, running the ROS 2 Offboard Control Example", "seconds": 33},
+{"id": "mNsxkGMAofc", "title": "⚙️ Assembly Tutorial—Holybro X500 Kit", "seconds": 688},
+{"id": "unONnXr3Tr8", "title": "Building PX4 And Uploading to Pixhawk", "seconds": 233},
+{"id": "j4EZoyoVZD8", "title": "HITL and SITL Testing for PX4 Part 1: Introduction to Software in the Loop", "seconds": 1671},
+{"id": "hgSc6fOrHt8", "title": "HITL and SITL Testing for PX4 Part 2: Introduction to Hardware in the Loop", "seconds": 1610},
+{"id": "ykVh8xER_1s", "title": "Precision Landing with PX4 and ROS 2 using Aruco Markers", "seconds": 1607}
+]}

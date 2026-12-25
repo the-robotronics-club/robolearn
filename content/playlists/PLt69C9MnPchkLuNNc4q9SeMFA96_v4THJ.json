@@ -1,0 +1,18 @@
+{"videos": [
+{"id": "2CWHfbuEbAY", "title": "Installation and Introduction to Webots | Make your first custom world in minutes", "seconds": 875},
+{"id": "kn5o0j3-gO0", "title": "Introduction to Nodes | Webots Simulator | [Tutorial 2]", "seconds": 761},
+{"id": "oyVITlwb8Lk", "title": "Making of Custom Robot | Webots Simulator | [Tutorial 6]", "seconds": 730},
+{"id": "R7npTFI24cs", "title": "Integration of Distance Sensor on Robot | Webots Simulation |  [Tutorial 7]", "seconds": 379},
+{"id": "l0JuUM58nOs", "title": "Obstacle Avoidance Controller for Robot | Webots Simulator |  [Tutorial 8]", "seconds": 523},
+{"id": "wqXbrKxkDtM", "title": "Teleoperation with keyboard on Custom robot | Webots Simulator |  [Tutorial 9]", "seconds": 476},
+{"id": "A4J159jfjG8", "title": "GPS Integration on Robot | Webots Simulator | [Tutorial 10]", "seconds": 464},
+{"id": "GzYmOB5N0-Y", "title": "IMU Integration on Robot | Webots Simulator | [Tutorial 11]", "seconds": 460},
+{"id": "v7FLEygoCGE", "title": "Linear Actuator on Robot | Manipulator Arm  | Webots Simulator | [Tutorial 12]", "seconds": 717},
+{"id": "WLg5aJUe0Yc", "title": "Rotary Actuator on Robot | Manipulator Arm  | Webots Simulator | [Tutorial 13]", "seconds": 768},
+{"id": "BuQazGSChaw", "title": "Integration of Camera on Robot | Camera in Webots Simulator | [Tutorial 14]", "seconds": 574},
+{"id": "JHAWZmfY8zA", "title": "Visual Object Recognition | Camera in Webots Simulator | [Tutorial 15]", "seconds": 576},
+{"id": "hWayrZgHWZ4", "title": "Wheel Position Sensor | Encoder | Odometry in Webots Simulator | [Tutorial 16]", "seconds": 628},
+{"id": "k27HUeuBtMk", "title": "CAD Model to Robot Simulator | URDF to PROTO | Webots | [Tutorial 17]", "seconds": 777},
+{"id": "xMPyqbtYc_E", "title": "Greatest Hack in Webots | Supervisor API Tutorial | Webots Simulator | [Tutorial 18]", "seconds": 729},
+{"id": "_bVGHFBEOOA", "title": "Make your simulation realistic | Pedestrian control with keyboard | Webots", "seconds": 355}
+]}
