@@ -52,7 +52,7 @@ function Form({ start, isNew, challenges }: { start: Path; isNew: boolean; chall
     setTouched(false);
     navigate(`/manage/paths/${path.slug}`, { replace: true, state: { saved: true } });
   });
-  const remove = useAction(() => api(`/manage/paths/${path.slug}`, { method: "DELETE" }), () => navigate("/manage"));
+  const remove = useAction(() => api(`/manage/paths/${path.slug}`, { method: "DELETE" }), () => navigate("/manage"), ["library"]);
   return (
     <form className="editor" onSubmit={(e) => { e.preventDefault(); save.mutate(undefined); }}>
       <h1>{isNew ? "New path" : path.title || "Untitled path"}</h1>

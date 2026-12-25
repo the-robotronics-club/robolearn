@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, hashKey, type QueryKey } from "@tanstack/react-query";
 
 export type Kind = "video" | "playlist" | "course" | "guide" | "exercise" | "book";
 export type Level = "beginner" | "intermediate" | "advanced";
@@ -127,14 +127,19 @@ export const waitFor = (save: Promise<unknown>) => { saving = save.catch(() => {
 
 export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
 
-/** A write that refreshes everything on screen afterwards. */
-export function useAction<V, T = unknown>(run: (input: V) => Promise<T>, done?: (result: T) => void) {
+/**
+ * A write that refreshes everything on screen afterwards. `gone` is what the page shows, if the write takes it away and `done` leaves the page:
+ * it is only asked for after that, or the page would end by saying that there is no such thing.
+ */
+export function useAction<V, T = unknown>(run: (input: V) => Promise<T>, done?: (result: T) => void, gone?: QueryKey) {
   const client = useQueryClient();
   return useMutation<T, ApiError, V>({
     mutationFn: run,
     onSuccess: async (result) => {
-      await client.invalidateQueries();
+      const last = gone && hashKey(gone);
+      await client.invalidateQueries({ predicate: (query) => query.queryHash !== last });
       done?.(result);
+      if (gone) setTimeout(() => client.invalidateQueries({ queryKey: gone, exact: true }));
     },
   });
 }

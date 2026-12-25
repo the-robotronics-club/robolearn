@@ -31,7 +31,7 @@ function Invitation({ g, path }: { g: Group; path?: Path }) {
   const me = useMe();
   const navigate = useNavigate();
   const join = useAction(() => api(`/groups/${g.code}/join`, { method: "POST" }));
-  const close = useAction(() => api(`/groups/${g.code}`, { method: "DELETE" }), () => navigate("/together"));
+  const close = useAction(() => api(`/groups/${g.code}`, { method: "DELETE" }), () => navigate("/together"), ["group", g.code]);
   const staff = me.data && me.data.role !== "student";
   return (
     <Scene mood={g.removed || g.full ? "shrug" : "wave"}>
@@ -55,7 +55,7 @@ const names = (all: GroupMember[]) => all.map((m) => m.name).join(", ").replace(
 
 function Inside({ g, members, path }: { g: Group; members: GroupMember[]; path?: Path }) {
   const navigate = useNavigate();
-  const leave = useAction(() => api(`/groups/${g.code}/leave`, { method: "POST" }), () => navigate("/together"));
+  const leave = useAction(() => api(`/groups/${g.code}/leave`, { method: "POST" }), () => navigate("/together"), ["group", g.code]);
   const alone = members.length === 1;
   const goodbye = alone ? `Leave “${g.name}”? You’re the last one, so the group will be gone.` : `Leave “${g.name}”? Your progress stays yours.`;
   const farewell = <button className="link" disabled={leave.isPending} onClick={() => confirm(goodbye) && leave.mutate(undefined)}>Leave the group</button>;

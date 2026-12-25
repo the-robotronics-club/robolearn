@@ -23,8 +23,8 @@ function Reading({ d, library }: { d: Draft; library: Library }) {
   const [remark, setRemark] = useState("");
   const [returning, setReturning] = useState(false);
   const stages = paths.find((p) => p.slug === path)?.stages ?? [];
-  const publish = useAction(() => api(`/manage/lessons/${d.code}/publish`, { json: { version: d.version, path, stage } }), () => navigate(`/tutorials/${d.code}`));
-  const back = useAction(() => api(`/manage/lessons/${d.code}/return`, { json: { version: d.version, remark } }), () => navigate("/manage/suggestions"));
+  const publish = useAction(() => api(`/manage/lessons/${d.code}/publish`, { json: { version: d.version, path, stage } }), () => navigate(`/tutorials/${d.code}`), ["draft", d.code]);
+  const back = useAction(() => api(`/manage/lessons/${d.code}/return`, { json: { version: d.version, remark } }), () => navigate("/manage/suggestions"), ["draft", d.code]);
   return (
     <>
       <p className="muted"><Link to="/manage/suggestions">Suggestions</Link> · sent by {d.by}{d.live && <> · a new version of <Link to={`/tutorials/${d.code}`}>the one on the site</Link></>}</p>

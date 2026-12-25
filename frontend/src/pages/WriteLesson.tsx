@@ -120,7 +120,7 @@ function Form({ start, library }: { start: Draft; library: Library }) {
     if (!(await save())) throw new ApiError(0, "Your last change isn’t saved yet, so nothing was sent.");
     return api<{ state: string }>(`/lessons/${start.code}/send`, { json: { version: version() } });
   }, ({ state }) => { scrollTo(0, 0); if (state === "live") navigate(`/tutorials/${start.code}`); });
-  const remove = useAction(() => api(`/lessons/${start.code}`, { method: "DELETE" }), () => navigate("/write"));
+  const remove = useAction(() => api(`/lessons/${start.code}`, { method: "DELETE" }), () => navigate("/write"), ["draft", start.code]);
 
   return (
     <form className="editor write" onSubmit={(e) => { e.preventDefault(); send.mutate(undefined); }}>
