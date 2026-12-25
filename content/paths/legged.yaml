@@ -72,7 +72,7 @@ stages:
     - Your controller keeps it upright for a minute, starting 10 degrees off
     - It recovers from a sideways push, and you find how hard a push is too much
     - The cart ends up back in the middle
-    tip: Work out which way the cart has to move when the stick leans to the right before you write any code.
+    tip: Work out which way the cart has to move when the stick leans to the right before you write any code. If you only look at the angle, the stick stays up but the cart wanders off, so use the cart's position and speed as well.
     tools: [Python]
     helps:
     - https://underactuated.csail.mit.edu/
@@ -195,7 +195,7 @@ stages:
     - The hopper moves forward without falling for ten seconds
     - You plot how the reward grew during training
     - You change the reward and describe how the movement changed
-    tip: 'Use a ready-made algorithm, such as PPO or SAC from Stable-Baselines3. Save videos along the way: the early ones are the funniest.'
+    tip: 'PPO from Stable-Baselines3 with VecNormalize can do it in about half a million steps. If the hopper learns to stand still, remember that staying up earns reward too. Gymnasium stops the world after 8 seconds, so pass max_episode_steps=1250 when you test. Save videos along the way: the early ones are the funniest.'
     tools: [MuJoCo, Python]
     helps:
     - https://huggingface.co/learn/deep-rl-course/unit0/introduction
@@ -360,12 +360,12 @@ stages:
   project:
     slug: stand-up-and-say-hello
     title: Stand up and say hello
-    brief: 'Give a legged robot a small routine: stand up, sit down, wave a leg. Use a real one or a simulated one.'
+    brief: 'Teach a legged robot a routine of your own: stand up, sit down, wave a leg, and one movement that did not come with it. Use a real robot or a simulated one.'
     goals:
     - It moves smoothly from pose to pose, with no sudden jumps
     - It runs through the routine five times without falling
     - One key stops everything and lowers the robot gently
-    tip: No robot? The Spot world in Webots already has functions to stand, sit and lie down. Add your own. With a real robot, start with it held off the ground.
+    tip: 'No robot? The Spot world in Webots already stands, sits, lies down and gives a paw. Read how, then add a bow or a stretch. It has no stop key: look for one at every step, not only between movements. With a real robot, start with it held off the ground.'
     tools: [Webots, Hardware]
     helps:
     - https://github.com/cyberbotics/webots/tree/released/projects/robots/boston_dynamics/spot

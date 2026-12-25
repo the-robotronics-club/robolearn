@@ -216,8 +216,15 @@ label { font-weight: 500; }
 .about .part { display: grid; grid-template-columns: minmax(4rem, 10rem) auto; align-items: center; justify-content: start; gap: 0.7rem; font-size: 0.92rem; margin-top: 0.5rem; }
 .about .part .meter { width: 100%; }
 
-.marks { display: grid; justify-items: start; gap: 0.35rem; }
+.marks { display: grid; justify-items: start; gap: 0.35rem; min-width: 7.6rem; }
 .marks .link { font-size: 0.85rem; color: var(--ink-2); }
+.marks .helped { display: flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.5rem 0.1rem 0.35rem; margin-left: -0.35rem; border: 1px solid transparent; border-radius: 1rem; background: none; color: var(--ink-2); font-size: 0.9rem; font-weight: 400; }
+.marks .helped:hover { border-color: var(--line); }
+.marks .helped svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.marks .helped .n { font-weight: 600; }
+.marks .helped[aria-pressed="true"] { background: var(--tile); color: var(--ink); font-weight: 500; }
+.marks .helped[aria-pressed="true"] svg { fill: #f47230; }
+.best { display: inline-block; margin-right: 0.5rem; padding: 0 0.5rem; border-radius: 1rem; background: var(--tile); color: var(--ink); font-weight: 500; }
 .report { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
 .report .field, .report .actions { margin-bottom: 0; }
 .suggest { margin-top: 2.4rem; }
@@ -321,7 +328,7 @@ legend { font-weight: 600; padding: 0 0.35rem; background: var(--surface); borde
   .bar { padding: 0 0.9rem; }
   main { padding: 1.2rem 0.9rem 4rem; }
   .summary { grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.5rem 0.9rem; }
-  .summary .marks { grid-column: 2; display: flex; justify-content: space-between; align-items: center; }
+  .summary .marks { grid-column: 1 / -1; min-width: 0; display: flex; justify-content: space-between; align-items: center; }
   .tutorial { padding: 0.9rem; }
   .cover .play { width: 1.9rem; height: 1.9rem; }
   .opener .play { width: 3.6rem; height: 3.6rem; }

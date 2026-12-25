@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { videoUrl, videosOf, youtubeId, type Library, type Progress, type Tutorial, type Video } from "./api";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useHelped, videoUrl, videosOf, youtubeId, type Library, type Progress, type Tutorial, type Video } from "./api";
 import { ReportProblem } from "./Suggest";
-import { COSTS, Cover, KINDS, Meter, cap } from "./ui";
+import { COSTS, Cover, ErrorText, KINDS, Meter, cap } from "./ui";
 
 export function Player({ id, title, list }: { id: string; title: string; list?: boolean }) {
   return (
@@ -68,9 +69,25 @@ function Playlist({ t, videos, progress, close }: { t: Tutorial; videos: Video[]
   );
 }
 
+function HelpedButton({ t, helped }: { t: Tutorial; helped: ReturnType<typeof useHelped> }) {
+  const navigate = useNavigate();
+  const { pathname, search, hash } = useLocation();
+  const on = helped.mine.includes(t.url), n = helped.counts[t.url] ?? 0;
+  const press = () => {
+    if (helped.signedIn) helped.press({ url: t.url, on: !on });
+    else navigate("/login", { state: { back: pathname + search + hash, why: "Sign in to say what helped you, so that everyone counts once." } });
+  };
+  return (
+    <button className="helped" aria-pressed={on} onClick={press}>
+      <svg viewBox="0 0 24 24" aria-hidden><path d="M7 10.500v9.500H4v-9.500zM7 10.500l4-7c1.700 0 2.500 1.200 2.200 2.800L12.600 9.500H18c1.400 0 2.300 1.200 2 2.500l-1.300 6c-.3 1.200-1.200 2-2.400 2H7" /></svg>
+      Helped me<span className="sr">: {t.title}</span>{n > 0 && <span className="n">{n}<span className="sr">{n === 1 ? " person" : " people"}</span></span>}
+    </button>
+  );
+}
+
 /** One tutorial. Videos and playlists play in place; everything else opens on its own site. */
-export function TutorialRow({ t, library, progress, playing, play, where, id, here }: {
-  t: Tutorial; library: Library; progress: Progress; playing: boolean; play: (url: string | null) => void; where?: ReactNode; id?: string; here?: boolean;
+export function TutorialRow({ t, library, progress, playing, play, where, id, here, best }: {
+  t: Tutorial; library: Library; progress: Progress; playing: boolean; play: (url: string | null) => void; where?: ReactNode; id?: string; here?: boolean; best?: boolean;
 }) {
   const done = progress.done.has(t.url);
   const videos = videosOf(library, t);
@@ -78,6 +95,7 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
   const facts = [KINDS[t.kind], t.source, t.length, cap(t.level), t.cost !== "free" && COSTS[t.cost]].filter(Boolean);
   const name = useRef<HTMLElement>(null);
   const [reporting, setReporting] = useState(false);
+  const helped = useHelped();
   const close = () => play(null);
   return (
     <li id={id} className={`tutorial${done ? " done" : ""}${here ? " here" : ""}`}>
@@ -89,7 +107,7 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
               ? <button ref={name as React.Ref<HTMLButtonElement>} className="name" aria-expanded={playing} onClick={() => play(playing ? null : t.url)}>{t.title}</button>
               : <a ref={name as React.Ref<HTMLAnchorElement>} className="name" href={t.url} target="_blank" rel="noopener">{t.title}<span className="out" aria-label="(opens in a new tab)"> ↗</span></a>}
           </h3>
-          <p className="facts">{facts.join(" · ")}</p>
+          <p className="facts">{best && <span className="best">Helped the most people here</span>}{facts.join(" · ")}</p>
           <p>{t.note}</p>
           {(t.tools.length > 0 || where) && <p className="facts">{t.tools.length > 0 && <>Uses {t.tools.join(", ")}</>}{t.tools.length > 0 && where && ". "}{where}</p>}
           {!done && watched > 0 && (
@@ -101,9 +119,11 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
             <input type="checkbox" checked={done} onChange={(e) => progress.toggle(t.url, e.target.checked)} />
             <span>Finished<span className="sr">: {t.title}</span></span>
           </label>
+          <HelpedButton t={t} helped={helped} />
           <button className="link" aria-expanded={reporting} onClick={() => setReporting(!reporting)}>Problem?<span className="sr"> Report one with {t.title}</span></button>
         </div>
       </div>
+      <ErrorText error={helped.error} />
       {reporting && <ReportProblem t={t} close={() => setReporting(false)} />}
       {playing && (videos.length ? <Playlist t={t} videos={videos} progress={progress} close={close} /> : (
         <>

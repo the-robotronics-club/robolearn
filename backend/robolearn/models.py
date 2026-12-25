@@ -1,4 +1,4 @@
-"""Database tables: people, what they have finished, and what they suggest. The tutorials live in content/paths/."""
+"""Database tables: people, what they have finished, what helped them, and what they suggest. The tutorials live in content/paths/."""
 
 from __future__ import annotations
 
@@ -48,6 +48,16 @@ class Completion(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     url: Mapped[str] = mapped_column(String(500), primary_key=True)
     done_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class Helped(Base):
+    """One person saying that one tutorial helped them."""
+
+    __tablename__ = "helped"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    url: Mapped[str] = mapped_column(String(500), primary_key=True)
+    at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
 class Suggestion(Base):

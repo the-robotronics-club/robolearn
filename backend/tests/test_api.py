@@ -219,6 +219,24 @@ def test_oversized_requests_are_refused(anon):
     assert anon.put("/api/progress", content=iter([b"x"])).status_code == 413
 
 
+def test_everyone_counts_once_for_what_helped_them(client_for, anon):
+    ann, bob, admin = client_for(), client_for(), client_for("admin")
+    url = some_urls("vision", 1)[0]
+    before = anon.get("/api/helped").json()
+    assert before["mine"] == [] and url not in before["counts"]
+    assert anon.put("/api/helped", json={"url": url, "on": True}).status_code == 401
+    assert ann.put("/api/helped", json={"url": "https://example.org/nothing", "on": True}).status_code == 404
+
+    ann.put("/api/helped", json={"url": url, "on": True})
+    assert ann.put("/api/helped", json={"url": url, "on": True}).json() == {"counts": before["counts"] | {url: 1}, "mine": [url]}
+    assert bob.put("/api/helped", json={"url": url, "on": True}).json()["counts"][url] == 2
+    assert anon.get("/api/helped").json()["counts"][url] == 2
+
+    admin.patch(f"/api/manage/people/{bob.username}", json={"is_active": False})
+    assert anon.get("/api/helped").json()["counts"][url] == 1
+    assert ann.put("/api/helped", json={"url": url, "on": False}).json() == before
+
+
 def test_a_suggested_tutorial_is_kept_until_it_is_added(client_for, anon):
     teacher, student = client_for("instructor"), client_for()
     send = {"kind": "tutorial", "url": "https://youtu.be/abcdefghijk?t=5", "path": "drones", "note": "Very clear."}

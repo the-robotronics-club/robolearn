@@ -17,6 +17,9 @@ export interface Library { site_name: string; paths: Path[]; playlists: Record<s
 export interface User { username: string; display_name: string; role: "student" | "instructor" | "admin" }
 export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }> }
 
+/** How many people each tutorial helped, and which ones helped you. */
+interface Helped { counts: Record<string, number>; mine: string[] }
+
 /** What visitors sent in about one link. */
 export interface Suggestion { kind: "tutorial" | "problem"; url: string; path: string; messages: { note: string; by: string | null; at: string }[] }
 
@@ -168,6 +171,37 @@ export function useProgress() {
   return { list, done: new Set(list), toggle, error: send.error, ready: query.isSuccess, signedIn: !!user };
 }
 export type Progress = ReturnType<typeof useProgress>;
+
+/** The "Helped me" button. It needs an account, so that everyone counts once. */
+export function useHelped() {
+  const client = useQueryClient();
+  const user = useMe().data;
+  const queryKey = ["helped", user?.username ?? null];
+  const query = useQuery<Helped, ApiError>({ queryKey, queryFn: () => api("/helped") });
+  const send = useMutation<Helped, ApiError, { url: string; on: boolean }, { before?: Helped }>({
+    mutationFn: (json) => api("/helped", { method: "PUT", json }),
+    onMutate: async ({ url, on }) => {
+      await client.cancelQueries({ queryKey });
+      const before = client.getQueryData<Helped>(queryKey);
+      if (before) {
+        client.setQueryData<Helped>(queryKey, {
+          counts: { ...before.counts, [url]: (before.counts[url] ?? 0) + (on ? 1 : -1) },
+          mine: on ? [...before.mine, url] : before.mine.filter((u) => u !== url),
+        });
+      }
+      return { before };
+    },
+    onSuccess: (now) => client.setQueryData(queryKey, now),
+    onError: (_error, _input, context) => client.setQueryData(queryKey, context?.before),
+  });
+  return { counts: query.data?.counts ?? {}, mine: query.data?.mine ?? [], press: send.mutate, error: send.error, signedIn: !!user };
+}
+
+/** The tutorial in a list that helped most people. One or two votes say little, and neither does a draw. */
+export function favourite(tutorials: Tutorial[], counts: Record<string, number>): string | undefined {
+  const [first, second] = tutorials.map((t) => ({ url: t.url, n: counts[t.url] ?? 0 })).sort((a, b) => b.n - a.n);
+  return first && first.n >= 3 && first.n > (second?.n ?? 0) ? first.url : undefined;
+}
 
 /** A tutorial or project, and where it is. The place doubles as its id on the page: 2-3, or 2-project. */
 export interface Item { path: Path; place: string; key: string; tutorial?: Tutorial; project?: Project }

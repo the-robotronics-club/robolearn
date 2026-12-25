@@ -369,7 +369,7 @@ stages:
     - The triangle makes a quarter turn and keeps its shape
     - No two drones are ever closer than 2 m, and your program checks this throughout
     - If one drone stops answering, the others hover
-    tip: Plan the path of one invisible point in the middle. Each drone only has to keep its own place around it.
+    tip: Plan the path of one invisible point in the middle. Each drone only has to keep its own place around it. Near misses happen on the way into the triangle, so send each drone to the corner nearest to it. Each one measures from where it took off, so allow for that.
     tools: [PX4, Python]
     helps:
     - https://docs.px4.io/main/en/sim_gazebo_gz/multi_vehicle_simulation

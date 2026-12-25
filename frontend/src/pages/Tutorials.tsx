@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useLibrary, useProgress, videosOf, type Library, type Path, type Tutorial } from "../api";
+import { useHelped, useLibrary, useProgress, videosOf, type Library, type Path, type Tutorial } from "../api";
 import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, KINDS, Load, cap, plural, useTitle } from "../ui";
@@ -26,6 +26,7 @@ function Search({ library }: { library: Library }) {
   const [shown, setShown] = useState(PAGE);
   const [playing, play] = useState<string | null>(null);
   const progress = useProgress();
+  const { counts } = useHelped();
   const entries = useMemo(() => {
     const byUrl = new Map<string, Entry>();
     for (const path of library.paths) {
@@ -56,6 +57,8 @@ function Search({ library }: { library: Library }) {
     && (!get("level") || t.level === get("level")) && (!get("path") || paths.some((p) => p.slug === get("path")))
     && (!get("free") || t.cost === "free" || t.cost === "signup"));
 
+  if (get("top")) found.sort((a, b) => (counts[b.t.url] ?? 0) - (counts[a.t.url] ?? 0));
+
   const select = (key: string, label: string, options: [string, string][]) => (
     <label>{label}
       <select value={get(key)} onChange={(e) => set(key, e.target.value)}>
@@ -76,6 +79,7 @@ function Search({ library }: { library: Library }) {
         {select("tool", "Uses", counted(entries.flatMap((e) => e.t.tools)))}
         {select("level", "Level", LEVELS.map((l) => [l, cap(l)]))}
         <label className="check"><input type="checkbox" checked={!!get("free")} onChange={(e) => set("free", e.target.checked ? "1" : "")} />Completely free</label>
+        <label className="check"><input type="checkbox" checked={!!get("top")} onChange={(e) => set("top", e.target.checked ? "1" : "")} />Most helpful first</label>
       </div>
       <p className="muted" role="status">
         {plural(found.length, "result")}

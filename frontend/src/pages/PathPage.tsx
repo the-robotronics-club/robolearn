@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { itemsOf, projectKey, useLibrary, useProgress, type Item, type Library, type Path, type Progress, type Project } from "../api";
+import { favourite, itemsOf, projectKey, useHelped, useLibrary, useProgress, type Item, type Library, type Path, type Progress, type Project } from "../api";
 import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, Load, PathMeter, useTitle } from "../ui";
@@ -24,6 +24,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
   const progress = useProgress();
   const { done, error, signedIn, ready } = progress;
   const [playing, play] = useState<string | null>(null);
+  const { counts } = useHelped();
   // Every tutorial by its address, preferring this path for the ones that appear in several.
   const places = useMemo(() => {
     const all = [path, ...library.paths].flatMap(itemsOf).filter((x) => x.tutorial);
@@ -67,7 +68,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
             <p>{s.summary}</p>
             <ul className="tutorials">
               {s.tutorials.map((t, j) => (
-                <TutorialRow key={t.url} id={`${i + 1}-${j + 1}`} here={here === `${i + 1}-${j + 1}`} t={t} library={library} progress={progress} playing={playing === t.url} play={play} />
+                <TutorialRow key={t.url} id={`${i + 1}-${j + 1}`} here={here === `${i + 1}-${j + 1}`} t={t} library={library} progress={progress} playing={playing === t.url} play={play} best={t.url === favourite(s.tutorials, counts)} />
               ))}
             </ul>
             {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places} />}

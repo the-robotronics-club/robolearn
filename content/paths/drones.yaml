@@ -53,7 +53,7 @@ stages:
     - From the ground, it climbs to 10 m and settles within 10 cm
     - It never goes higher than 11 m on the way
     - 'Make the drone 20% heavier without telling the controller: you can explain why it now stops too low, and fix it'
-    tip: Work in small time steps of about 0.01 s. Start with a PD controller. The last goal is what the I in PID is for.
+    tip: Work in small time steps of about 0.01 s. Start with a PD controller. The last goal is what the I in PID is for. Keep it small, and do not let it add up while the thrust is at its limit, or the drone will shoot past 11 m.
     tools: [Python]
     helps:
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
@@ -169,7 +169,7 @@ stages:
     - The drone climbs, flies 20 m away, turns round and comes back
     - It stops within 2 m of where it began
     - If your node stops, you know what the drone does next, and why
-    tip: The example listens for Twist messages on cmd_vel, so get it moving with the keyboard first. Then use ros2 topic list to find the GPS.
+    tip: The example listens for Twist messages on cmd_vel, so get it moving with the keyboard first. Then use ros2 topic list to find the GPS. The first start can take several minutes, because Webots downloads the scenery.
     tools: [Webots, ROS 2, Python]
     helps:
     - https://github.com/cyberbotics/webots_ros2/wiki/Example-Mavic-2-Pro
@@ -412,7 +412,7 @@ stages:
     - The size of the field and the gap between lines are numbers at the top of the script
     - It lands within 2 m of where it took off
     - Pressing Ctrl-C at any moment brings the drone home instead of leaving it in the air
-    tip: Work out the turning points in metres first and plot them. Only then turn them into a flight.
+    tip: Work out the turning points in metres first and plot them. Only then turn them into a flight. Ctrl-C normally ends a script at once, so catch it and send the drone home before the script stops.
     tools: [PX4, Python]
     helps:
     - https://www.youtube.com/watch?v=B33fBQLwW3g

@@ -70,7 +70,7 @@ stages:
     - It is right for five photos with different numbers of coins
     - It still works when the light changes
     - Two coins that touch count as two
-    tip: Blur first, then separate coins from table. Leave touching coins until everything else works.
+    tip: 'Blur first, then separate coins from table: Otsu''s method finds the limit for you. If light from one side spoils it, divide the photo by a very blurred copy of itself. For coins that touch, look up the distance transform.'
     tools: [OpenCV, Python]
     helps:
     - https://www.youtube.com/playlist?list=PLzMcBGfZo4-lUA8uGjeXhBUUzPYc6vZRn
@@ -173,7 +173,7 @@ stages:
     - Your calibration has an average error of less than one pixel
     - It measures a book to within 5 mm
     - Measure the same book near the edge of the picture, with and without calibration, and explain the difference
-    tip: Print a marker of a known size and lay it flat beside the object. It tells you how many millimetres one pixel is worth.
+    tip: 'Print a marker of a known size and lay it flat beside the object. It tells you how many millimetres one pixel is worth. Look straight down. For the last goal, leave the marker in the middle: beside the book it is stretched just like the book, which hides the difference.'
     tools: [OpenCV, Python]
     helps:
     - https://www.youtube.com/watch?v=H5qbRTikxI4

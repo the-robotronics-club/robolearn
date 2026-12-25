@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api, claimLocalProgress, useAction, type User } from "../api";
 import { ErrorText, useTitle } from "../ui";
 
@@ -7,6 +7,8 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
   const register = mode === "register";
   useTitle(register ? "Create account" : "Sign in");
   const navigate = useNavigate();
+  // Where they were, when a button there sent them here.
+  const state: { back?: string; why?: string } = useLocation().state ?? {};
   const [form, setForm] = useState({ username: "", password: "", display_name: "" });
   const send = useAction(
     async () => {
@@ -14,7 +16,7 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
       await api<User>(`/auth/${mode}`, { json: register ? { username, password, display_name } : { username, password } });
       await claimLocalProgress();
     },
-    () => navigate("/"),
+    () => navigate(state.back ?? "/"),
   );
   const field = (name: keyof typeof form) => ({
     value: form[name], onChange: (e: { target: { value: string } }) => setForm({ ...form, [name]: e.target.value }),
@@ -22,7 +24,7 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
   return (
     <form className="narrow panel" onSubmit={(e: FormEvent) => { e.preventDefault(); send.mutate(undefined); }}>
       <h1>{register ? "Create account" : "Sign in"}</h1>
-      <p>An account keeps your progress on every device. You can use the site without one.</p>
+      <p>{state.why ?? "An account keeps your progress on every device. You can use the site without one."}</p>
       <label className="field">
         Username
         <input {...field("username")} autoComplete="username" required autoFocus pattern={register ? "[A-Za-z0-9_\\-]{3,24}" : undefined} />
@@ -37,7 +39,7 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
       <ErrorText error={send.error} />
       <button className="primary" disabled={send.isPending}>{register ? "Create account" : "Sign in"}</button>
       <p className="muted">
-        {register ? <>Already have an account? <Link to="/login">Sign in</Link></> : <>New here? <Link to="/register">Create account</Link></>}
+        {register ? <>Already have an account? <Link to="/login" state={state}>Sign in</Link></> : <>New here? <Link to="/register" state={state}>Create account</Link></>}
       </p>
     </form>
   );

@@ -1,0 +1,14 @@
+{"videos": [
+{"id": "mjrxf8EFSb8", "title": "Introduction to ROS Part 1: What is the Robot Operating System? | DigiKey", "seconds": 1752},
+{"id": "HTIcxrauU8U", "title": "Introduction to ROS Part 2: Getting Started with ROS 2 Services and Topics | Final", "seconds": 2390},
+{"id": "9_AahxDsV6I", "title": "Introduction to ROS Part 3:  Nodes, Topics, Publishers, and Subscribers with Python | DigiKey", "seconds": 1975},
+{"id": "g4iY2EZ1KR8", "title": "Intro to ROS Part 4: Nodes, Topics, Publishers, and Subscribers with C++  | DigiKey", "seconds": 2134},
+{"id": "lxg1QJw5FgM", "title": "Introduction to ROS Part 5: Services, Requests, and Responses with Python | DigiKey", "seconds": 1226},
+{"id": "zuwU5CKMXh4", "title": "Introduction to ROS Part 6: Services, Requests, and Responses with C++ | DigiKey", "seconds": 1011},
+{"id": "INpG8IVW5ZA", "title": "Introduction to ROS Part 7: Custom Interfaces | DigiKey", "seconds": 2414},
+{"id": "-ThrYdw59G4", "title": "Introduction to ROS Part 8: Using Parameters to Configure ROS 2 Nodes | DigiKey", "seconds": 1568},
+{"id": "pAdtyJJdk2A", "title": "Introduction to ROS Part 9: Launch Files | DigiKey", "seconds": 1930},
+{"id": "vhOcafj1otk", "title": "Introduction to ROS Part 10: Getting Started with TF2 and Turtlesim | DigiKey", "seconds": 1810},
+{"id": "4bW7UxwGjl8", "title": "Introduction to ROS Part 11: TF2 Broadcasters and Listeners | Digikey", "seconds": 1288},
+{"id": "GIxoTWuxcXg", "title": "Introduction to ROS Part 12: Talking to Microcontrollers", "seconds": 1799}
+]}

@@ -104,6 +104,11 @@ class ProgressIn(Strict):
     undone: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
 
 
+class HelpedIn(Strict):
+    url: _text(1, 500)
+    on: bool
+
+
 class SuggestionIn(Strict):
     """From a visitor: a tutorial worth adding, or a problem with one that is on the site."""
 

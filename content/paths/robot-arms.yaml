@@ -104,7 +104,7 @@ stages:
     - For ten random sets of angles, you and ROS agree to within 1 mm
     - Your own inverse kinematics finds angles for ten positions that can be reached
     - You can show one position where the arm struggles, and explain why
-    tip: Makers publish the arm's dimensions as a DH table. If only some of the positions match, look for a frame that is turned by 90 degrees.
+    tip: Makers publish the arm's dimensions as a DH table. For a UR arm, compare the frames called base and tool0. The frame base_link is turned by half a turn, so against that one even correct maths looks more than a metre wrong.
     tools: [Python, ROS 2]
     helps:
     - https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx

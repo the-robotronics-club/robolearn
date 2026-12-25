@@ -22,6 +22,27 @@ stages:
     tools: [Webots]
     cover: AZlNoCJvHXY
     note: Put together a two-wheeled robot in Webots R2025a, from an empty world.
+  - title: Line follower with an e-puck in Webots
+    url: https://www.youtube.com/watch?v=bknxBtCHeGM
+    source: Kajal Gada
+    kind: video
+    length: 15 min
+    tools: [Webots]
+    cover: bknxBtCHeGM
+    note: The classic first robot program, in simulation.
+  - title: 'Tutorial 4: more about controllers'
+    url: https://cyberbotics.com/doc/guide/tutorial-4-more-about-controllers
+    source: Webots
+    kind: guide
+    tools: [Webots]
+    note: The official tutorial on reading sensors and setting motors. Half an hour.
+  - title: 'Tutorial 6: build a robot with four wheels'
+    url: https://cyberbotics.com/doc/guide/tutorial-6-4-wheels-robot
+    source: Webots
+    kind: guide
+    level: intermediate
+    tools: [Webots]
+    note: 'Your own robot from nothing: body, wheels and two distance sensors. About an hour.'
   - title: TurtleBot3 simulation
     url: https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/
     source: ROBOTIS
@@ -36,6 +57,27 @@ stages:
     tools: [ROS 2]
     cover: qO7Y1PCkB8g
     note: Write a wall follower in Python or C++, in simulation and on a real robot.
+  - title: The fastest maze-solving competition on Earth
+    url: https://www.youtube.com/watch?v=ZMQbHMgK2rw
+    source: Veritasium
+    kind: video
+    length: 25 min
+    cover: ZMQbHMgK2rw
+    note: The story of Micromouse, where small robots race through a maze they have never seen.
+  - title: Flood fill for Micromouse
+    url: https://www.youtube.com/watch?v=ktn3C7aXVR0
+    source: UCLA IEEE
+    kind: video
+    level: intermediate
+    length: 50 min
+    cover: ktn3C7aXVR0
+    note: A student club's lecture on the method most maze robots use to find the short way.
+  - title: Micromouse simulator
+    url: https://github.com/mackorone/mms
+    source: Mack Ward
+    kind: exercise
+    level: intermediate
+    note: Write a maze solver in any language and watch it run, without building a robot.
   project:
     slug: escape-the-maze
     title: Escape the maze
@@ -50,6 +92,64 @@ stages:
     - https://www.youtube.com/watch?v=AZlNoCJvHXY
     - https://www.youtube.com/playlist?list=PLt69C9MnPchkLuNNc4q9SeMFA96_v4THJ
     - https://www.youtube.com/watch?v=qO7Y1PCkB8g
+- title: How wheels move a robot
+  summary: Turn wheel speeds into movement, and find out why a car cannot simply slide sideways.
+  tutorials:
+  - title: Modelling a robot with two driven wheels
+    url: https://www.youtube.com/watch?v=XG4cODYVbJk
+    source: Duckietown
+    kind: video
+    level: intermediate
+    length: 7 min
+    cover: XG4cODYVbJk
+    note: From wheel speeds to the movement of the robot, in seven minutes.
+  - title: Kinematics of two-wheeled robots, and odometry
+    url: https://www.youtube.com/watch?v=RZlZcDxQ8P4
+    source: Engineering Educator Academy
+    kind: video
+    level: intermediate
+    length: 51 min
+    tools: [MATLAB]
+    cover: RZlZcDxQ8P4
+    note: The same maths worked out in full, with animations, and then used to keep track of the position.
+  - title: Ackermann steering explained
+    url: https://www.youtube.com/watch?v=oYMMdjbmQXc
+    source: Engineering Explained
+    kind: video
+    length: 4 min
+    cover: oYMMdjbmQXc
+    note: Why the two front wheels of a car do not turn by the same angle.
+  - title: Kinematics of car-like robots
+    url: https://www.youtube.com/watch?v=LE7DCSn4hRY
+    source: Engineering Educator Academy
+    kind: video
+    level: advanced
+    length: 45 min
+    tools: [MATLAB]
+    cover: LE7DCSn4hRY
+    note: The maths of a robot that steers like a car.
+  - title: The engineering of Mecanum wheels
+    url: https://www.youtube.com/watch?v=noqBUEgyQ8A
+    source: Sabin Civil Engineering
+    kind: video
+    length: 6 min
+    cover: noqBUEgyQ8A
+    note: Wheels with rollers, which let a robot drive sideways.
+  project:
+    slug: go-to-that-point
+    title: Go to that point
+    brief: Simulate a two-wheeled robot seen from above, as a dot with a nose. Give it a point, and it drives there by itself.
+    goals:
+    - It stops within 5 cm of the point, whichever way it faced at the start
+    - It visits four points in a row without stopping at each one
+    - 'Make it steer like a car, so that it cannot turn on the spot: it still reaches points far ahead'
+    - 'Put a point right beside the car: it circles for ever, and you can explain why and get it there another way'
+    tip: Turn in proportion to the angle between the nose and the point, and keep that angle between -180 and 180 degrees, or the robot will sometimes turn the long way round.
+    tools: [Python]
+    helps:
+    - https://www.youtube.com/watch?v=XG4cODYVbJk
+    - https://www.youtube.com/watch?v=RZlZcDxQ8P4
+    - https://www.youtube.com/watch?v=LE7DCSn4hRY
 - title: Solve driving problems with JdeRobot
   summary: Short exercises that each teach one idea. Set up Robotics Academy first.
   tutorials:
@@ -127,8 +227,34 @@ stages:
     - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
 - title: Build a real robot
-  summary: Two series that take you all the way to hardware.
+  summary: Start small with an Arduino, or follow a series all the way to a ROS 2 robot.
   tutorials:
+  - title: Build a fast line follower with PID
+    url: https://www.youtube.com/watch?v=QoNkpnpvEqc
+    source: Shyam Ravi
+    kind: video
+    length: 10 min
+    tools: [Arduino, Hardware]
+    cover: QoNkpnpvEqc
+    note: A cheap and quick first robot, and a good reason to learn PID.
+  - title: Hold a motor at the right speed
+    url: https://www.youtube.com/watch?v=HRaZLCBFVDE
+    source: Curio Res
+    kind: video
+    level: intermediate
+    length: 15 min
+    tools: [Arduino, Hardware]
+    cover: HRaZLCBFVDE
+    note: Read an encoder, clean up the signal, and control the speed with PI. Every good robot base does this.
+  - title: How self-balancing robots work
+    url: https://www.youtube.com/watch?v=J5Xd43LIFiU
+    source: Robonyx
+    kind: video
+    level: intermediate
+    length: 9 min
+    tools: [Hardware]
+    cover: J5Xd43LIFiU
+    note: 'Two wheels and a tilt sensor: the parts, the design and the control behind it.'
   - title: Building a mobile robot
     url: https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT
     source: Articulated Robotics
@@ -163,6 +289,26 @@ stages:
     tools: [ROS 2, Gazebo]
     cover: _F8wVuiEmww
     note: The standard way to connect ROS 2 to motors, tried out in simulation.
+  - title: linorobot2
+    url: https://github.com/linorobot/linorobot2
+    source: Linorobot
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Hardware]
+    note: Turns a robot that you built from parts into a full ROS 2 robot, with navigation already set up.
+  - title: Donkey Car
+    url: https://docs.donkeycar.com/
+    source: Donkey Car
+    kind: guide
+    tools: [Python, Hardware]
+    note: Turn a toy car into one that drives itself from its camera. There is a simulator too.
+  - title: TurtleBot 4 user manual
+    url: https://turtlebot.github.io/turtlebot4-user-manual/
+    source: Clearpath Robotics
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Gazebo]
+    note: Tutorials for a ready-made ROS 2 robot. Its simulator is free.
   project:
     slug: drive-exactly-one-metre
     title: Drive exactly one metre
@@ -171,7 +317,7 @@ stages:
     - Told to drive 1 m, the robot stops within 2 cm, five times in a row
     - Told to turn a full circle, it ends within 5 degrees
     - You drive a square both clockwise and anticlockwise, and compare where the robot thinks it is with a tape measure
-    tip: The wheel size mostly affects the distance, and the gap between the wheels mostly affects the turns. No robot yet? Use a simulated one and give it slightly wrong wheel sizes.
+    tip: Get the distance right first by correcting the wheel size, then the turns by correcting the gap between the wheels. No robot yet? Use a simulated one and give it slightly wrong sizes.
     tools: [ROS 2, Hardware]
     helps:
     - https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT
@@ -180,6 +326,13 @@ stages:
 - title: Make it navigate
   summary: Mapping, localisation and planning with ready-made packages.
   tutorials:
+  - title: A robot that maps a room by itself
+    url: https://www.youtube.com/watch?v=xqjVTE7QvOg
+    source: Kai Nakamura
+    kind: video
+    length: 6 min
+    cover: xqjVTE7QvOg
+    note: A student project that shows how SLAM, exploring and path planning fit together.
   - title: Easy SLAM with ROS using slam_toolbox
     url: https://www.youtube.com/watch?v=ZaiA3hWaRzE
     source: Articulated Robotics
@@ -222,6 +375,29 @@ stages:
     level: advanced
     tools: [ROS 2]
     note: Everything your own robot needs before Nav2 will work on it.
+  - title: Combine wheels and IMU with an EKF
+    url: https://www.youtube.com/watch?v=XOQTF38lmtE
+    source: Automatic Addison
+    kind: video
+    level: intermediate
+    length: 37 min
+    tools: [ROS 2]
+    cover: XOQTF38lmtE
+    note: Set up robot_localization, so the robot has a better idea of where it is.
+  - title: Explore a building without a driver
+    url: https://github.com/robo-friends/m-explore-ros2
+    source: robo-friends
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Nav2]
+    note: A package that sends the robot to the edge of the known map until there is nothing left to find.
+  - title: Nav2 tutorials
+    url: https://docs.nav2.org/rolling/tutorials/
+    source: Nav2
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Nav2]
+    note: 'The official ones: add sensors, follow moving things, write your own plugins.'
   project:
     slug: a-tour-guide
     title: A tour guide

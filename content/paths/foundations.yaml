@@ -1,6 +1,6 @@
 slug: foundations
 title: Foundations
-summary: 'Linux, Python, a little maths and ROS 2: what the other paths expect you to know. Skip whatever you already do.'
+summary: 'Linux, Python, a little maths, electronics and ROS 2: what the other paths expect you to know. Skip whatever you already do.'
 position: 1
 stages:
 - title: Computer basics
@@ -41,6 +41,15 @@ stages:
     kind: course
     tools: [Linux, Git]
     note: 'Shell, editors, debugging and version control: the things courses assume you know.'
+  - title: 'Docker for robotics: what and why'
+    url: https://www.youtube.com/watch?v=XcJzOYe3E6M
+    source: Articulated Robotics
+    kind: video
+    level: intermediate
+    length: 17 min
+    tools: [Docker]
+    cover: XcJzOYe3E6M
+    note: Several exercises on this site run in Docker. See what it does before you install it.
   project:
     slug: set-up-any-computer-with-one-command
     title: Set up any computer with one command
@@ -79,6 +88,30 @@ stages:
     kind: guide
     tools: [Python]
     note: The official tutorial. A good reference once you know the basics.
+  - title: Python classes and objects
+    url: https://www.youtube.com/playlist?list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc
+    source: Corey Schafer
+    kind: playlist
+    level: intermediate
+    length: 6 videos, 1 h 25 min
+    tools: [Python]
+    cover: ZDa-Z5JzLYM
+    note: ROS 2 nodes are written as classes. Watch this when they start to confuse you.
+  - title: Python NumPy for beginners
+    url: https://www.youtube.com/watch?v=QUT1VHiLmmI
+    source: freeCodeCamp
+    kind: video
+    length: 58 min
+    tools: [Python]
+    cover: QUT1VHiLmmI
+    note: Lists of numbers that Python can do maths with. Most robot code uses them.
+  - title: Python track
+    url: https://exercism.org/tracks/python
+    source: Exercism
+    kind: exercise
+    cost: signup
+    tools: [Python]
+    note: Small exercises, from first steps to tricky ones, with feedback on your code.
   - title: Learn C++
     url: https://www.learncpp.com/
     source: LearnCpp
@@ -92,6 +125,15 @@ stages:
     cost: signup
     tools: [C++]
     note: The basics of C++, practised on a simulated robot.
+  - title: C++
+    url: https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb
+    source: The Cherno
+    kind: playlist
+    level: intermediate
+    length: 100 videos, 23 h 21 min
+    tools: [C++]
+    cover: 18c3MTX0PK0
+    note: Short videos that each explain one part of C++. Use it to look things up.
   project:
     slug: read-a-robot-s-diary
     title: Read a robot's diary
@@ -101,7 +143,7 @@ stages:
     - It draws the path, with start and finish marked
     - It copes with a missing or broken line in the file
     - 'Stretch: write it again in C++ and get the same numbers'
-    tip: Noise makes the top speed look far too high. Average a few readings before you trust it.
+    tip: 'Noise makes both numbers too big, the top speed most of all. Average a few readings before you trust them, but not too many: that cuts the corners off the path.'
     tools: [Python]
     helps:
     - https://www.youtube.com/playlist?list=PLNWNEEf8BvG7DXAtbYTQ_DtUwxWSIgFxD
@@ -129,6 +171,33 @@ stages:
     source: QUT Robot Academy
     kind: course
     note: Peter Corke's short, searchable lessons on poses, rotations, arms and vision.
+  - title: Essence of calculus
+    url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+    source: 3Blue1Brown
+    kind: playlist
+    length: 12 videos, 3 h 11 min
+    cover: WUvTyaaNkzM
+    note: What speed, change and adding up have to do with each other, in pictures.
+  - title: Visualizing quaternions
+    url: https://eater.net/quaternions
+    source: Ben Eater and 3Blue1Brown
+    kind: guide
+    level: intermediate
+    note: ROS and drones store rotations as four numbers. Here you can drag them about and see what they do.
+  - title: Bayes theorem
+    url: https://www.youtube.com/watch?v=HZGCoVF3YvM
+    source: 3Blue1Brown
+    kind: video
+    length: 15 min
+    cover: HZGCoVF3YvM
+    note: How to change your mind when a new measurement comes in. Robot localisation is built on it.
+  - title: Statistics fundamentals
+    url: https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9
+    source: StatQuest
+    kind: playlist
+    length: 62 videos, 10 h 47 min
+    cover: qBigTkBLU6g
+    note: Averages, spread and the normal distribution, one small idea at a time.
   project:
     slug: a-robot-arm-on-your-screen
     title: A robot arm on your screen
@@ -137,13 +206,114 @@ stages:
     - Two sliders move the two joints
     - The hand position you calculate matches the drawing
     - Clicking a point makes the arm reach it
-    - If the point is too far away, it says so instead of breaking
-    tip: Write one function that turns angles into positions and check it at 0 and 90 degrees. The way back takes a little trigonometry.
+    - If the point is out of reach, it says so instead of breaking
+    tip: Write one function that turns angles into positions and check it at 0 and 90 degrees. The way back takes a little trigonometry. If one part of the arm is longer than the other, points close to the shoulder are out of reach too.
     tools: [Python]
     helps:
     - https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
     - https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
     - https://robotacademy.net.au/
+- title: Electronics and Arduino
+  summary: Connect sensors and motors to a small computer. You can start in a simulator, without buying anything.
+  tutorials:
+  - title: Voltage, current, resistance and Ohm's law
+    url: https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all
+    source: SparkFun
+    kind: guide
+    note: The four words you need before you connect anything.
+  - title: How to use a breadboard
+    url: https://www.youtube.com/watch?v=6WReFkfrUIk
+    source: Science Buddies
+    kind: video
+    length: 12 min
+    cover: 6WReFkfrUIk
+    note: Which holes are joined, and the mistakes that beginners make.
+  - title: Arduino tutorials
+    url: https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP
+    source: Paul McWhorter
+    kind: playlist
+    length: 68 videos, 32 h 12 min
+    tools: [Arduino]
+    cover: fJWR7dBuc18
+    note: A slow and thorough course from the first blinking light. Follow along with a starter kit.
+  - title: Tinkercad Circuits
+    url: https://www.tinkercad.com/learn/circuits
+    source: Autodesk
+    kind: exercise
+    cost: signup
+    tools: [Arduino]
+    note: Build circuits and run Arduino code in your browser, step by step.
+  - title: Wokwi simulator
+    url: https://docs.wokwi.com/
+    source: Wokwi
+    kind: guide
+    tools: [Arduino, ESP32]
+    note: Simulates an Arduino or an ESP32 with sensors, displays and motors, right in the browser.
+  - title: Using servo motors with Arduino
+    url: https://www.youtube.com/watch?v=kUHmYKWwuWs
+    source: DroneBot Workshop
+    kind: video
+    length: 43 min
+    tools: [Arduino]
+    cover: kUHmYKWwuWs
+    note: How servos work, how to drive one, and how to drive many.
+  - title: Drive two motors with an L298N
+    url: https://www.youtube.com/watch?v=dv7U87f37ZM
+    source: Rachel De Barros
+    kind: video
+    length: 40 min
+    tools: [Arduino]
+    cover: dv7U87f37ZM
+    note: 'The motor driver in most first robot cars: wiring, turning, and how not to burn it.'
+  - title: UART, I2C and SPI explained
+    url: https://www.youtube.com/watch?v=IyGwvGzrqp8
+    source: Electronoobs
+    kind: video
+    level: intermediate
+    length: 12 min
+    tools: [Arduino]
+    cover: IyGwvGzrqp8
+    note: The three ways in which sensors talk to boards, side by side.
+  - title: ESP32
+    url: https://www.youtube.com/playlist?list=PLWNDWPAClRVqNUIuJylljkQfFSeIpuxUi
+    source: DroneBot Workshop
+    kind: playlist
+    level: intermediate
+    length: 10 videos, 7 h 38 min
+    tools: [ESP32]
+    cover: xPlN_Tk3VLQ
+    note: A stronger board with Wi-Fi and Bluetooth, for when an Arduino Uno is not enough.
+  - title: Battery basics for robotics
+    url: https://www.youtube.com/watch?v=arOXg7y6r8k
+    source: Robert Cowan
+    kind: video
+    length: 21 min
+    tools: [Hardware]
+    cover: arOXg7y6r8k
+    note: What the numbers on a LiPo battery mean, and how to treat one safely.
+  - title: How to solder
+    url: https://www.youtube.com/watch?v=3jAw41LRBxU
+    source: HackMakeMod
+    kind: video
+    length: 22 min
+    tools: [Hardware]
+    cover: 3jAw41LRBxU
+    note: Good joints, bad joints, and how to tell which is which.
+  project:
+    slug: a-parking-sensor
+    title: A parking sensor
+    brief: Cars beep faster as they get closer to a wall. Build that with an Arduino, an ultrasonic distance sensor and a buzzer.
+    goals:
+    - It prints the distance in centimetres, right to within 1 cm of a ruler
+    - The beeps get faster as something comes closer, and turn into one long tone below 10 cm
+    - It keeps measuring between the beeps, at least ten times a second
+    - With nothing in front of it, it stays quiet and still measures ten times a second
+    tip: delay() stops everything, the measuring too. Note the time of the last beep with millis() instead. When no echo comes back, pulseIn() waits a whole second unless you give it a shorter limit. No parts yet? Build it in Wokwi or Tinkercad.
+    tools: [Arduino]
+    helps:
+    - https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP
+    - https://docs.wokwi.com/
+    - https://www.youtube.com/watch?v=6WReFkfrUIk
 - title: Control and estimation
   summary: Making a robot do what you asked, and working out what it is really doing.
   tutorials:
@@ -192,7 +362,7 @@ stages:
     - It recovers after someone opens the window
     - A Kalman filter gives a smoother temperature than the thermometer does, and closer to the truth
     - You plot the true, measured and estimated temperatures together
-    tip: In a simulation you know the true temperature. Use it only to check your work, never inside the controller.
+    tip: In a simulation you know the true temperature. Use it only to check your work, never inside the controller. While the heater is already at full power, stop the I part from growing, or the room will overshoot by several degrees.
     tools: [Python]
     helps:
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
@@ -217,6 +387,14 @@ stages:
     tools: [ROS 2]
     cover: 0aPbWsyENA8
     note: 'Hands-on from the first video: nodes, topics, services and parameters.'
+  - title: Introduction to ROS
+    url: https://www.youtube.com/playlist?list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7
+    source: DigiKey
+    kind: playlist
+    length: 12 videos, 5 h 55 min
+    tools: [ROS 2]
+    cover: mjrxf8EFSb8
+    note: A recent beginner series on ROS 2, with a written guide for every part.
   - title: Learn ROS 2 Jazzy crash course
     url: https://www.youtube.com/watch?v=Se5pvRlTX8s
     source: The Construct
@@ -256,6 +434,24 @@ stages:
     tools: [Gazebo, ROS 2]
     cover: DsjJtC8QTQY
     note: Put a robot into the current Gazebo and drive it from ROS 2.
+  - title: Coordinate frames in ROS 2 with tf2
+    url: https://www.youtube.com/watch?v=hZQWsYAZ58M
+    source: Easy Peasy Robotics
+    kind: video
+    level: intermediate
+    length: 25 min
+    tools: [ROS 2]
+    cover: hZQWsYAZ58M
+    note: How ROS keeps track of where every part of a robot is, tried out on turtlesim.
+  - title: Record and replay data with ROS 2 Bag
+    url: https://www.youtube.com/watch?v=UdU0IUzH2Y4
+    source: Automatic Addison
+    kind: video
+    level: intermediate
+    length: 19 min
+    tools: [ROS 2]
+    cover: UdU0IUzH2Y4
+    note: Record a robot once, then test your code on the same data again and again.
   project:
     slug: teach-a-turtle-to-draw
     title: Teach a turtle to draw

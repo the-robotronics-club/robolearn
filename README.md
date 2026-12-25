@@ -64,6 +64,10 @@ Run `make links` now and then. It lists tutorials that have gone offline and vid
 
 Run `make playlists` after adding a playlist by hand, and now and then to pick up new videos. It reads the list of videos from YouTube, up to the first 100, into `content/playlists/`. The Manage page does this by itself for a new playlist. Until it is done, a playlist is a single tick.
 
+## What helped people
+
+Signed-in learners can press “Helped me” beside a tutorial. Everyone sees how many people it helped. In each stage, the one that helped the most people is marked once at least three have pressed the button, and All tutorials can be sorted by it.
+
 ## Suggestions and problems
 
 Anyone can suggest a tutorial at the end of a path, or press “Problem?” beside one. Instructors find both under Manage → Suggestions, where a suggestion can be added to a path or dismissed. Nothing appears on the site until an instructor saves it.

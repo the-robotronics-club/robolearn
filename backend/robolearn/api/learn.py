@@ -1,16 +1,16 @@
-"""What learners use: the tutorials, and a record of the ones they have finished."""
+"""What learners use: the tutorials, a record of the ones they have finished, and which ones helped people."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter
-from sqlalchemy import delete, select
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 
 from .. import catalog
 from ..config import settings
-from ..deps import DB, CurrentUser
-from ..models import Completion
-from ..schemas import ProgressIn
+from ..deps import DB, CurrentUser, MaybeUser
+from ..models import Completion, Helped, User
+from ..schemas import HelpedIn, ProgressIn
 
 router = APIRouter(tags=["learn"])
 
@@ -52,3 +52,31 @@ def update_progress(body: ProgressIn, db: DB, user: CurrentUser):
         except IntegrityError:
             db.rollback()
     return _done(db, user.id)
+
+
+def _listed() -> set[str]:
+    return set().union(*map(catalog.urls, catalog.paths()))
+
+
+@router.get("/helped")
+def helped(db: DB, user: MaybeUser):
+    """How many people each tutorial helped, and which ones helped you. Accounts that were turned off do not count."""
+    listed = _listed()
+    counts = db.execute(select(Helped.url, func.count()).join(User).where(User.is_active).group_by(Helped.url))
+    mine = db.scalars(select(Helped.url).where(Helped.user_id == user.id)) if user else ()
+    return {"counts": {url: n for url, n in counts if url in listed}, "mine": [url for url in mine if url in listed]}
+
+
+@router.put("/helped")
+def update_helped(body: HelpedIn, db: DB, user: CurrentUser):
+    """Needs an account, so that everyone counts once."""
+    if body.url not in _listed():
+        raise HTTPException(404, "That tutorial is not on the site any more")
+    db.execute(delete(Helped).where(Helped.user_id == user.id, Helped.url == body.url))
+    if body.on:
+        db.add(Helped(user_id=user.id, url=body.url))
+    try:
+        db.commit()
+    except IntegrityError:  # a double click: the other one has just saved it
+        db.rollback()
+    return helped(db, user)

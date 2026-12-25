@@ -1,0 +1,8 @@
+{"videos": [
+{"id": "ZDa-Z5JzLYM", "title": "Python OOP Tutorial 1: Classes and Instances", "seconds": 924},
+{"id": "BJ-VvGyQxho", "title": "Python OOP Tutorial 2: Class Variables", "seconds": 701},
+{"id": "rq8cL2XMM5M", "title": "Python OOP Tutorial 3: classmethods and staticmethods", "seconds": 920},
+{"id": "RSl87lqOXDE", "title": "Python OOP Tutorial 4: Inheritance - Creating Subclasses", "seconds": 1180},
+{"id": "3ohzBxoFHAY", "title": "Python OOP Tutorial 5: Special (Magic/Dunder) Methods", "seconds": 830},
+{"id": "jCzT9XFZ5bw", "title": "Python OOP Tutorial 6: Property Decorators - Getters, Setters, and Deleters", "seconds": 573}
+]}

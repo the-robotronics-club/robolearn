@@ -130,7 +130,7 @@ stages:
     - It starts with 1,000 guesses spread over the whole map
     - As it drives, the guesses gather round the real robot
     - 'Pick the robot up and put it somewhere else: it notices, and finds itself again'
-    tip: The last goal fails until you add a few random guesses at every step. A map that looks the same everywhere cannot be solved, so make yours uneven.
+    tip: The last goal fails until you replace about one guess in twenty with a random one at every step. A map that looks the same everywhere cannot be solved, so make yours uneven. Too slow? Work out the distances to the walls once and look them up.
     tools: [Python]
     helps:
     - https://www.youtube.com/watch?v=MsYlueVDLI0
