@@ -1,7 +1,7 @@
 slug: legged
 title: Legged robots and humanoids
 summary: Walking feels easy until you have to explain it to a robot. You'll do balance, first steps, and a lot of falling over in simulation, where nobody gets hurt.
-position: 6
+position: 7
 stages:
 - title: Why walking is hard
   summary: Balance, and the simple models behind it. You've been doing this since you were one. Now find out how.

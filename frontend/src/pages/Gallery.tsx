@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, itemsOf, useAction, useBuilds, useLibrary, useMe, type Build, type Item, type Library } from "../api";
+import { Scene } from "../Servo";
 import { ErrorText, Load, Notice, day, useTitle } from "../ui";
 
 export default function Gallery() {
@@ -26,7 +27,7 @@ export default function Gallery() {
       <Load query={builds}>
         {({ builds }) => builds.length
           ? <ul className="builds">{builds.map((b) => <BuildCard key={b.id} b={b} library={library} />)}</ul>
-          : <p className="muted">Nothing here yet. Be the first, and you can bring it up at every club meeting for ever.</p>}
+          : <Scene mood="wave"><p>Nothing here yet. Be the first, and you can bring it up at every club meeting for ever.</p></Scene>}
       </Load>
     </>
   );

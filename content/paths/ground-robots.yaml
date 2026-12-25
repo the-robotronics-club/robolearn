@@ -1,7 +1,7 @@
 slug: ground-robots
 title: Ground robots
 summary: Take a robot with wheels and teach it to drive itself around a building, ideally without driving into it.
-position: 2
+position: 3
 stages:
 - title: Your first simulated robot
   summary: Get something moving before you build anything. Simulated walls forgive you.

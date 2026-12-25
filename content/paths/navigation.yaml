@@ -1,7 +1,7 @@
 slug: navigation
 title: Autonomous navigation
 summary: Where am I, what's around me, and how do I get there? Your robot asks all three, and so did you in your first week. These are the algorithms that answer them.
-position: 5
+position: 6
 stages:
 - title: The big picture
   summary: Start here for a map of the subject. It's a path about maps, so of course it starts with one.

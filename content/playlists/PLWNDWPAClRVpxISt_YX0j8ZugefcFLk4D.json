@@ -1,0 +1,19 @@
+{"videos": [
+{"id": "ZC_sEW3_694", "title": "HC-SR501 PIR Motion Detector - With Arduino & Raspberry Pi", "seconds": 2498},
+{"id": "6F1B_N6LuKw", "title": "Using the HC-SR04 Ultrasonic Distance Sensor with Arduino - Everything you need to know!", "seconds": 2883},
+{"id": "VhbFbxyOI1k", "title": "Getting Started with LIDAR", "seconds": 2847},
+{"id": "dBljvUBZqI8", "title": "Arduino UV Index Meter - Working with Ultraviolet Light", "seconds": 2803},
+{"id": "V1txmR8GXzE", "title": "Using Rotary Encoders with Arduino", "seconds": 1930},
+{"id": "XCyRXMvVSCw", "title": "Build an Electronic Level with MPU-6050 and Arduino", "seconds": 2017},
+{"id": "cPz5tE2EHR4", "title": "Control a Stepper Motor with Hall Effect Switches", "seconds": 1693},
+{"id": "IG5vw6P9iY4", "title": "MOSFETs and Transistors with Arduino", "seconds": 2450},
+{"id": "xO5_3SjEhS4", "title": "Laser vs Ultrasonic - TOF10120 vs. HC-SR04", "seconds": 1869},
+{"id": "pgGpuws7f9o", "title": "Water Your Garden with IoT - Soil Moisture Sensors", "seconds": 3286},
+{"id": "wMVL3d2dN9U", "title": "MyoWare Muscle Sensor - Electromyography (EMG) & Robot Arm (failed attempt)!", "seconds": 2631},
+{"id": "psNAeHoZv0A", "title": "Measure DC Voltage and Current with Arduino", "seconds": 2249},
+{"id": "fjVbcaKW2r0", "title": "Measuring Temperature with Arduino - 5 Sensors", "seconds": 1795},
+{"id": "MwdANEcTiPY", "title": "Arduino Color Sensors - TCS230 & ISL29125", "seconds": 2097},
+{"id": "oQQpAACa3ac", "title": "Arduino Robot Car with Speed Sensors - Using Arduino Interrupts", "seconds": 2952},
+{"id": "GF27dp4RA0g", "title": "Measuring Air Quality with ESP32 & Arduino", "seconds": 3673},
+{"id": "OB4jAc2033o", "title": "IR Remotes & Microcontrollers - Arduino & ESP32", "seconds": 5510}
+]}

@@ -214,7 +214,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
     - https://robotacademy.net.au/
 - title: Electronics and Arduino
-  summary: Connect sensors and motors to a small computer. You can start in a simulator, where nothing you do can release the magic smoke.
+  summary: 'Connect sensors and motors to a small computer. You can start in a simulator, where nothing you do can release the magic smoke. Hooked? There''s a whole path about it: Microcontrollers and hardware.'
   tutorials:
   - title: Voltage, current, resistance and Ohm's law
     url: https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all

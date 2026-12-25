@@ -150,6 +150,7 @@ def test_unsafe_paths_are_refused(client_for):
         path_doc("../escape"), path_doc("Under Water"), path_doc(title=" "),
         path_doc(stages=[{"title": "S", "tutorials": [TUTORIAL | {"url": "javascript:alert(1)"}]}]),
         path_doc(stages=[{"title": "S", "tutorials": [TUTORIAL | {"cover": '"><script>'}]}]),
+        path_doc(stages=[{"title": "S", "tutorials": [TUTORIAL | {"cover": "isbn:123&x=1"}]}]),
     ):
         assert teacher.post("/api/manage/paths", json=doc).status_code == 422
 

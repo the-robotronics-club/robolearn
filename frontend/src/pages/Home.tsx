@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { itemsOf, nextUp, tutorialsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
+import { PathArt } from "../art";
+import { Servo } from "../Servo";
 import { Player } from "../Tutorial";
 import { Cover, Load, PathMeter, first as firstName } from "../ui";
 
@@ -40,7 +42,7 @@ function Paths({ library }: { library: Library }) {
       </section>
       {started.length > 0 && (
         <section>
-          <h2>Welcome back{user ? `, ${firstName(user)}` : ""}. Now, where were we?</h2>
+          <h2 className="with-servo"><Servo mood="happy" size={58} />Welcome back{user ? `, ${firstName(user)}` : ""}. Now, where were we?</h2>
           <ul className="next">{started.slice(0, 3).map((p) => <Next key={p.slug} path={p} library={library} list={list} />)}</ul>
         </section>
       )}
@@ -48,7 +50,7 @@ function Paths({ library }: { library: Library }) {
       <ul className="paths">
         {paths.map((p) => (
           <li key={p.slug}>
-            <Collage path={p} />
+            <PathArt path={p} />
             <h3><Link to={`/paths/${p.slug}`}>{p.title}</Link></h3>
             <p>{p.summary}</p>
             <PathMeter path={p} done={done} />
@@ -64,17 +66,6 @@ function Paths({ library }: { library: Library }) {
         </section>
       ))}
     </>
-  );
-}
-
-/** Three pictures from three different makers, so a path shows what is inside it. */
-function Collage({ path }: { path: Path }) {
-  const seen = new Set<string>();
-  const pictures = tutorialsOf(path).filter((t) => t.cover && !seen.has(t.source) && seen.add(t.source)).slice(1, 4);
-  return (
-    <div className="collage" aria-hidden>
-      {pictures.map((t) => <img key={t.url} src={`https://i.ytimg.com/vi/${t.cover}/mqdefault.jpg`} alt="" loading="lazy" referrerPolicy="no-referrer" />)}
-    </div>
   );
 }
 

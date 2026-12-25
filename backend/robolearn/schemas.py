@@ -34,7 +34,8 @@ class Tutorial(Strict):
     length: _text(0, 40) = ""
     cost: Literal["free", "signup", "trial", "paid"] = "free"
     tools: list[_text(1, 30)] = Field(default_factory=list, max_length=8)
-    cover: Annotated[str, StringConstraints(pattern=r"^([\w-]{11})?$")] = ""  # YouTube video id for the picture
+    # The picture: a YouTube video id or, for a book, "isbn:" and its 13 digits, which shows the cover from Google Books
+    cover: Annotated[str, StringConstraints(pattern=r"^([\w-]{11}|isbn:\d{13})?$")] = ""
     note: _text(0, 300) = ""
 
 

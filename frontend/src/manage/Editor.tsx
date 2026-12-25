@@ -176,6 +176,10 @@ function TutorialFields({ t, set, focus, children }: { t: Tutorial; set: (change
             <Field label="Length" value={t.length} maxLength={40} set={(length) => set({ length })} hint="Such as 12 min" />
           </div>
           <Field label="Uses" value={tools} set={(v) => { setTools(v); set({ tools: v.split(",").map((x) => x.trim()).filter(Boolean) }); }} hint="Tools, separated by commas: Webots, Python" />
+          {t.kind === "book" && (
+            <Field label="ISBN" value={t.cover.replace("isbn:", "")} maxLength={20} hint="Optional. The 13 digits on the back, for the picture of the cover."
+              set={(v) => { const digits = v.replace(/\D/g, ""); set({ cover: digits && `isbn:${digits}` }); }} />
+          )}
           <p className="muted">{t.url}</p>
         </>
       )}

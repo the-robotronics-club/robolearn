@@ -1,0 +1,767 @@
+slug: microcontrollers
+title: Microcontrollers and hardware
+summary: The part of the robot you can drop on your foot. Go from one blinking LED to motors, sensors, wireless and your own circuit board, with Arduino, ESP32, Pico and STM32. Much of it works in a free simulator, so the first smoke is virtual.
+position: 2
+stages:
+- title: Meet the microcontroller
+  summary: 'It''s a whole computer the size of a fingernail, and it has one job: yours. Find out which board suits you. You can start in Wokwi, a free simulator in your browser, before you spend any money.'
+  tutorials:
+  - title: Every type of microcontroller, explained
+    url: https://www.youtube.com/watch?v=0tdIjofaQoY
+    source: Mr. Bit
+    kind: video
+    length: 13 min
+    cover: 0tdIjofaQoY
+    note: Arduino, ESP32, STM32 and friends, and what each one is good at. Start here.
+  - title: Wokwi simulator
+    url: https://docs.wokwi.com/
+    source: Wokwi
+    kind: guide
+    tools: [Arduino, ESP32]
+    note: Simulates an Arduino or an ESP32 with sensors, displays and motors, right in the browser.
+  - title: The ESP32 simulator
+    url: https://www.youtube.com/watch?v=8vFMAr2jyUY
+    source: Programming Electronics Academy
+    kind: video
+    length: 8 min
+    tools: [ESP32, Wokwi]
+    cover: 8vFMAr2jyUY
+    note: A quick tour of Wokwi, so you can try things before you own them.
+  - title: Arduino tutorials
+    url: https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP
+    source: Paul McWhorter
+    kind: playlist
+    length: 68 videos, 32 h 12 min
+    tools: [Arduino]
+    cover: fJWR7dBuc18
+    note: A slow and thorough course from the first blinking light. Follow along with a starter kit.
+  - title: Pico course for beginners
+    url: https://www.youtube.com/watch?v=Ic4ExTusoTw
+    source: Core Electronics
+    kind: video
+    length: 4 h 4 min
+    tools: [Raspberry Pi Pico, Python]
+    cover: Ic4ExTusoTw
+    note: Coding, electronics and microcontrollers from zero, in MicroPython.
+  - title: ESP32, STM32, nRF52 or RP2040?
+    url: https://www.youtube.com/watch?v=EGqLTQIbsOg
+    source: Predictable Designs
+    kind: video
+    level: intermediate
+    length: 12 min
+    tools: [ESP32, STM32, Raspberry Pi Pico]
+    cover: EGqLTQIbsOg
+    note: How an engineer picks a chip for a product. Good to know once blinking has lost its charm.
+  - title: How to read a datasheet
+    url: https://www.youtube.com/watch?v=1EXXqWweTkI
+    source: Phil’s Lab
+    kind: video
+    level: intermediate
+    length: 22 min
+    cover: 1EXXqWweTkI
+    note: Which pages matter and which ones you may skip without guilt.
+  project:
+    slug: reaction-timer
+    title: Test your reflexes
+    brief: 'You think you''re quick. Let''s have that in writing. Build a box with one LED and one button: the light comes on when you least expect it, you hit the button, and it tells you the truth. Invite friends. Win. Pretend you didn''t practise.'
+    goals:
+    - The LED comes on after a different wait each time, between 2 and 5 seconds
+    - It prints your time in milliseconds, and the average of your last five tries
+    - Press too early and it says so, instead of praising you
+    tip: 'Put the button between a pin and ground and use INPUT_PULLUP: pressed then reads LOW. The random numbers are the same after every reset, so call randomSeed with micros() at the first press. Most people need 200 to 300 ms.'
+    tools: [Arduino, Wokwi]
+    helps: ['https://docs.wokwi.com/']
+- title: Write code that never waits
+  summary: delay() is a nap. While your board sleeps, it can't see the wall coming. Learn to do several things at once with timers, interrupts and state machines.
+  tutorials:
+  - title: Blink without delay
+    url: https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/
+    source: Arduino
+    kind: guide
+    tools: [Arduino]
+    note: The most important small example Arduino ever published.
+  - title: millis() instead of delay()
+    url: https://www.youtube.com/watch?v=BYKQ9rk0FEQ
+    source: Programming Electronics Academy
+    kind: video
+    length: 14 min
+    tools: [Arduino]
+    cover: BYKQ9rk0FEQ
+    note: The same idea, explained slowly, for things that happen once and things that repeat.
+  - title: Multi-tasking the Arduino
+    url: https://learn.adafruit.com/multi-tasking-the-arduino-part-1
+    source: Adafruit
+    kind: guide
+    tools: [Arduino]
+    note: Blink lights and sweep servos at the same time, with tidy code.
+  - title: From a sketch to a state machine
+    url: https://www.youtube.com/watch?v=hwEo49yyU88
+    source: Ralph S Bacon
+    kind: video
+    level: intermediate
+    length: 24 min
+    tools: [Arduino]
+    cover: hwEo49yyU88
+    note: Write your program as a few clear states, and it stops tripping over itself.
+  - title: Understanding Arduino interrupts
+    url: https://www.youtube.com/watch?v=wIcC8-g9Lnw
+    source: DroneBot Workshop
+    kind: video
+    level: intermediate
+    length: 48 min
+    tools: [Arduino]
+    cover: wIcC8-g9Lnw
+    note: Hardware, pin change and timer interrupts, each with an example.
+  - title: Timers in a microcontroller
+    url: https://www.youtube.com/watch?v=IdL0_ZJ7V2s
+    source: GreatScott!
+    kind: video
+    level: intermediate
+    length: 9 min
+    tools: [Arduino]
+    cover: IdL0_ZJ7V2s
+    note: What the timers inside an Uno can do, and how to set one up yourself.
+  - title: Secrets of Arduino PWM
+    url: https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/
+    source: Arduino
+    kind: guide
+    level: advanced
+    tools: [Arduino]
+    note: How analogWrite really works, and how to get the frequency you want.
+  project:
+    slug: polite-traffic-light
+    title: A traffic light that listens
+    brief: Somebody wants to cross the road. Your traffic light should notice, finish what it's doing, and let them go. A normal program would be asleep in a delay() at that moment. Yours won't be.
+    goals:
+    - Cars get green for at least 5 seconds, then yellow for 2, then people may walk for 6
+    - However short the press, if cars have green, people may walk within 7 seconds
+    - Another LED blinks twice a second all the while, without a hiccup
+    - There is no delay() anywhere in the code
+    tip: 'Keep two things: which state you are in, and the millis() at which it began. Each time round the loop, ask whether it is time to move on. A press only sets a flag, which you clear once people have had their turn.'
+    tools: [Arduino, Wokwi]
+    helps:
+    - https://www.youtube.com/watch?v=hwEo49yyU88
+    - https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/
+- title: Read sensors without being fooled
+  summary: Sensors don't lie, exactly. They exaggerate, they panic, and now and then they make things up. Learn to read them, and when to stop listening.
+  tutorials:
+  - title: 'Sensors: sensing the outside world'
+    url: https://www.youtube.com/playlist?list=PLWNDWPAClRVpxISt_YX0j8ZugefcFLk4D
+    source: DroneBot Workshop
+    kind: playlist
+    length: 17 videos, 12 h 33 min
+    tools: [Arduino]
+    cover: ZC_sEW3_694
+    note: Ultrasonic, LIDAR, motion, tilt and more. Dip in for the one in your drawer.
+  - title: Using rotary encoders
+    url: https://www.youtube.com/watch?v=V1txmR8GXzE
+    source: DroneBot Workshop
+    kind: video
+    length: 32 min
+    tools: [Arduino]
+    cover: V1txmR8GXzE
+    note: As a knob, and on a motor to measure how fast it turns.
+  - title: Design a low-pass filter for an Arduino
+    url: https://www.youtube.com/watch?v=HJ-C4Incgpw
+    source: Curio Res
+    kind: video
+    level: intermediate
+    length: 13 min
+    tools: [Arduino, Python]
+    cover: HJ-C4Incgpw
+    note: Smooth out a noisy signal, without needing a degree in it.
+  - title: Accelerometers and gyroscopes
+    url: https://www.youtube.com/watch?v=RZd6XDx5VXo
+    source: Phil’s Lab
+    kind: video
+    level: intermediate
+    length: 15 min
+    tools: [STM32]
+    cover: RZd6XDx5VXo
+    note: Why neither of them can tell which way is up on its own.
+  - title: The complementary filter
+    url: https://www.youtube.com/watch?v=BUW2OdAtzBw
+    source: Phil’s Lab
+    kind: video
+    level: intermediate
+    length: 14 min
+    tools: [STM32]
+    cover: BUW2OdAtzBw
+    note: 'Follows on from the last one: combine the two, and it works. With code in C.'
+  - title: The AS5600 magnetic encoder
+    url: https://www.youtube.com/watch?v=yvrpIYc9Ll8
+    source: Curious Scientist
+    kind: video
+    level: intermediate
+    length: 48 min
+    tools: [Arduino]
+    cover: yvrpIYc9Ll8
+    note: Measures the angle of a shaft without touching it. Handy in robot arms.
+  project:
+    slug: water-tank
+    title: Watch the water tank
+    brief: The hostel tank always runs dry when somebody has shampoo in their hair. Hang an ultrasonic sensor above the water, show how full the tank is, and sound the alarm in time. The water makes waves, so your sensor will sometimes talk nonsense.
+    goals:
+    - It shows how full the tank is, from 0 to 100%
+    - One wild reading of 400 cm moves the display by less than 3%
+    - The alarm starts under 15% and stops above 20%, without flickering in between
+    - When no echo comes back, it says so instead of making up a number
+    tip: Keep the last five readings and use the middle one. pulseIn gives 0 when there is no echo. In Wokwi you can drag the distance while it runs. For a real one, stay at least 2 cm above the highest water, and put two resistors on the echo pin if your board runs on 3.3 V.
+    tools: [Arduino, Wokwi]
+    helps:
+    - https://www.youtube.com/playlist?list=PLWNDWPAClRVpxISt_YX0j8ZugefcFLk4D
+    - https://www.youtube.com/watch?v=HJ-C4Incgpw
+- title: Make things move
+  summary: 'Motors: loud, hungry, and the reason you started this. Never run one straight from a pin of your board. The pin can''t feed it, and the board will let you know by dying.'
+  tutorials:
+  - title: Choosing and using motors, servos and more
+    url: https://www.youtube.com/watch?v=s0ABQYxSVdg
+    source: Core Electronics
+    kind: video
+    length: 18 min
+    cover: s0ABQYxSVdg
+    note: What each type is good at, so you buy the right one the first time.
+  - title: How to size an electric motor
+    url: https://www.youtube.com/watch?v=64Ky4mJE7bU
+    source: Jeremy Fielding
+    kind: video
+    length: 11 min
+    cover: 64Ky4mJE7bU
+    note: Several ways to work out how strong a motor you need.
+  - title: How H-bridge motor drivers work
+    url: https://www.youtube.com/watch?v=6HUs4ERsVkE
+    source: Robonyx
+    kind: video
+    length: 9 min
+    cover: 6HUs4ERsVkE
+    note: Builds a simple one on a breadboard, then shows which ready-made ones to buy.
+  - title: Using servo motors with Arduino
+    url: https://www.youtube.com/watch?v=kUHmYKWwuWs
+    source: DroneBot Workshop
+    kind: video
+    length: 43 min
+    tools: [Arduino]
+    cover: kUHmYKWwuWs
+    note: How servos work, how to drive one, and how to drive many.
+  - title: Stepper motors and Arduino, the ultimate guide
+    url: https://www.youtube.com/watch?v=7spK_BkMJys
+    source: How To Mechatronics
+    kind: video
+    length: 30 min
+    tools: [Arduino]
+    cover: 7spK_BkMJys
+    note: Wiring, current limits and code for the A4988, DRV8825 and TMC2208.
+  - title: Control a DC motor with an encoder
+    url: https://www.youtube.com/watch?v=dTGITLnYAY0
+    source: Curio Res
+    kind: video
+    level: intermediate
+    length: 10 min
+    tools: [Arduino]
+    cover: dTGITLnYAY0
+    note: Turn a plain motor to an exact position, using PID.
+  - title: Hold a motor at the right speed
+    url: https://www.youtube.com/watch?v=HRaZLCBFVDE
+    source: Curio Res
+    kind: video
+    level: intermediate
+    length: 15 min
+    tools: [Arduino, Hardware]
+    cover: HRaZLCBFVDE
+    note: Read an encoder, clean up the signal, and control the speed with PI. Every good robot base does this.
+  - title: How a brushless motor and its ESC work
+    url: https://www.youtube.com/watch?v=uOQk8SJso6Q
+    source: How To Mechatronics
+    kind: video
+    level: intermediate
+    length: 13 min
+    tools: [Arduino]
+    cover: uOQk8SJso6Q
+    note: The motors in drones, explained with animations, then run from an Arduino.
+  - title: What is field oriented control?
+    url: https://www.youtube.com/watch?v=Nhy6g9wGHow
+    source: GreatScott!
+    kind: video
+    level: intermediate
+    length: 9 min
+    cover: Nhy6g9wGHow
+    note: Why some brushless motors purr and others whine.
+  - title: SimpleFOC
+    url: https://docs.simplefoc.com/
+    source: SimpleFOC
+    kind: guide
+    level: advanced
+    tools: [Arduino, SimpleFOC]
+    note: The open-source library for smooth control of brushless motors, with a long guide.
+  project:
+    slug: photo-turntable
+    title: A turntable that never drifts
+    brief: Your robot deserves professional photos. Build a turntable with a stepper motor that stops 36 times per turn, so you can film it from every side. It sounds easy. Then 3200 steps refuse to divide by 36, and the real project begins.
+    goals:
+    - It makes 36 stops in one turn, and waits at each one for a photo
+    - After ten full turns it stands exactly where it started
+    - It speeds up and slows down gently, and the times between the steps prove it
+    tip: 'Round every move to 89 steps and you are 4.5 degrees off after ten turns. Calculate each stop from the very start instead: stop number times 3200, divided by 36. Use a long for that, because an int on an Uno overflows. An A4988 makes 3200 steps per turn with MS1, MS2 and MS3 high.'
+    tools: [Arduino, Wokwi]
+    helps: ['https://www.youtube.com/watch?v=7spK_BkMJys']
+- title: Power it, then find the fault
+  summary: 'Every circuit works in the diagram. This is about the one on your table: feeding it properly, and finding out why it''s sulking. The magic smoke is supposed to stay inside.'
+  tutorials:
+  - title: Everything you need to power a robot
+    url: https://www.youtube.com/watch?v=Iye4uVLmj8o
+    source: Articulated Robotics
+    kind: video
+    length: 17 min
+    cover: Iye4uVLmj8o
+    note: Which voltage, how much current, which battery, and the parts people forget.
+  - title: Battery basics for robotics
+    url: https://www.youtube.com/watch?v=arOXg7y6r8k
+    source: Robert Cowan
+    kind: video
+    length: 21 min
+    tools: [Hardware]
+    cover: arOXg7y6r8k
+    note: What the numbers on a LiPo battery mean, and how to treat one safely.
+  - title: Li-ion and LiPoly batteries
+    url: https://learn.adafruit.com/li-ion-and-lipoly-batteries
+    source: Adafruit
+    kind: guide
+    note: How to charge, store and handle them safely. Read this before you buy one.
+  - title: Voltage regulators and converters
+    url: https://www.youtube.com/watch?v=IT19dg73nKU
+    source: DroneBot Workshop
+    kind: video
+    length: 37 min
+    cover: IT19dg73nKU
+    note: How to turn the voltage you have into the voltage you need.
+  - title: How to use a multimeter
+    url: https://www.youtube.com/watch?v=bF3OyQ3HwfU
+    source: Afrotechmods
+    kind: video
+    length: 5 min
+    cover: bF3OyQ3HwfU
+    note: Voltage, resistance, continuity and current. Your first tool for finding faults.
+  - title: Debugging fundamentals
+    url: https://docs.arduino.cc/learn/microcontrollers/debugging/
+    source: Arduino
+    kind: guide
+    tools: [Arduino]
+    note: How to hunt a bug in steps instead of changing things until it goes away.
+  - title: Oscilloscope basics for beginners
+    url: https://www.youtube.com/watch?v=6lrKFFEPJqI
+    source: Robonyx
+    kind: video
+    length: 9 min
+    cover: 6lrKFFEPJqI
+    note: See what a wire is really doing. Your college lab surely has one.
+  - title: Why decoupling capacitors matter
+    url: https://www.youtube.com/watch?v=u40kX1DYKdA
+    source: Lalo Solo
+    kind: video
+    level: intermediate
+    length: 8 min
+    cover: u40kX1DYKdA
+    note: Watches the noise on an oscilloscope, then makes it disappear.
+  project:
+    slug: power-plan
+    title: Will the battery last?
+    brief: Plan the power of a small robot on paper. Two motors take 0.5 A each when driving, and 2.4 A each when stuck. An ESP32 takes 0.25 A, and a servo 0.2 A, or 0.9 A when stuck. The battery gives 7.4 V, but the last two want 5 V. It has to drive for 45 minutes. No smoke, please.
+    goals:
+    - A table lists every part with its voltage, its normal current and its worst current
+    - You can name the smallest battery that lasts 45 minutes and keeps 20% in reserve
+    - You can say how much current the battery, the fuse and the wires must survive
+    - You have done the same sums for a robot of your own
+    tip: The 5 V parts are fed through a converter that wastes about 15%. So work out their power first, then the current that it takes from the battery. You should land near 1.3 Ah and 5.7 A. Charge a real lithium battery with its own charger, and stay with it.
+    helps:
+    - https://www.youtube.com/watch?v=Iye4uVLmj8o
+    - https://learn.adafruit.com/li-ion-and-lipoly-batteries
+- title: Get your chips talking
+  summary: 'Chips are like people: they get along once they agree on a language and on who speaks first. Meet I2C, SPI, UART and CAN, the last one being what cars and big robots use.'
+  tutorials:
+  - title: UART, I2C and SPI explained
+    url: https://www.youtube.com/watch?v=IyGwvGzrqp8
+    source: Electronoobs
+    kind: video
+    level: intermediate
+    length: 12 min
+    tools: [Arduino]
+    cover: IyGwvGzrqp8
+    note: The three ways in which sensors talk to boards, side by side.
+  - title: Understanding I2C
+    url: https://www.youtube.com/watch?v=CAvawEcxoPU
+    source: Rohde & Schwarz
+    kind: video
+    length: 11 min
+    cover: CAvawEcxoPU
+    note: Two wires, many chips. Clear pictures of every bit on the way.
+  - title: Understanding SPI
+    url: https://www.youtube.com/watch?v=0nVNwozXsIc
+    source: Rohde & Schwarz
+    kind: video
+    length: 12 min
+    cover: 0nVNwozXsIc
+    note: Faster than I2C, with more wires. What each of them is for.
+  - title: How I2C works, with an Arduino
+    url: https://www.youtube.com/watch?v=6IAkYpmA1DQ
+    source: How To Mechatronics
+    kind: video
+    level: intermediate
+    length: 10 min
+    tools: [Arduino]
+    cover: 6IAkYpmA1DQ
+    note: Reads a sensor register by register, straight from its datasheet.
+  - title: Logic levels
+    url: https://learn.sparkfun.com/tutorials/logic-levels
+    source: SparkFun
+    kind: guide
+    note: Why a 5 V board can hurt a 3.3 V chip, and what to put between them.
+  - title: The logic analyzer in Wokwi
+    url: https://docs.wokwi.com/guides/logic-analyzer
+    source: Wokwi
+    kind: guide
+    level: intermediate
+    tools: [Wokwi]
+    note: Record what the wires say, then let free software translate it.
+  - title: A cheap logic analyzer
+    url: https://www.youtube.com/watch?v=rR5cEFRO9_s
+    source: Electronoobs
+    kind: video
+    level: intermediate
+    length: 8 min
+    cover: rR5cEFRO9_s
+    note: The same with a real one, on SPI, UART and I2C.
+  - title: How CAN bus works
+    url: https://www.youtube.com/watch?v=JZSCzRT9TTo
+    source: Electronoobs
+    kind: video
+    level: intermediate
+    length: 11 min
+    tools: [ESP32, Arduino]
+    cover: JZSCzRT9TTo
+    note: The network that keeps working next to noisy motors.
+  - title: CAN bus with an ESP32
+    url: https://www.youtube.com/watch?v=spVgKZkNpT8
+    source: How To Electronics
+    kind: video
+    level: intermediate
+    length: 11 min
+    tools: [ESP32]
+    cover: spVgKZkNpT8
+    note: Send a temperature from one board to another with a cheap module.
+  project:
+    slug: no-library
+    title: Talk to a chip without its library
+    brief: 'Libraries are lovely. They''re also somebody else reading the datasheet for you. Just this once, do it yourself: talk to an MPU6050 motion sensor with nothing but its register map, then listen in on the wires to see that it really happened.'
+    goals:
+    - A scan of the bus finds the sensor at address 0x68
+    - Register 0x75 answers 0x68, which is the chip telling you its name
+    - Lying still, the three accelerations add up to 1 g, within 5%
+    - In a recording of the two wires, you can point at the address, the register and the answer
+    tip: The sensor starts asleep, so write 0 to register 0x6B first. The accelerations begin at 0x3B, two bytes each, high byte first, and 16384 means 1 g. Add them as the root of the sum of squares. Wokwi has the sensor and a logic analyzer, whose file opens in PulseView. Some real copies give another name, such as 0x70.
+    tools: [Arduino, Wokwi]
+    helps:
+    - https://www.youtube.com/watch?v=6IAkYpmA1DQ
+    - https://docs.wokwi.com/guides/logic-analyzer
+- title: Cut the wires with an ESP32
+  summary: Wi-Fi and Bluetooth on a board that costs less than lunch for two. Steer your robot from your phone, or let two boards whisper to each other with no router at all.
+  tutorials:
+  - title: Getting started with the ESP32
+    url: https://randomnerdtutorials.com/getting-started-with-esp32/
+    source: Random Nerd Tutorials
+    kind: guide
+    tools: [ESP32]
+    note: Which board to buy, how to install it, and your first program.
+  - title: ESP32
+    url: https://www.youtube.com/playlist?list=PLWNDWPAClRVqNUIuJylljkQfFSeIpuxUi
+    source: DroneBot Workshop
+    kind: playlist
+    level: intermediate
+    length: 10 videos, 7 h 38 min
+    tools: [ESP32]
+    cover: xPlN_Tk3VLQ
+    note: A stronger board with Wi-Fi and Bluetooth, for when an Arduino Uno is not enough.
+  - title: Control the ESP32 from a web page
+    url: https://randomnerdtutorials.com/esp32-websocket-server-arduino/
+    source: Random Nerd Tutorials
+    kind: guide
+    level: intermediate
+    tools: [ESP32]
+    note: The board serves a page that reacts at once, thanks to WebSocket.
+  - title: ESP-NOW, boards talking without Wi-Fi
+    url: https://www.youtube.com/watch?v=bEKjCDDUPaU
+    source: DroneBot Workshop
+    kind: video
+    level: intermediate
+    length: 43 min
+    tools: [ESP32]
+    cover: bEKjCDDUPaU
+    note: Quick messages straight from one ESP32 to another. Good for remote controls.
+  - title: ESP-IDF workshop
+    url: https://developer.espressif.com/workshops/esp-idf-basic/
+    source: Espressif
+    kind: course
+    level: intermediate
+    tools: [ESP32, ESP-IDF]
+    note: About three hours with the maker's own tools, up to a small sensor gateway.
+  - title: ESP32 firmware with ESP-IDF
+    url: https://www.youtube.com/playlist?list=PL3bNyZYHcRSXm0mNZLiu5hj5ScufC_au9
+    source: Shawn Hymel
+    kind: playlist
+    level: advanced
+    length: 9 videos, 4 h 41 min
+    tools: [ESP32, ESP-IDF]
+    cover: h7VfpoJvIpg
+    note: 'For when the Arduino way starts to feel small: Wi-Fi, I2C and secure connections.'
+  project:
+    slug: phone-drive
+    title: Drive it from your phone
+    brief: 'Your ESP32 opens its own web page, and your phone becomes the steering wheel. Then comes the part that everybody forgets: what does your robot do when the phone goes out of range? The right answer is not “keep going”.'
+    goals:
+    - A page on your phone drives the robot forwards, backwards, left and right
+    - Let go, and it stops
+    - 'Switch off the phone''s Wi-Fi while it is driving: the robot stops by itself within half a second'
+    tip: 'Send the command ten times a second, and stop the motors when nothing has arrived for 300 ms. Try it with the wheels off the ground first. No robot yet? Two LEDs can play the motors. This one needs a real ESP32: opening a page on a simulated one takes a paid plan in Wokwi.'
+    tools: [ESP32]
+    helps: ['https://randomnerdtutorials.com/esp32-websocket-server-arduino/']
+- title: STM32 and real time
+  summary: What you'll find inside flight controllers and motor drivers. More datasheet, less hand-holding. You also meet FreeRTOS, which runs several jobs on one chip and keeps the important one on time.
+  tutorials:
+  - title: Your first STM32 board
+    url: https://www.youtube.com/watch?v=rfBeq-Fu0hc
+    source: Mitch Davis
+    kind: video
+    length: 12 min
+    tools: [STM32]
+    cover: rfBeq-Fu0hc
+    note: There are hundreds. This helps you choose one and get on with your life.
+  - title: Registers, HAL and a blinking LED
+    url: https://www.youtube.com/watch?v=Hffw-m9fuxc
+    source: Mitch Davis
+    kind: video
+    level: intermediate
+    length: 30 min
+    tools: [STM32]
+    cover: Hffw-m9fuxc
+    note: What really happens when an LED blinks. Worth every minute.
+  - title: PWM and timers on an STM32
+    url: https://www.youtube.com/watch?v=AjN58ceQaF4
+    source: Mitch Davis
+    kind: video
+    level: intermediate
+    length: 20 min
+    tools: [STM32]
+    cover: AjN58ceQaF4
+    note: Duty cycle, frequency and resolution, and how to set them.
+  - title: Generated code, HAL and bare metal
+    url: https://www.youtube.com/watch?v=txnViYePocg
+    source: Mitch Davis
+    kind: video
+    level: advanced
+    length: 26 min
+    tools: [STM32]
+    cover: txnViYePocg
+    note: Reads the code that the tools write for you, then does without some of it.
+  - title: STM32 beginner course
+    url: https://www.youtube.com/playlist?list=PLfIJKC1ud8ggo4CF9yDSCNmB6MV6j4eJj
+    source: ControllersTech
+    kind: playlist
+    level: intermediate
+    length: 21 videos, 5 h 8 min
+    tools: [STM32]
+    cover: rLtWj2y9niM
+    note: 'One part of the chip at a time: UART, I2C, SPI, ADC, timers and debugging.'
+  - title: Introduction to RTOS
+    url: https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz
+    source: DigiKey
+    kind: playlist
+    level: intermediate
+    length: 12 videos, 2 h 32 min
+    tools: [ESP32, FreeRTOS]
+    cover: F321087yYy4
+    note: Twelve short lessons on FreeRTOS, each with a challenge. Uses an ESP32.
+  - title: Mastering the FreeRTOS Real Time Kernel
+    url: https://github.com/FreeRTOS/FreeRTOS-Kernel-Book
+    source: Richard Barry and the FreeRTOS team
+    kind: book
+    level: intermediate
+    tools: [FreeRTOS]
+    note: The official book about FreeRTOS, free to download.
+  - title: Bare metal programming guide
+    url: https://github.com/cpq/bare-metal-programming-guide
+    source: Sergey Lyubka
+    kind: guide
+    level: advanced
+    tools: [STM32]
+    note: Blink an LED with nothing but a compiler and the datasheet. No libraries at all.
+  - title: Modern Embedded Systems Programming
+    url: https://www.youtube.com/playlist?list=PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM
+    source: Quantum Leaps
+    kind: playlist
+    level: advanced
+    length: 58 videos, 22 h 48 min
+    cover: hnj-7XwTYRI
+    note: 'The deep one: from how computers count to writing your own small operating system.'
+  project:
+    slug: on-the-beat
+    title: Never miss a beat
+    brief: 'A drone that thinks about its balance “when it has a moment” is a lawnmower. Run two jobs on one chip: one keeps a steady beat a hundred times a second, the other is slow and full of itself. Make sure that the slow one never gets in the way.'
+    goals:
+    - A control task runs every 10 ms and records how late each beat was
+    - While another task is busy for 300 ms at a time, no beat comes more than 2 ms late
+    - Swap the priorities and beats come about 300 ms late. You can explain why
+    - The tasks hand over their data through a queue, not through shared variables
+    tip: 'The ESP32 in Wokwi runs FreeRTOS, so you need no hardware. It has two cores, which hides the problem: pin both tasks to the same one with xTaskCreatePinnedToCore. Use vTaskDelayUntil for the beat, because vTaskDelay drifts. Let the slow task rest for 100 ms between its jobs.'
+    tools: [FreeRTOS, ESP32, Wokwi]
+    helps:
+    - https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz
+    - https://github.com/FreeRTOS/FreeRTOS-Kernel-Book
+- title: Plug your board into ROS 2
+  summary: ROS 2 does the thinking on a big computer. Your board does the touching. With micro-ROS, a chip that fits on your thumb joins the conversation as a full member.
+  tutorials:
+  - title: Beginner micro-ROS tutorial
+    url: https://www.youtube.com/watch?v=MBKAZ_2P1Sk
+    source: Articulated Robotics
+    kind: video
+    length: 35 min
+    tools: [Raspberry Pi Pico, micro-ROS, ROS 2]
+    cover: MBKAZ_2P1Sk
+    note: A button on a Pico talks to ROS 2, and ROS 2 talks back.
+  - title: micro-ROS documentation
+    url: https://micro.vulcanexus.org/
+    source: micro-ROS
+    kind: guide
+    level: intermediate
+    tools: [micro-ROS, ROS 2]
+    note: 'The project''s own site: what it is, which boards it runs on, and tutorials.'
+  - title: micro-ROS on the ESP32, over Wi-Fi
+    url: https://developer.espressif.com/blog/2026/11/introducing-micro-ros-component/
+    source: Espressif
+    kind: guide
+    level: intermediate
+    tools: [ESP32, micro-ROS, ROS 2, ESP-IDF]
+    note: The maker's guide from November 2026, for ROS 2 Jazzy.
+  - title: micro-ROS and ROS 2 with the Pico
+    url: https://www.youtube.com/playlist?list=PLspDyukWAtRU6CExohVFg07T98ssxdqy1
+    source: Dr Jon EA
+    kind: playlist
+    level: intermediate
+    length: 21 videos, 4 h 19 min
+    tools: [Raspberry Pi Pico, micro-ROS, ROS 2, FreeRTOS]
+    cover: 2dGCcT9rxso
+    note: From first messages to robots, with FreeRTOS along the way.
+  - title: micro-ROS on any STM32
+    url: https://www.youtube.com/watch?v=xbWaHARjSmk
+    source: Robotics in a Nutshell
+    kind: video
+    level: advanced
+    length: 20 min
+    tools: [STM32, micro-ROS, ROS 2]
+    cover: xbWaHARjSmk
+    note: Also works for boards that aren't on the official list.
+  - title: Use any hardware with ros2_control
+    url: https://www.youtube.com/watch?v=J02jEKawE5U
+    source: Articulated Robotics
+    kind: video
+    level: advanced
+    length: 48 min
+    tools: [Arduino, ROS 2]
+    cover: J02jEKawE5U
+    note: Write the piece between ROS 2 and your own motor board.
+  - title: Writing a hardware component
+    url: https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
+    source: ros2_control
+    kind: guide
+    level: advanced
+    tools: [ROS 2]
+    note: The official steps for the same job.
+  project:
+    slug: turtle-knob
+    title: A knob that drives the turtle
+    brief: 'Remember the turtle from Foundations? It has only ever met keyboards. Give it a real steering knob: a board with one or two potentiometers, or a joystick, that drives it through ROS 2. It''s the smallest robot cockpit in the world.'
+    goals:
+    - Your board shows up in ros2 node list, next to the turtle
+    - Turning the knob drives the turtle, with at least 20 messages a second in ros2 topic hz
+    - 'Stop the micro-ROS agent and start it again: the board finds it by itself, without a reset'
+    tip: 'Send geometry_msgs/msg/Twist messages to /turtle1/cmd_vel. The board can''t reach ROS 2 alone: the agent, a program on your computer, passes its messages on. Ping it once a second with rmw_uros_ping_agent, and set up the node again when it comes back. Use the same ROS 2 version on both sides.'
+    tools: [micro-ROS, ROS 2, ESP32, Raspberry Pi Pico]
+    helps:
+    - https://www.youtube.com/watch?v=MBKAZ_2P1Sk
+    - https://developer.espressif.com/blog/2026/11/introducing-micro-ros-component/
+- title: Make your own circuit board
+  summary: Breadboards are for dating. A circuit board is a commitment. Draw it in KiCad, which is free, order five for the price of a few samosas plus postage, and solder it with a steady hand.
+  tutorials:
+  - title: PCB basics
+    url: https://learn.sparkfun.com/tutorials/pcb-basics
+    source: SparkFun
+    kind: guide
+    note: What the layers, holes and strange words mean.
+  - title: Getting started in KiCad
+    url: https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html
+    source: KiCad
+    kind: guide
+    tools: [KiCad]
+    note: The official first tutorial, from an empty page to a finished board.
+  - title: 'KiCad 9: getting started'
+    url: https://www.youtube.com/playlist?list=PLEBQazB0HUyQ5YJSdCBb79orXaR3Uk5vm
+    source: DigiKey
+    kind: playlist
+    length: 7 videos, 1 h 1 min
+    tools: [KiCad]
+    cover: 0WCi1rhueH4
+    note: The same journey in seven short videos.
+  - title: 'A complete KiCad 9 design: the schematic'
+    url: https://www.youtube.com/watch?v=O-zNn5k5Bn4
+    source: Phil’s Lab
+    kind: video
+    level: intermediate
+    length: 1 h 56 min
+    tools: [KiCad]
+    cover: O-zNn5k5Bn4
+    note: Watch an engineer draw a microcontroller board with USB, and explain every choice.
+  - title: 'A complete KiCad 9 design: the board'
+    url: https://www.youtube.com/watch?v=igQWdVGZGpI
+    source: Phil’s Lab
+    kind: video
+    level: intermediate
+    length: 2 h 32 min
+    tools: [KiCad]
+    cover: igQWdVGZGpI
+    note: 'The second half: placing the parts and connecting them.'
+  - title: Generate Gerber files in KiCad
+    url: https://www.youtube.com/watch?v=b0cGPpCLrIc
+    source: HTM Workshop
+    kind: video
+    length: 6 min
+    tools: [KiCad]
+    cover: b0cGPpCLrIc
+    note: The files that a factory wants from you.
+  - title: How to solder
+    url: https://www.youtube.com/watch?v=3jAw41LRBxU
+    source: HackMakeMod
+    kind: video
+    length: 22 min
+    tools: [Hardware]
+    cover: 3jAw41LRBxU
+    note: Good joints, bad joints, and how to tell which is which.
+  - title: Solder tiny parts like a factory
+    url: https://www.youtube.com/watch?v=fYInlAmPnGo
+    source: Electronoobs
+    kind: video
+    level: intermediate
+    length: 23 min
+    cover: fYInlAmPnGo
+    note: Surface-mount parts with an iron, then with paste, a stencil and hot air.
+  project:
+    slug: first-board
+    title: Retire the breadboard
+    brief: Pick the messiest breadboard you've built in this path, the one that nobody is allowed to breathe near. Turn it into a small circuit board. You can do everything except the ordering for free, and you'll never have to push that one wire back in again.
+    goals:
+    - The electrical check and the design check in KiCad both report no errors
+    - Every chip has its own 100 nF capacitor right beside its power pin
+    - Printed on paper at 100%, your real parts sit exactly on their places
+    - Someone else has looked it over before you order
+    tip: 'Keep it small: one microcontroller module, one sensor, one connector for power. Do the paper test, it''s free and it catches the wrong footprint before the factory does. Order a few more parts than you need. The small ones jump.'
+    tools: [KiCad]
+    helps:
+    - https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html
+    - https://learn.sparkfun.com/tutorials/pcb-basics

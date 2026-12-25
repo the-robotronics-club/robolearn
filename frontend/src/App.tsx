@@ -1,6 +1,9 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useLibrary, useMe, useSuggestions, useUnanswered } from "./api";
+import { Celebrate } from "./Celebrate";
+import { Scene } from "./Servo";
+import { Loading } from "./ui";
 import Account from "./pages/Account";
 import Gallery from "./pages/Gallery";
 import Home from "./pages/Home";
@@ -32,6 +35,20 @@ function ThemeButton() {
   );
 }
 
+const NAV: Record<string, ReactNode> = {
+  paths: <><circle cx="6" cy="18" r="2.500" /><circle cx="18" cy="6" r="2.500" /><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500" /></>,
+  tutorials: <><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="M10 9.200v5.600l4.800-2.800z" /></>,
+  shelf: <path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
+  gallery: <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5.500H4.500c0 3 1.200 4.500 3.800 4.800M16 5.500h3.500c0 3-1.200 4.500-3.800 4.800M12 13v4M8.500 20h7M10 17h4v3h-4z" />,
+  progress: <path d="M6 21V4M6 4.500c4-2 8 2 12.500 0v8.500c-4.500 2-8.500-2-12.500 0" />,
+  manage: <path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5" />,
+};
+
+/** One entry of the menu. On a phone the menu is a bar at the bottom, with icons and short names. */
+const Entry = ({ icon, name, short }: { icon: string; name: string; short: string }) => (
+  <><svg viewBox="0 0 24 24" aria-hidden>{NAV[icon]}</svg><span className="long">{name}</span><span className="short">{short}</span></>
+);
+
 export default function App() {
   const library = useLibrary().data;
   const site = library?.site_name ?? "RoboLearn";
@@ -42,13 +59,6 @@ export default function App() {
   const staff = user && user.role !== "student";
   const waiting = (useSuggestions(!!staff).data?.length ?? 0) + (useUnanswered(!!staff).data?.length ?? 0);
   const inPaths = pathname === "/" || (pathname.startsWith("/paths/") && !shelves.some((p) => pathname === `/paths/${p.slug}`));
-
-  // On a phone the menu is wider than the screen: bring the open page into view, without moving the page itself.
-  const menu = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const nav = menu.current, on = nav?.querySelector<HTMLElement>(".active");
-    if (nav && on) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
-  }, [pathname, library, staff]);
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
@@ -61,13 +71,13 @@ export default function App() {
       <header className="site">
         <div className="bar">
           <Link to="/" className="brand"><img src="/icon.svg" alt="" width={30} height={30} /><span>{site}<small>{CLUB}</small></span></Link>
-          <nav aria-label="Main" ref={menu}>
-            <Link to="/" className={inPaths ? "active" : undefined} aria-current={pathname === "/" ? "page" : undefined}>Paths</Link>
-            <NavLink to="/tutorials">All tutorials</NavLink>
-            {shelves.map((p) => <NavLink key={p.slug} to={`/paths/${p.slug}`}>{p.title}</NavLink>)}
-            <NavLink to="/gallery">Gallery</NavLink>
-            <NavLink to="/progress">My progress</NavLink>
-            {staff && <NavLink to="/manage">Manage{waiting > 0 && <span className="badge" title={`${waiting} waiting`}>{waiting}</span>}</NavLink>}
+          <nav aria-label="Main">
+            <Link to="/" className={inPaths ? "active" : undefined} aria-current={pathname === "/" ? "page" : undefined}><Entry icon="paths" name="Paths" short="Paths" /></Link>
+            <NavLink to="/tutorials"><Entry icon="tutorials" name="All tutorials" short="Tutorials" /></NavLink>
+            {shelves.map((p) => <NavLink key={p.slug} to={`/paths/${p.slug}`}><Entry icon="shelf" name={p.title} short={p.title.split(" ")[0]} /></NavLink>)}
+            <NavLink to="/gallery"><Entry icon="gallery" name="Gallery" short="Gallery" /></NavLink>
+            <NavLink to="/progress"><Entry icon="progress" name="My progress" short="Progress" /></NavLink>
+            {staff && <NavLink to="/manage"><Entry icon="manage" name="Manage" short="Manage" />{waiting > 0 && <span className="badge" title={`${waiting} waiting`}>{waiting}</span>}</NavLink>}
           </nav>
           <div className="account">
             <ThemeButton />
@@ -78,7 +88,7 @@ export default function App() {
         </div>
       </header>
       <main id="main">
-        <Suspense fallback={<p className="muted loading">Spinning up the motors…</p>}>
+        <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/paths/:slug" element={<PathPage key={pathname} />} />
@@ -90,7 +100,7 @@ export default function App() {
             <Route path="/login" element={<Account mode="login" />} />
             <Route path="/register" element={<Account mode="register" />} />
             <Route path="/manage/*" element={me.isPending ? null : staff ? <Manage /> : <Navigate to="/login" />} />
-            <Route path="*" element={<><h1>You found a page that isn’t there</h1><p>It wandered off, like a robot without a map. <Link to="/">Take me back to the paths</Link></p></>} />
+            <Route path="*" element={<Scene mood="lost"><h1>You found a page that isn’t there</h1><p>It wandered off, and Servo is holding the map upside down. <Link to="/">Take me back to the paths</Link></p></Scene>} />
           </Routes>
         </Suspense>
       </main>
@@ -103,6 +113,7 @@ export default function App() {
           </p>
         </div>
       </footer>
+      <Celebrate />
     </>
   );
 }

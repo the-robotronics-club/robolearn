@@ -1,7 +1,7 @@
 slug: robot-arms
 title: Robot arms
 summary: Work out where the hand is, plan a path for it, then pick something up. You learned this as a baby. Your robot would like to see the maths.
-position: 3
+position: 4
 stages:
 - title: Where is the hand?
   summary: 'Forward and inverse kinematics: turning joint angles into the position of the hand, and back again. The back again is where it gets interesting.'
@@ -63,6 +63,7 @@ stages:
     source: Kevin Lynch and Frank Park
     kind: book
     level: intermediate
+    cover: isbn:9781107156302
     note: The clearest full textbook on robot arms. The authors give away the book, the code and matching videos.
   - title: Inverse kinematics of a UR arm, solved by hand
     url: https://www.youtube.com/watch?v=Vf2dWpcGKbY

@@ -1,7 +1,7 @@
 slug: vision
 title: Computer vision
 summary: Your robot has a camera and no idea what it's looking at. Teach it to turn those pictures into something it can act on.
-position: 4
+position: 5
 stages:
 - title: Images and OpenCV
   summary: Colour, edges and shapes. To you it's a mug. To your robot it's two million numbers, and it needs your help.

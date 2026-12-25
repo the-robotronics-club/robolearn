@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
-import { itemsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, type Item, type Library } from "../api";
+import { itemsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, type Item, type Library, type Path } from "../api";
+import { PathArt } from "../art";
+import { Journey } from "../Journey";
+import { Servo, type Mood } from "../Servo";
 import { ErrorText, Load, Meter, PathMeter, first, plural, useTitle } from "../ui";
 
 export default function Progress() {
   useTitle("My progress");
   return <Load query={useLibrary()}>{(library) => <Overview library={library} />}</Load>;
 }
+
+const mood = (n: number): Mood => (n === 0 ? "nervous" : n < 20 ? "happy" : "dance");
 
 /** A word about how it is going. Never about how little it is. */
 function cheer(n: number, name: string): string {
@@ -28,18 +33,33 @@ function Overview({ library }: { library: Library }) {
     const watched = videos.filter((v) => done.has(videoUrl(v))).length;
     return watched ? [{ x, watched, of: videos.length }] : [];
   });
+  // The path with the latest tick comes first. A shelf is no journey: nobody has to read all of it.
+  const latest = (p: Path) => Math.max(-1, ...itemsOf(p).flatMap((x) => [x.key, ...(x.tutorial ? videosOf(library, x.tutorial).map(videoUrl) : [])]).map((k) => list.lastIndexOf(k)));
+  const travelling = paths.filter((p) => !p.shelf && latest(p) >= 0).sort((a, b) => latest(b) - latest(a));
+  const waiting = paths.filter((p) => !travelling.includes(p));
   const link = (x: Item) => `/paths/${x.path.slug}#${x.place}`;
   return (
     <>
-      <h1>My progress</h1>
-      {me.isSuccess && <p className="lead">{cheer(finished.length, me.data ? first(me.data) : "")}</p>}
+      <div className="scene">
+        <Servo mood={mood(finished.length)} size={104} />
+        <div>
+          <h1>My progress</h1>
+          {me.isSuccess && <p className="lead">{cheer(finished.length, me.data ? first(me.data) : "")}</p>}
+        </div>
+      </div>
       {me.data === null && (
         <p>Your ticks live in this browser only, so clearing it would wipe out your glory. <Link to="/login">Sign in</Link> or <Link to="/register">create an account</Link> to keep them on every device.</p>
       )}
       <ErrorText error={error} />
-      <ul className="progress">
-        {paths.map((p) => <li key={p.slug}><Link className="strong" to={`/paths/${p.slug}`}>{p.title}</Link><PathMeter path={p} done={done} /></li>)}
-      </ul>
+      {travelling.length > 0 && <ul className="journeys">{travelling.map((p) => <Journey key={p.slug} path={p} library={library} list={list} />)}</ul>}
+      {waiting.length > 0 && (
+        <>
+          <h2>{travelling.length ? "Roads you haven’t taken yet" : "Pick a road"}</h2>
+          <ul className="roads">
+            {waiting.map((p) => <li key={p.slug}><PathArt path={p} /><div><Link className="strong" to={`/paths/${p.slug}`}>{p.title}</Link><PathMeter path={p} done={done} /></div></li>)}
+          </ul>
+        </>
+      )}
       {partly.length > 0 && (
         <>
           <h2>Playlists you have started</h2>

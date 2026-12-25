@@ -1,6 +1,8 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { projectKey, projectsOf, tutorialsOf, type ApiError, type Cost, type Kind, type Path, type Tutorial } from "./api";
+import { tint } from "./art";
+import { Servo } from "./Servo";
 
 export function useTitle(title?: string) {
   useEffect(() => {
@@ -27,8 +29,10 @@ export function Load<T>({ query, children }: { query: UseQueryResult<T, ApiError
   if (query.error) {
     return <Notice kind="error">{query.error.message} <button className="link" onClick={() => query.refetch()}>Try again</button></Notice>;
   }
-  return <p className="muted loading">Spinning up the motors…</p>;
+  return <Loading />;
 }
+
+export const Loading = () => <p className="muted loading"><Servo mood="nervous" size={64} />Spinning up the motors…</p>;
 
 export function Meter({ value, of, label }: { value: number; of: number; label: string }) {
   return (
@@ -42,7 +46,8 @@ export const day = (at: string) => new Date(at).toLocaleDateString(undefined, { 
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-export function PathMeter({ path, done }: { path: Path; done: Set<string> }) {
+/** bare: only the numbers, for places that draw the progress themselves. */
+export function PathMeter({ path, done, bare }: { path: Path; done: Set<string>; bare?: boolean }) {
   const books = path.shelf ? tutorialsOf(path).filter((t) => t.kind === "book") : [];
   const groups = [
     { word: "book", keys: books.map((t) => t.url) },
@@ -51,8 +56,8 @@ export function PathMeter({ path, done }: { path: Path; done: Set<string> }) {
   ].filter((g) => g.keys.length > 0).map((g) => ({ ...g, n: g.keys.filter((k) => done.has(k)).length }));
   const value = groups.reduce((sum, g) => sum + g.n, 0);
   return (
-    <span className="path-meter">
-      {value > 0 && <Meter value={value} of={groups.reduce((sum, g) => sum + g.keys.length, 0)} label={`${path.title} finished`} />}
+    <span className="path-meter" style={tint(path)}>
+      {!bare && value > 0 && <Meter value={value} of={groups.reduce((sum, g) => sum + g.keys.length, 0)} label={`${path.title} finished`} />}
       <span>{groups.map((g) => (value > 0 ? `${g.n} of ` : "") + plural(g.keys.length, g.word)).join(", ")}</span>
     </span>
   );
@@ -67,11 +72,25 @@ const ICONS: Record<Kind, ReactNode> = {
   book: <path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
 };
 
-/** The picture for a tutorial: the video's own, or a plain tile for everything else. */
+/** A book, with its cover from Google Books. Without one, it gets a plain cover with its title. */
+function BookCover({ t }: { t: Tutorial }) {
+  const [failed, setFailed] = useState(false);
+  const isbn = t.cover.match(/^isbn:(\d{13})$/)?.[1];
+  return (
+    <span className="cover book">
+      {isbn && !failed
+        ? <img src={`https://books.google.com/books/content?vid=ISBN${isbn}&printsec=frontcover&img=1&zoom=1&w=256`} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        : <span className="drawn"><b>{t.title}</b><span>{t.source}</span></span>}
+    </span>
+  );
+}
+
+/** The picture for a tutorial: the video's own, the cover of a book, or a plain tile for everything else. */
 export function Cover({ t, large }: { t: Tutorial; large?: boolean }) {
   const [size, setSize] = useState(large ? "sddefault" : "mqdefault");
   const [failed, setFailed] = useState(false);
-  if (t.cover && !failed) {
+  if (t.kind === "book") return <BookCover t={t} />;
+  if (t.cover && !t.cover.startsWith("isbn:") && !failed) {
     return (
       <span className="cover">
         <img src={`https://i.ytimg.com/vi/${t.cover}/${size}.jpg`} alt="" loading={large ? "eager" : "lazy"} referrerPolicy="no-referrer"

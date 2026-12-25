@@ -1,0 +1,14 @@
+{"videos": [
+{"id": "F321087yYy4", "title": "Introduction to RTOS Part 1 - What is a Real-Time Operating System (RTOS)? | Digi-Key Electronics", "seconds": 694},
+{"id": "JIr7Xm_riRs", "title": "Introduction to RTOS Part 2 - Getting Started with FreeRTOS | Digi-Key Electronics", "seconds": 706},
+{"id": "95yUbClyf3E", "title": "Introduction to RTOS Part 3 - Task Scheduling | Digi-Key Electronics", "seconds": 659},
+{"id": "Qske3yZRW5I", "title": "Introduction to RTOS Part 4 - Memory Management | Digi-Key Electronics", "seconds": 640},
+{"id": "pHJ3lxOoWeI", "title": "Introduction to RTOS Part 5 - Queue | Digi-Key Electronics", "seconds": 721},
+{"id": "I55auRpbiTs", "title": "Introduction to RTOS Part 6 - Mutex | Digi-Key Electronics", "seconds": 824},
+{"id": "5JcMtbA9QEE", "title": "Introduction to RTOS Part 7 - Semaphore | Digi-Key Electronics", "seconds": 727},
+{"id": "b1f1Iex0Tso", "title": "Introduction to RTOS Part 8 - Software Timer | Digi-Key Electronics", "seconds": 779},
+{"id": "qsflCf6ahXU", "title": "Introduction to RTOS Part 9 - Hardware Interrupts | Digi-Key Electronics", "seconds": 910},
+{"id": "hRsWi4HIENc", "title": "Introduction to RTOS Part 10 - Deadlock and Starvation | Digi-Key Electronics", "seconds": 738},
+{"id": "C2xKhxROmhA", "title": "Introduction to RTOS Part 11 - Priority Inversion | Digi-Key Electronics", "seconds": 755},
+{"id": "LPSHUcH5aQc", "title": "Introduction to RTOS Part 12 - Multicore Systems | Digi-Key Electronics", "seconds": 987}
+]}

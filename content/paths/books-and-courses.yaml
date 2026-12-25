@@ -12,11 +12,13 @@ stages:
     source: Kevin Lynch and Frank Park
     kind: book
     level: intermediate
+    cover: isbn:9781107156302
     note: The clearest full textbook on robot arms. The authors give away the book, the code and matching videos.
   - title: Introduction to Autonomous Robots
     url: https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots
     source: Nikolaus Correll and others
     kind: book
+    cover: isbn:9780262047555
     note: A gentle university textbook on sensors, motion, mapping and grasping. Free from the authors.
   - title: Introduction to Robotics and Perception
     url: https://www.roboticsbook.org/intro.html
@@ -31,6 +33,7 @@ stages:
     level: intermediate
     cost: paid
     tools: [Python, MATLAB]
+    cover: isbn:9783031064692
     note: Theory next to code that you can run. This is the Python edition, and there is a MATLAB one too.
   - title: 'Introduction to Robotics: Mechanics and Control'
     url: https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304
@@ -38,6 +41,7 @@ stages:
     kind: book
     level: intermediate
     cost: paid
+    cover: isbn:9780133489798
     note: The classic course text on robot arms.
   - title: 'Robotics: Modelling, Planning and Control'
     url: https://link.springer.com/book/10.1007/978-1-84628-642-1
@@ -45,6 +49,7 @@ stages:
     kind: book
     level: advanced
     cost: paid
+    cover: isbn:9781846286414
     note: A thorough reference for arms and mobile robots, once you have the basics.
   - title: Springer Handbook of Robotics
     url: https://link.springer.com/book/10.1007/978-3-319-32552-1
@@ -52,8 +57,9 @@ stages:
     kind: book
     level: advanced
     cost: paid
+    cover: isbn:9783319325507
     note: Not one to read through. Look up a topic here to find out what is known about it.
-- title: 'Books: programming, maths and electronics'
+- title: 'Books: programming and maths'
   summary: The tools you need before the robotics gets interesting. Yes, there's maths. No, you can't skip it. We tried.
   tutorials:
   - title: The Linux Command Line
@@ -61,18 +67,21 @@ stages:
     source: William Shotts
     kind: book
     tools: [Linux]
+    cover: isbn:9781593279523
     note: ROS lives in a terminal. This makes you comfortable in one.
   - title: Think Python
     url: https://allendowney.github.io/ThinkPython/
     source: Allen Downey
     kind: book
     tools: [Python]
+    cover: isbn:9781098155438
     note: Programming from zero, in small steps.
   - title: Automate the Boring Stuff with Python
     url: https://automatetheboringstuff.com/
     source: Al Sweigart
     kind: book
     tools: [Python]
+    cover: isbn:9781718503403
     note: Learn Python by making it do chores for you.
   - title: A Concise Introduction to Robot Programming with ROS 2
     url: https://github.com/fmrico/book_ros2
@@ -81,31 +90,67 @@ stages:
     level: intermediate
     cost: paid
     tools: [ROS 2, C++]
+    cover: isbn:9781032264653
     note: Short and practical. All the code is free here, the book itself is not.
   - title: Introduction to Applied Linear Algebra
     url: https://web.stanford.edu/~boyd/vmls/
     source: Stephen Boyd and Lieven Vandenberghe
     kind: book
+    cover: isbn:9781316518960
     note: Vectors, matrices and least squares, always with a use in mind.
   - title: Mathematics for Machine Learning
     url: https://mml-book.github.io/
     source: Deisenroth, Faisal and Ong
     kind: book
     level: intermediate
+    cover: isbn:9781108455145
     note: Linear algebra, calculus and probability in one place.
-  - title: Practical Electronics for Inventors
-    url: https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html
-    source: Paul Scherz and Simon Monk
-    kind: book
-    cost: paid
-    note: What to keep next to you when you build real hardware.
+- title: 'Books: electronics and microcontrollers'
+  summary: For the half of the robot that gets warm. Two are free, one is a legend, and all of them know what you did to that capacitor.
+  tutorials:
   - title: Arduino Workshop
     url: https://nostarch.com/arduino-workshop-2nd-edition
     source: John Boxall
     kind: book
     cost: paid
     tools: [Arduino]
+    cover: isbn:9781718500587
     note: Dozens of small projects, up to motors and simple robots.
+  - title: Practical Electronics for Inventors
+    url: https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html
+    source: Paul Scherz and Simon Monk
+    kind: book
+    cost: paid
+    cover: isbn:9781259587542
+    note: What to keep next to you when you build real hardware.
+  - title: 'Embedded Systems: Shape the World'
+    url: https://users.ece.utexas.edu/~valvano/Volume1/E-Book/
+    source: Jonathan Valvano and Ramesh Yerraballi
+    kind: book
+    note: A free web book with videos and labs, from the first LED to a game on your own console. Uses an ARM board from TI.
+  - title: Making Embedded Systems
+    url: https://www.oreilly.com/library/view/making-embedded-systems/9781098151539/
+    source: Elecia White
+    kind: book
+    level: intermediate
+    cost: paid
+    cover: isbn:9781098151546
+    note: How to design programs for small chips so that you can still read them next year.
+  - title: Mastering the FreeRTOS Real Time Kernel
+    url: https://github.com/FreeRTOS/FreeRTOS-Kernel-Book
+    source: Richard Barry and the FreeRTOS team
+    kind: book
+    level: intermediate
+    tools: [FreeRTOS]
+    note: The official book about FreeRTOS, free to download.
+  - title: The Art of Electronics
+    url: https://artofelectronics.net/
+    source: Paul Horowitz and Winfield Hill
+    kind: book
+    level: advanced
+    cost: paid
+    cover: isbn:9780521809269
+    note: The big golden one that engineers keep for life. Look things up in it, rather than reading it through.
 - title: 'Books: control and drones'
   summary: How to make your machine go where you want and stay there. It also works on nobody's sleep schedule.
   tutorials:
@@ -119,6 +164,7 @@ stages:
     source: Karl Åström and Richard Murray
     kind: book
     level: intermediate
+    cover: isbn:9780691193984
     note: The standard modern introduction to control, free from the authors.
   - title: 'Small Unmanned Aircraft: Theory and Practice'
     url: https://github.com/byu-magicc/mavsim_public
@@ -127,6 +173,7 @@ stages:
     level: advanced
     cost: paid
     tools: [Python, MATLAB]
+    cover: isbn:9780691149219
     note: Build a full autopilot for a fixed-wing drone. The project files and extra chapters are here, the book is sold separately.
   - title: Data-Driven Science and Engineering
     url: https://databookuw.com/
@@ -135,6 +182,7 @@ stages:
     level: advanced
     cost: paid
     tools: [Python, MATLAB]
+    cover: isbn:9781009098489
     note: Where control meets machine learning. Comes with videos and code.
 - title: 'Books: finding the way'
   summary: Localisation, mapping, SLAM and path planning. For when your robot gets lost, or you do.
@@ -152,6 +200,7 @@ stages:
     kind: book
     level: advanced
     cost: paid
+    cover: isbn:9780262201629
     note: The book on robots that are never quite sure where they are. Still the one everybody refers to.
   - title: Introduction to Autonomous Mobile Robots
     url: https://mitpress.mit.edu/9780262015356/introduction-to-autonomous-mobile-robots/
@@ -165,6 +214,7 @@ stages:
     source: Steven LaValle
     kind: book
     level: advanced
+    cover: isbn:9780521862059
     note: Path planning by the inventor of RRT. The whole book is free online.
   - title: Introduction to Visual SLAM
     url: https://github.com/gaoxiang12/slambook-en
@@ -172,6 +222,7 @@ stages:
     kind: book
     level: advanced
     tools: [C++]
+    cover: isbn:9789811649387
     note: Build a small visual SLAM system chapter by chapter, with code.
   - title: SLAM Handbook
     url: https://github.com/SLAM-Handbook-contributors/slam-handbook-public-release
@@ -184,6 +235,7 @@ stages:
     source: Timothy Barfoot
     kind: book
     level: advanced
+    cover: isbn:9781009299893
     note: The maths behind sensor fusion, done properly. Free PDF.
 - title: 'Books: seeing, learning and working together'
   summary: Computer vision, machine learning, and many robots at once. Teach them to look, to learn, and to share.
@@ -194,12 +246,14 @@ stages:
     kind: book
     level: intermediate
     cost: signup
+    cover: isbn:9783030343712
     note: Covers almost everything in vision. The author sends you the PDF for free.
   - title: Foundations of Computer Vision
     url: https://visionbook.mit.edu/
     source: Torralba, Isola and Freeman
     kind: book
     level: intermediate
+    cover: isbn:9780262048972
     note: A recent textbook that joins classic vision and deep learning. Free online.
   - title: Multiple View Geometry in Computer Vision
     url: https://www.robots.ox.ac.uk/~vgg/hzbook/
@@ -207,6 +261,7 @@ stages:
     kind: book
     level: advanced
     cost: paid
+    cover: isbn:9780521540513
     note: The reference for cameras and 3D. Sample chapters and code are free.
   - title: Dive into Deep Learning
     url: https://d2l.ai/
@@ -214,30 +269,35 @@ stages:
     kind: book
     level: intermediate
     tools: [Python]
+    cover: isbn:9781009389433
     note: Every idea comes with code you can run in the browser.
   - title: Deep Learning
     url: https://www.deeplearningbook.org/
     source: Goodfellow, Bengio and Courville
     kind: book
     level: advanced
+    cover: isbn:9780262035613
     note: The theory in full. Free to read online.
   - title: 'Reinforcement Learning: An Introduction'
     url: http://incompleteideas.net/book/the-book-2nd.html
     source: Richard Sutton and Andrew Barto
     kind: book
     level: intermediate
+    cover: isbn:9780262039246
     note: Start here for robots that learn by trial and error. Free from the authors.
   - title: Lectures on Network Systems
     url: https://fbullo.github.io/lns/
     source: Francesco Bullo
     kind: book
     level: advanced
+    cover: isbn:9781986425643
     note: The maths of agreement and formation in groups of robots. Free PDF.
   - title: Multiagent Systems
     url: https://www.masfoundations.org/
     source: Yoav Shoham and Kevin Leyton-Brown
     kind: book
     level: advanced
+    cover: isbn:9780521899437
     note: How independent agents compete, bargain and cooperate. Free PDF.
 - title: Courses from the IITs and IISc
   summary: Full lecture courses on NPTEL, free to watch. Many can also be taken for a certificate when they run. You can pause these professors, which is a wonderful feeling.
@@ -303,6 +363,14 @@ stages:
     kind: course
     level: advanced
     note: Balaraman Ravindran's well-known course. Follows the book by Sutton and Barto.
+  - title: Introduction to Embedded System Design
+    url: https://www.youtube.com/playlist?list=PLp6ek2hDcoNAxTQ7uyp68N_RpuULV-zrX
+    source: IIT Delhi (NPTEL)
+    kind: playlist
+    level: intermediate
+    length: 41 videos, 24 h 55 min
+    cover: 0fSqoVwBj60
+    note: A complete course on building with microcontrollers, from choosing parts to finished boards.
 - title: University courses from around the world
   summary: Real courses with lectures or notes that you can follow for free, from bed, in any time zone.
   tutorials:

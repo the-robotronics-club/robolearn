@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useHelped, useLibrary, useProgress, videosOf, type Library, type Path, type Tutorial } from "../api";
+import { Scene } from "../Servo";
 import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, KINDS, Load, cap, plural, useTitle } from "../ui";
@@ -83,10 +84,11 @@ function Search({ library }: { library: Library }) {
         <label className="check"><input type="checkbox" checked={!!get("top")} onChange={(e) => set("top", e.target.checked ? "1" : "")} />Most helpful first</label>
       </div>
       <p className="muted" role="status">
-        {found.length ? plural(found.length, "result") : "Nothing matches. Even our robots are shrugging."}
+        {plural(found.length, "result")}
         {params.size > 0 && <> <button className="link" onClick={() => setParams({}, { replace: true })}>Clear filters</button></>}
       </p>
       <ErrorText error={progress.error} />
+      {!found.length && <Scene mood="shrug"><p>Nothing matches. Even Servo is shrugging, and that takes some doing without shoulders. Try fewer filters or another word.</p></Scene>}
       <ul className="tutorials">
         {found.slice(0, shown).map(({ t, paths }) => (
           <TutorialRow

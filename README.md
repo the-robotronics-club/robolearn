@@ -43,7 +43,7 @@ stages:
     length: 10 min
     cost: free              # free, signup, trial (first unit free) or paid
     tools: [Webots]
-    cover: abcdefghijk      # YouTube video whose picture to show
+    cover: abcdefghijk      # YouTube video whose picture to show, or isbn:9781107156302 for a book
     note: Why it is worth doing, in one sentence.
   project:                  # optional, one per stage
     slug: square            # ticks are stored under this, so do not change it later
@@ -55,6 +55,8 @@ stages:
     tools: [Webots, Python]
     helps: [https://www.youtube.com/watch?v=...]   # tutorials listed in any path
 ```
+
+Every path has its own colour and picture in `frontend/src/art.tsx`. A new path shows the mascot until somebody draws one for it.
 
 Write to one person, as you would to a friend. Summaries and project briefs may joke. Goals, tips and anything about safety say exactly what to do.
 

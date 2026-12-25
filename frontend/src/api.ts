@@ -131,6 +131,10 @@ export const projectKey = (path: Path, project: Project) => `project:${path.slug
 export const tutorialsOf = (path: Path) => path.stages.flatMap((s) => s.tutorials);
 export const projectsOf = (path: Path) => path.stages.flatMap((s) => (s.project ? [s.project] : []));
 
+/** Things worth a celebration: "tick" when something is ticked, "hello" when someone signs in. */
+export const events = new EventTarget();
+export interface Tick { library: Library; before: Set<string>; after: Set<string> }
+
 type Change = { done: string[]; undone: string[] };
 
 /** What a tick means for the rest: finishing the last video finishes its playlist, and the other way round. */
@@ -186,7 +190,11 @@ export function useProgress() {
   });
   const list = query.data ?? [];
   const toggle = (key: string, on: boolean) => {
-    if (library) send.mutate(changeFor(library, new Set(client.getQueryData<string[]>(queryKey)), key, on));
+    if (!library) return;
+    const now = client.getQueryData<string[]>(queryKey) ?? [];
+    const change = changeFor(library, new Set(now), key, on);
+    send.mutate(change);
+    if (on) events.dispatchEvent(new CustomEvent<Tick>("tick", { detail: { library, before: new Set(now), after: new Set(apply(now, change)) } }));
   };
   return { list, done: new Set(list), toggle, error: send.error, ready: query.isSuccess, signedIn: !!user };
 }

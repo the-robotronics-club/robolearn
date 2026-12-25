@@ -1,0 +1,23 @@
+{"videos": [
+{"id": "rLtWj2y9niM", "title": "STM32 Beginner Tutorial: Create Your First Project & Blink an LED (CubeMX + CubeIDE)", "seconds": 872},
+{"id": "wgoxaknslw8", "title": "How to Debug STM32 in STM32CubeIDE (Beginner Guide)", "seconds": 762},
+{"id": "sPzQ5CniWtw", "title": "STM32CubeIDE Advanced Debugging: SWV printf, Live Watch & Trace Explained", "seconds": 644},
+{"id": "KdXSRyPCYuM", "title": "STM32 UART Tutorial (Part 1): Configure UART Parameters and Transmit Data", "seconds": 867},
+{"id": "JaMwNT0m3Sw", "title": "STM32 UART Part 2: Non-Blocking Transmit with Interrupt and DMA", "seconds": 773},
+{"id": "U-NmsOgNB8c", "title": "STM32 UART Tutorial (Part 3):  How to Receive Data in Blocking & Interrupt Mode", "seconds": 757},
+{"id": "wo3aDoQfygw", "title": "STM32 Communication using Bluetooth Modules || HC-05", "seconds": 981},
+{"id": "MDnWdi4BCAo", "title": "STM32 ADC Tutorial (Part1): Single Channel Polling Mode Explained", "seconds": 835},
+{"id": "zf6L7oUoqm8", "title": "STM32 ADC Tutorial (Part 2): Single Channel in Interrupt & DMA Modes", "seconds": 910},
+{"id": "coGERYQkYag", "title": "STM32 ADC Tutorial (Part 3): How to Read Multiple Channels using DMA Normal Mode", "seconds": 773},
+{"id": "rfRJGfK2t-A", "title": "Interface LCD1602 with STM32 via I2C | CubeMX + HAL Guide | Print Strings Numbers Floats", "seconds": 742},
+{"id": "LBD7noDBnlc", "title": "How to Display DS3231 Time on I²C LCD with STM32 | Step-by-Step", "seconds": 1097},
+{"id": "2Fbkpzisjts", "title": "Interface BMP180 Pressure Sensor with STM32 || Temperature || Altitude || CubeIDE", "seconds": 946},
+{"id": "jDhkfe2YG_o", "title": "Interfacing BME280 Sensor with STM32 via I²C – Measure Temperature, Pressure & Humidity", "seconds": 1066},
+{"id": "93xUUvEUbQI", "title": "ST7735 1.8\" TFT Display and STM32 || HAL", "seconds": 518},
+{"id": "RgQt4quLh4Q", "title": "Interface SD Card with STM32 using SPI (DMA) | Cube-IDE | File Handling via UART", "seconds": 1515},
+{"id": "OwlfFp8fPN0", "title": "STM32 Timers (PART 1): How to Generate PWM Output with/without DMA", "seconds": 756},
+{"id": "-3VKkTSAytM", "title": "Control WS2812 (NeoPixel) with STM32 Using PWM & DMA | Full Tutorial", "seconds": 1758},
+{"id": "Ex18QDWYa8Q", "title": "Interface Buzzer with STM32 || Play a Melody", "seconds": 742},
+{"id": "ti_1ZwRolU4", "title": "STM32 Distance Measurement: Read the HC-SR04 with Input Capture, Step by Step", "seconds": 680},
+{"id": "SqC0IhLKJ9o", "title": "STM32 Microsecond Delay Tutorial – Precision Timing with Timers (HAL + CubeMX Guide)", "seconds": 461}
+]}

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { api, claimLocalProgress, useAction, type User } from "../api";
-import { ErrorText, useTitle } from "../ui";
+import { api, claimLocalProgress, events, useAction, type User } from "../api";
+import { Servo } from "../Servo";
+import { ErrorText, first, useTitle } from "../ui";
 
 export default function Account({ mode }: { mode: "login" | "register" }) {
   const register = mode === "register";
@@ -10,19 +11,26 @@ export default function Account({ mode }: { mode: "login" | "register" }) {
   // Where they were, when a button there sent them here.
   const state: { back?: string; why?: string } = useLocation().state ?? {};
   const [form, setForm] = useState({ username: "", password: "", display_name: "" });
+  const [away, lookAway] = useState(false);
   const send = useAction(
     async () => {
       const { username, password, display_name } = form;
-      await api<User>(`/auth/${mode}`, { json: register ? { username, password, display_name } : { username, password } });
+      const user = await api<User>(`/auth/${mode}`, { json: register ? { username, password, display_name } : { username, password } });
       await claimLocalProgress();
+      return user;
     },
-    () => navigate(state.back ?? "/"),
+    (user) => {
+      navigate(state.back ?? "/");
+      events.dispatchEvent(new CustomEvent("hello", { detail: { name: first(user), fresh: register } }));
+    },
   );
   const field = (name: keyof typeof form) => ({
     value: form[name], onChange: (e: { target: { value: string } }) => setForm({ ...form, [name]: e.target.value }),
   });
   return (
-    <form className="narrow panel" onSubmit={(e: FormEvent) => { e.preventDefault(); send.mutate(undefined); }}>
+    <form className="narrow panel hosted" onSubmit={(e: FormEvent) => { e.preventDefault(); send.mutate(undefined); }}
+      onFocus={(e) => lookAway((e.target as Element).getAttribute("type") === "password")} onBlur={() => lookAway(false)}>
+      <Servo mood={away ? "away" : "idle"} size={104} />
       <h1>{register ? "Create account" : "Sign in"}</h1>
       <p>{state.why ?? "An account remembers your progress on every device, so you don’t have to. You can use the site without one too. We won’t sulk."}</p>
       <label className="field">
