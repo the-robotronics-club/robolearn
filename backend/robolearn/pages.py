@@ -12,7 +12,7 @@ from . import catalog
 from .config import settings
 
 PICTURE = "/preview.png"
-_TITLES = {"tutorials": "All tutorials", "gallery": "Project gallery"}
+_TITLES = {"tutorials": "All tutorials", "gallery": "Project gallery", "challenges": "Challenges"}
 
 
 def _about(path: str) -> tuple[str, str]:
@@ -23,6 +23,14 @@ def _about(path: str) -> tuple[str, str]:
         except catalog.CatalogError:
             found = None
         return (found.title, found.summary) if found else ("", "")
+    if path.startswith("challenges/"):
+        try:
+            solve = catalog.challenges().get(path.removeprefix("challenges/").rstrip("/"))
+        except catalog.CatalogError:
+            solve = None
+        return (solve[0].title, solve[0].brief) if solve else ("", "")
+    if path == "challenges":
+        return _TITLES[path], "Small robot problems that check themselves. Write a few lines of Python and watch what the robot makes of them."
     if path == "gallery":
         return _TITLES[path], "Robots, drones and code that members of The Robotronics Club, IIT Mandi have built, against all odds."
     return _TITLES.get(path, ""), ""

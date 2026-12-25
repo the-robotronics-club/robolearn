@@ -226,6 +226,7 @@ stages:
     helps:
     - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+  challenge: stay-on-the-line
 - title: Build a real robot
   summary: Start small with an Arduino, or follow a series all the way to a ROS 2 robot. Either way, you'll soon own more jumper wires than socks.
   tutorials:

@@ -76,6 +76,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLzMcBGfZo4-lUA8uGjeXhBUUzPYc6vZRn
     - https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
     - https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/basic_computer_vision
+  challenge: find-the-orange-ball
 - title: Cameras and geometry
   summary: Going from pixels to metres, so that your robot can tell a small thing nearby from a big thing far away.
   tutorials:

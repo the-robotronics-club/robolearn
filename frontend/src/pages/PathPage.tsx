@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { favourite, itemsOf, projectKey, useBuilds, useHelped, useLibrary, useProgress, useQuestions, type Build, type Item, type Library, type Path, type Progress, type Project, type Question } from "../api";
+import { challengeKey, favourite, itemsOf, projectKey, useBuilds, useHelped, useLibrary, useProgress, useQuestions, type Build, type Item, type Library, type Path, type Progress, type Project, type Question } from "../api";
 import { PathArt, tint } from "../art";
 import { Stop, stagesOf } from "../Journey";
 import { Questions } from "../Questions";
@@ -8,6 +8,7 @@ import { Scene } from "../Servo";
 import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, Load, PathMeter, plural, useTitle } from "../ui";
+import { ChallengeCard } from "./Challenges";
 import { BuildCover } from "./Gallery";
 
 export default function PathPage() {
@@ -96,6 +97,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
             </ul>
             {s.project && <ProjectCard id={`${i + 1}-project`} project={s.project} tick={projectKey(path, s.project)} progress={progress} places={places}
               questions={questions?.[projectKey(path, s.project)] ?? []} builds={builds.filter((b) => b.project === projectKey(path, s.project!))} />}
+            {library.challenges.filter((c) => c.slug === s.challenge).map((c) => <ChallengeCard key={c.slug} challenge={c} solved={done.has(challengeKey(c))} />)}
           </section>
         ))}
         <SuggestTutorial path={path} />

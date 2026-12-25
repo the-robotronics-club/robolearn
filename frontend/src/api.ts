@@ -8,14 +8,17 @@ export interface Tutorial {
   cover: string; note: string;
 }
 export interface Project { slug: string; title: string; brief: string; goals: string[]; tip: string; tools: string[]; helps: string[] }
-export interface Stage { title: string; summary: string; tutorials: Tutorial[]; project: Project | null }
+/** challenge is the slug of one, or empty. */
+export interface Stage { title: string; summary: string; tutorials: Tutorial[]; project: Project | null; challenge: string }
+/** A robot problem that checks itself, in the browser. Its code comes from useChallenge. */
+export interface Challenge { slug: string; title: string; level: Level; brief: string; task: string; goals: string[]; hints: string[]; helps: string[] }
 /** A shelf is a list to choose from, such as books, instead of a path to follow. */
 export interface Path { slug: string; title: string; summary: string; position: number; shelf: boolean; stages: Stage[] }
 /** One video of a playlist. embed is false when its owner only lets it play on YouTube. */
 export interface Video { id: string; title: string; seconds: number; embed: boolean }
-export interface Library { site_name: string; paths: Path[]; playlists: Record<string, Video[]> }
+export interface Library { site_name: string; paths: Path[]; playlists: Record<string, Video[]>; challenges: Challenge[] }
 export interface User { username: string; display_name: string; role: "student" | "instructor" | "admin" }
-export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }> }
+export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }>; solved: number }
 
 /** How many people each tutorial helped, and which ones helped you. */
 interface Helped { counts: Record<string, number>; mine: string[] }
@@ -83,6 +86,7 @@ export const useQuestions = (path: string) => useQuery<Record<string, Question[]
 export const useMyQuestions = (enabled: boolean) => useQuery<{ id: number; project: string; body: string; at: string; answers: number }[], ApiError>({ queryKey: ["my-questions"], queryFn: () => api("/questions/mine"), enabled });
 export const useUnanswered = (enabled = true) => useQuery<{ id: number; project: string; body: string; at: string; by: string }[], ApiError>({ queryKey: ["unanswered"], queryFn: () => api("/manage/questions"), enabled });
 export const useUpkeep = () => useQuery<Upkeep, ApiError>({ queryKey: ["upkeep"], queryFn: () => api("/manage/upkeep") });
+export const useChallenge = (slug: string) => useQuery<{ starter: string; check: string }, ApiError>({ queryKey: ["challenge", slug], queryFn: () => api(`/challenges/${slug}`) });
 export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
 
 /** A write that refreshes everything on screen afterwards. */
@@ -128,8 +132,17 @@ export const youtubeId = (t: Tutorial) => new URL(t.url).searchParams.get(t.kind
 export const videoUrl = (v: Video) => `https://www.youtube.com/watch?v=${v.id}`;
 export const videosOf = (library: Library, t: Tutorial) => (t.kind === "playlist" && library.playlists[youtubeId(t)]) || [];
 export const projectKey = (path: Path, project: Project) => `project:${path.slug}/${project.slug}`;
+export const challengeKey = (challenge: Challenge) => `challenge:${challenge.slug}`;
 export const tutorialsOf = (path: Path) => path.stages.flatMap((s) => s.tutorials);
 export const projectsOf = (path: Path) => path.stages.flatMap((s) => (s.project ? [s.project] : []));
+
+const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
+/** Every challenge with the stage it belongs to: the easy ones first, then in the order of the paths. */
+export function challengesOf(library: Library): { challenge: Challenge; path?: Path; stage: number }[] {
+  const placed = library.paths.flatMap((path) => path.stages.flatMap((s, stage) => library.challenges.filter((c) => c.slug === s.challenge).map((challenge) => ({ challenge, path, stage }))));
+  const all = [...placed, ...library.challenges.filter((c) => !placed.some((x) => x.challenge === c)).map((challenge) => ({ challenge, stage: 0 }))];
+  return all.sort((a, b) => LEVELS.indexOf(a.challenge.level) - LEVELS.indexOf(b.challenge.level));
+}
 
 /** Things worth a celebration: "tick" when something is ticked, "hello" when someone signs in. */
 export const events = new EventTarget();

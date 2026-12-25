@@ -359,3 +359,4 @@ stages:
     - https://www.redblobgames.com/pathfinding/a-star/introduction.html
     - https://www.youtube.com/watch?v=-L-WgKMFuhE
     - https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/global_navigation
+  challenge: shortest-way-out

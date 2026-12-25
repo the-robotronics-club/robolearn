@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { itemsOf, nextUp, tutorialsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
+import { challengeKey, challengesOf, itemsOf, nextUp, tutorialsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
 import { PathArt } from "../art";
 import { Servo } from "../Servo";
 import { Player } from "../Tutorial";
-import { Cover, Load, PathMeter, first as firstName } from "../ui";
+import { Cover, Load, PathMeter, first as firstName, plural } from "../ui";
 
 export default function Home() {
   return <Load query={useLibrary()}>{(library) => <Paths library={library} />}</Load>;
@@ -57,6 +57,13 @@ function Paths({ library }: { library: Library }) {
           </li>
         ))}
       </ul>
+      {library.challenges.length > 0 && (
+        <section className="shelf">
+          <h2><Link to="/challenges">Challenges</Link></h2>
+          <p>{plural(library.challenges.length, "small robot")} with {library.challenges.length === 1 ? "a small problem" : "small problems"}. Write a few lines of Python, watch what the robot makes of them, and the site tells you whether it worked.</p>
+          <ul>{challengesOf(library).map(({ challenge: c }) => <li key={c.slug}><Link to={`/challenges/${c.slug}`}>{c.title}</Link>{done.has(challengeKey(c)) && <span className="solved">Solved</span>}</li>)}</ul>
+        </section>
+      )}
       {shelves.map((p) => (
         <section key={p.slug} className="shelf">
           <h2>{p.title}</h2>

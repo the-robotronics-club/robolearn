@@ -1,0 +1,33 @@
+slug: shortest-way-out
+title: The shortest way out
+level: intermediate
+brief: Your robot is in a maze and would like to leave. It can walk into walls until it finds the door, which is how most of us learned the campus. Or you find it the shortest way before it takes a single step.
+task: 'Write `find_path(grid, start, goal)`. `grid` is a list of strings, one per row, where `#` is a wall and `.` is free. `start` and `goal` are cells such as `(row, column)`. Give back the list of cells to visit, from start to goal, both included. The robot moves up, down, left or right, one cell at a time. When there is no way, give back `None`.'
+goals:
+- The robot gets to the goal without touching a wall
+- No shorter way exists
+- When the goal is walled in, you give back None
+- On a map of 150 by 150 cells you answer within 3 seconds
+hints:
+- Start with all cells that are one step away, then all that are two steps away, and so on. The first time you reach the goal, you have taken the shortest way. That is called breadth-first search.
+- For each cell, remember from which cell you came. At the goal, walk back along these notes and turn the list round.
+- Taking the first thing off a long list is slow. deque from collections does it at once, with popleft(). Looking something up in a dictionary or a set is fast too, but not in a list.
+helps:
+- https://www.redblobgames.com/pathfinding/a-star/introduction.html
+- https://qiao.github.io/PathFinding.js/visual/
+- https://www.youtube.com/watch?v=-L-WgKMFuhE
+starter: |
+  from collections import deque
+
+
+  def find_path(grid, start, goal):
+      # Walks right, then down, and hopes that nobody built a wall there.
+      row, column = start
+      path = [start]
+      while column != goal[1]:
+          column += 1 if goal[1] > column else -1
+          path.append((row, column))
+      while row != goal[0]:
+          row += 1 if goal[0] > row else -1
+          path.append((row, column))
+      return path

@@ -211,6 +211,7 @@ stages:
     helps:
     - https://www.youtube.com/playlist?list=PLWNDWPAClRVpxISt_YX0j8ZugefcFLk4D
     - https://www.youtube.com/watch?v=HJ-C4Incgpw
+  challenge: one-in-ten-lies
 - title: Make things move
   summary: 'Motors: loud, hungry, and the reason you started this. Never run one straight from a pin of your board. The pin can''t feed it, and the board will let you know by dying.'
   tutorials:

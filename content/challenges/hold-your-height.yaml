@@ -1,0 +1,22 @@
+slug: hold-your-height
+title: Hold your height
+level: intermediate
+brief: This drone knows two things, up and down, and at the moment it mixes them up. Teach it to climb to 10 metres and stay there. Then somebody hangs a mango under it and doesn't tell you. Somebody always does.
+task: 'Write `thrust(height, speed, target, memory)`. It is called 50 times a second with the height in metres and the speed upwards in metres per second. Give back the push of the motors in newtons, from 0 to 20. The empty drone weighs 1 kg, so 9.81 N just holds it up. `memory` is a dictionary that keeps what you put in it for the next call.'
+goals:
+- After 8 seconds it is within 10 cm of the target, and it stays there
+- It never goes above 11 metres, with or without the mango
+- With a mango of 250 g that nobody told you about, it is within 10 cm after 12 seconds
+hints:
+- 'It swings up and down because nothing slows it down on the way. Use the speed: push a little less the faster it climbs.'
+- With the mango on board it hangs too low, always by the same amount. That is what the I in PID is for. Add up the error in memory, a little at every call.
+- 'If the sum grows during the climb, the drone shoots past the target. Only add to it when you are close, for example when the error is less than 1 metre.'
+helps:
+- https://www.youtube.com/watch?v=whSw42XddsU
+- https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+- https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
+starter: |
+  def thrust(height, speed, target, memory):
+      # The P of PID: the further away, the harder it pushes.
+      error = target - height
+      return 9.81 + 2 * error

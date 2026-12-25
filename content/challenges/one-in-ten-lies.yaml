@@ -1,0 +1,23 @@
+slug: one-in-ten-lies
+title: One reading in ten is a lie
+level: beginner
+brief: Your ultrasonic sensor is honest, most of the time. Then it hears an echo from the ceiling fan and swears that the wall is four metres away. Clean up its story, and don't be so careful that you miss the person who really does step in front of it.
+task: 'Write `clean(reading, memory)`. It is called 20 times a second with a distance in centimetres, or with `None` when no echo came back. Give back what you believe the distance is. `memory` is a dictionary that is yours to fill, and it is still there at the next call. There are never more than two lies in any five readings.'
+goals:
+- While nothing moves, your answer is never more than 5 cm off
+- When something steps in front, you believe it within half a second
+- When no echo comes back, you keep your last good answer
+hints:
+- An average doesn't help here. One lie of 400 among five readings still pulls it up by 60 cm.
+- Keep the last five readings in memory, sort a copy of them, and look at the one in the middle.
+- Don't put None on the list. If it is None, answer from the list as it is.
+helps:
+- https://www.youtube.com/playlist?list=PLWNDWPAClRVpxISt_YX0j8ZugefcFLk4D
+- https://www.youtube.com/watch?v=HJ-C4Incgpw
+starter: |
+  def clean(reading, memory):
+      # Believes everything. Please teach it some doubt.
+      if reading is None:
+          return 0
+      memory["last"] = reading
+      return reading

@@ -1,0 +1,22 @@
+slug: stay-on-the-line
+title: Stay on the line
+level: intermediate
+brief: Black tape, five sensors, two wheels. Every robotics club on Earth has this contest, and in every one of them a robot has left the track to inspect the audience. Get yours round without sightseeing.
+task: 'Write `steer(sensors, memory)`. It is called 50 times a second. `sensors` has five numbers, from the far left to the far right. Each goes from 0, no tape, to 1, right above the tape. Give back the speed of the left wheel and of the right wheel in metres per second, from -0.5 to 0.5. `memory` is a dictionary that is still there at the next call.'
+goals:
+- It drives one full lap without losing the line
+- It also manages the lap in the other direction
+- Each lap takes less than 30 seconds
+hints:
+- 'Turn the five sensors into one number that says where the line is: give them the weights -2, -1, 0, 1 and 2, and divide by their sum.'
+- When the line is on the right, the left wheel has to turn faster. Start with a gentle factor and make it stronger until it swings.
+- In a sharp bend all five sensors may see nothing. Remember on which side the line was last, and keep turning that way.
+helps:
+- https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/follow_line/
+- https://www.youtube.com/watch?v=XG4cODYVbJk
+starter: |
+  def steer(sensors, memory):
+      # Straight ahead, with great confidence.
+      left = 0.2
+      right = 0.2
+      return left, right

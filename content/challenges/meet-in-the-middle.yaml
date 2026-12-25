@@ -1,0 +1,24 @@
+slug: meet-in-the-middle
+title: Meet in the middle
+level: advanced
+brief: Eight robots want to meet, and nobody is in charge. There is no map, no group chat, and each of them only sees the friends that are close by. It works for birds. It almost works for people choosing a restaurant. Write the one rule that all eight of them follow.
+task: 'Write `move(me, others)`. Each robot calls it ten times a second. `me` is its own place as `(x, y)`, and `others` is a list with the places of all robots within 4 metres of it. Give back the speed in x and in y, in metres per second. Anything faster than 1 m/s is slowed down to 1.'
+goals:
+- After 25 seconds, all eight are within 1.5 metres of their middle
+- Two robots are never closer than 40 cm to each other
+- It also works from a long queue, where each one sees only its neighbours
+hints:
+- Everyone moves towards the average of the places that they can see. That alone brings them together, and then on top of each other.
+- 'Add a second rule: from every robot that is closer than about 80 cm, move away. The closer it is, the harder.'
+- They bump into each other when the pull is stronger than the push. Make the push grow quickly at short distances, for example with 1 / distance.
+helps:
+- https://www.youtube.com/watch?v=stzQNjtDg0g
+- https://www.youtube.com/watch?v=bqtqltqcQhw
+- https://www.youtube.com/watch?v=mhjuuHl6qHM
+starter: |
+  def move(me, others):
+      # Everyone runs to the first friend they see. What could go wrong?
+      if not others:
+          return 0, 0
+      friend = others[0]
+      return friend[0] - me[0], friend[1] - me[1]

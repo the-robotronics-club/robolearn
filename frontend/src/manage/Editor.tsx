@@ -7,9 +7,9 @@ export default function Editor() {
   const { slug } = useParams();
   return (
     <Load query={useLibrary()}>
-      {({ paths }) => {
+      {({ paths, challenges }) => {
         const path = slug ? paths.find((p) => p.slug === slug) : { slug: "", title: "", summary: "", position: paths.filter((p) => !p.shelf).length, shelf: false, stages: [] };
-        return path ? <Form key={slug ?? "new"} start={path} isNew={!slug} /> : <p>There is no such path. <Link to="/manage">See all paths</Link></p>;
+        return path ? <Form key={slug ?? "new"} start={path} isNew={!slug} challenges={Object.fromEntries([["", "None"], ...challenges.map((c) => [c.slug, c.title])])} /> : <p>There is no such path. <Link to="/manage">See all paths</Link></p>;
       }}
     </Load>
   );
@@ -25,7 +25,7 @@ const fromLink = async (url: string): Promise<Tutorial> =>
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
 const swap = <T,>(list: T[], i: number, j: number) => list.map((x, k) => (k === i ? list[j] : k === j ? list[i] : x));
 
-function Form({ start, isNew }: { start: Path; isNew: boolean }) {
+function Form({ start, isNew, challenges }: { start: Path; isNew: boolean; challenges: Record<string, string> }) {
   const navigate = useNavigate();
   // Suggestions sends people here with a link to add, or with one to look at.
   const state: { saved?: boolean; find?: string; add?: { url: string; stage: number } } = useLocation().state ?? {};
@@ -78,9 +78,10 @@ function Form({ start, isNew }: { start: Path; isNew: boolean }) {
           ))}
           <AddTutorial add={(t) => setStage(i, { tutorials: [...s.tutorials, t] })} taken={s.tutorials.map((t) => t.url)} />
           <ProjectFields project={s.project} set={(project) => setStage(i, { project })} stage={s} />
+          {!path.shelf && <Choice label="Challenge" value={s.challenge} set={(challenge) => setStage(i, { challenge })} options={challenges} />}
         </fieldset>
       ))}
-      <button type="button" onClick={() => patch({ stages: [...path.stages, { title: "", summary: "", tutorials: [], project: null }] })}>Add stage</button>
+      <button type="button" onClick={() => patch({ stages: [...path.stages, { title: "", summary: "", tutorials: [], project: null, challenge: "" }] })}>Add stage</button>
       <div className="save-bar">
         <ErrorText error={save.error ?? remove.error} />
         {justSaved && !touched && !save.error && <Notice>Saved. <Link to={`/paths/${path.slug}`}>See it on the site</Link></Notice>}

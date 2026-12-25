@@ -6,7 +6,7 @@
 
 An open-source learning platform for robotics: structured learning paths through the best tutorials on the web, with progress tracking, across aerial, mobile, manipulation, perception, and autonomous robotics.
 
-It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video. A separate page lists books and full courses.
+It does not host lessons of its own. Each path puts existing videos, playlists, courses and exercises in a sensible order and links to them. YouTube videos play on the page. Every stage ends with a small project to build. Learners tick off what they finish, with or without an account; in a playlist, they tick each video. A separate page lists books and full courses. Ten small robot problems check themselves: you write a few lines of Python and watch what the robot does with them.
 
 ## Run it
 
@@ -68,6 +68,43 @@ While the site runs, it opens every link once a week. Links that are gone, and v
 
 Run `make playlists` after adding a playlist by hand, and now and then to pick up new videos. It reads the list of videos from YouTube, up to the first 100, into `content/playlists/`. The Manage page does this by itself for a new playlist. Until it is done, a playlist is a single tick.
 
+## Challenges
+
+A challenge is a small robot problem that is checked automatically. Learners write a function in Python, a drawing shows what the robot does with it, and each goal is marked as reached or not, with the measured result. There are no rankings.
+
+The code runs in the learner's own browser and never on your server. Python comes from [Pyodide](https://pyodide.org) on cdn.jsdelivr.net: about 6 MB on the first visit, after which the browser keeps it. It runs in a sealed frame that cannot reach the site, the account or the rest of the internet, and it is stopped after 10 seconds. Because the check runs in the browser too, a determined person can fake a solved challenge, just as anyone can tick a tutorial they never opened.
+
+Each challenge is two files in `content/challenges/`, and a stage shows it with a line `challenge: its-slug`. Instructors can also pick it for a stage under Manage.
+
+`hold-your-height.yaml` has the text and the code that learners start with:
+
+```yaml
+slug: hold-your-height      # same as the file name; solved ones are stored under this, so do not change it later
+title: Hold your height
+level: intermediate
+brief: The story, in two or three sentences. It may joke.
+task: Exactly what to write. Put code between `backticks`.
+goals:                      # checked in this order, six at most
+- After 8 seconds it is within 10 cm of the target, and it stays there
+hints: [From a nudge, to nearly the answer]
+helps: [https://www.youtube.com/watch?v=...]   # tutorials listed in any path
+starter: |
+  def thrust(height, speed, target, memory):
+      return 0
+```
+
+`hold-your-height.py` has a function `judge(code, lab)`. It calls the learner's function, simulates the robot, draws it and judges the goals:
+
+```python
+def judge(code, lab):
+    film = lab.round("The drone alone", (0, -1, 20, 13), 25)        # name, the visible area, pictures per second
+    push = code.number("thrust", 0.0, 0.0, 10.0, {})                # a friendly message if it is no number
+    film.frame(["drone", 1, 0, 0])                                  # one picture
+    lab.goal(0, push > 9.81, f"It pushed with {push:.1f} N.")       # which goal, reached or not, what was measured
+```
+
+The shapes that can be drawn are in `frontend/src/lab/Replay.tsx`, and `frontend/src/lab/harness.py` has everything that `code` and `lab` can do. Add a solution as `backend/tests/solutions/<slug>.py`: `make test` checks that it reaches every goal and that the starter does not.
+
 ## What helped people
 
 Signed-in learners can press “Helped me” beside a tutorial. Everyone sees how many people it helped. In each stage, the one that helped the most people is marked once at least three have pressed the button, and All tutorials can be sorted by it.
@@ -114,6 +151,7 @@ The address works for as long as both commands run and the computer is awake and
 
 ```
 content/paths/      the paths, one file each
+content/challenges/ robot problems: the text and the check of each
 content/playlists/  the videos in each YouTube playlist, fetched by make playlists
 backend/            FastAPI app: accounts, progress, editing paths
 frontend/           React site

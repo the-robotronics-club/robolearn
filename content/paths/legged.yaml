@@ -78,6 +78,7 @@ stages:
     - https://underactuated.csail.mit.edu/
     - https://www.youtube.com/watch?v=axK-YVEGReo
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+  challenge: one-step-to-safety
 - title: Take the first steps in simulation
   summary: Get a legged robot moving with ordinary code before you train one. Walk before you run, and stand before you walk.
   tutorials:

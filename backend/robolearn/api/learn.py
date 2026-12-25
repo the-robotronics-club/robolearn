@@ -17,13 +17,23 @@ router = APIRouter(tags=["learn"])
 
 @router.get("/library")
 def library():
-    """Every path with its tutorials. Small enough to send whole, so searching happens in the browser."""
+    """Every path with its tutorials, and the challenges. Small enough to send whole, so searching happens in the browser."""
     paths, saved = catalog.paths(), catalog.playlists()
     listed = {catalog.playlist_id(url) for p in paths for url in catalog.urls(p)}
     return {
         "site_name": settings.site_name, "paths": paths,
         "playlists": {key: videos for key, videos in saved.items() if key in listed},
+        "challenges": [found.model_dump(exclude={"starter"}) for found, _ in catalog.challenges().values()],
     }
+
+
+@router.get("/challenges/{slug}")
+def challenge(slug: str):
+    """The code to start from and the check. Both run in the learner's browser, never here."""
+    if slug not in catalog.challenges():
+        raise HTTPException(404, "There is no such challenge")
+    found, check = catalog.challenges()[slug]
+    return {"starter": found.starter, "check": check}
 
 
 def _done(db: DB, user_id: int) -> list[str]:

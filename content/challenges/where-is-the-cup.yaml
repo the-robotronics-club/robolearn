@@ -1,0 +1,25 @@
+slug: where-is-the-cup
+title: Where is the cup?
+level: beginner
+brief: '“Cup! Two metres ahead of me, one metre to my left!” Very helpful, robot. It would be even more helpful if you knew which way the robot is facing. Turn what the robot sees into a place on the map, before the tea gets cold.'
+task: 'Write `to_map(robot_x, robot_y, heading, ahead, left)`. The first three say where the robot is and which way it faces, in metres and radians. A heading of 0 looks along the x axis, and it grows as the robot turns left. The last two say where the robot sees the cup. Give back the x and y of the cup on the map.'
+goals:
+- When the robot looks along the x axis, you find the cup
+- You still find it after the robot has turned
+- You are right in 200 random places, to the millimetre
+hints:
+- Draw it. Put the robot at the origin, turn it by 90 degrees, and look where “ahead” and “left” point now.
+- One step ahead moves you by cos(heading) in x and sin(heading) in y.
+- One step to the left moves you by -sin(heading) in x and cos(heading) in y. Add up both, and then the robot's own place.
+helps:
+- https://www.youtube.com/playlist?list=PLunhqkrRNRhYWGkHI2pug3iITsfEwK2Qa
+- https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+starter: |
+  from math import sin, cos
+
+
+  def to_map(robot_x, robot_y, heading, ahead, left):
+      # This only works while the robot looks along the x axis.
+      x = robot_x + ahead
+      y = robot_y + left
+      return x, y

@@ -1,4 +1,5 @@
-"""Reads and writes content/: one YAML file per learning path, one JSON file per YouTube playlist.
+"""Reads and writes content/: one YAML file per learning path, one JSON file per YouTube playlist, and two files,
+YAML and Python, per challenge.
 
 The files are the only copy: editing one, by hand or from the Manage page, changes the site at once.
 """
@@ -16,7 +17,7 @@ import yaml
 from pydantic import ValidationError
 
 from .config import settings
-from .schemas import LearningPath, Playlist, Video
+from .schemas import Challenge, LearningPath, Playlist, Video
 
 _lock = threading.Lock()
 _cache: dict[str, tuple[tuple, object]] = {}
@@ -115,6 +116,29 @@ def save_playlist(listed: str, videos: list[Video]) -> None:
     _write(settings.content_dir / "playlists" / f"{listed}.json", text)
 
 
+# ---------------------------------------------------------------- challenges
+
+
+def _read_challenges(files: list[Path]) -> dict[str, tuple[Challenge, str]]:
+    found = {}
+    for file in (f for f in files if f.suffix == ".yaml"):
+        check = file.with_suffix(".py")
+        try:
+            doc = Challenge.model_validate(yaml.safe_load(file.read_text(encoding="utf-8")))
+            compile(source := check.read_text(encoding="utf-8"), check.name, "exec")
+        except (yaml.YAMLError, ValidationError, SyntaxError, OSError) as exc:
+            raise CatalogError(f"{file.name}: {exc}") from exc
+        if doc.slug != file.stem:
+            raise CatalogError(f"{file.name}: the slug is '{doc.slug}', but it must match the file name")
+        found[doc.slug] = (doc, source)
+    return found
+
+
+def challenges() -> dict[str, tuple[Challenge, str]]:
+    """Every challenge with the source of its check. That code only ever runs in the browsers of learners."""
+    return _files("challenges", "*.[yp]*", _read_challenges)
+
+
 # ---------------------------------------------------------------- what can be ticked
 
 
@@ -126,11 +150,15 @@ def project_keys(path: LearningPath) -> set[str]:
     return {f"project:{path.slug}/{s.project.slug}" for s in path.stages if s.project}
 
 
+def challenge_keys() -> set[str]:
+    return {f"challenge:{slug}" for slug in challenges()}
+
+
 def tickable() -> set[str]:
-    """Tutorials, projects, and the single videos of each playlist."""
+    """Tutorials, projects, challenges, and the single videos of each playlist."""
     known: set[str] = set()
     for path in paths():
         known |= urls(path) | project_keys(path)
     for listed in filter(None, map(playlist_id, list(known))):
         known |= {f"https://www.youtube.com/watch?v={v.id}" for v in playlists().get(listed, [])}
-    return known
+    return known | challenge_keys()

@@ -1,0 +1,31 @@
+slug: find-the-orange-ball
+title: Find the orange ball
+level: intermediate
+brief: To you it's a ball. To your robot it's 3072 dots, and most of them are grass. Find the middle of the ball, also when half of it lies in the shade, when dust sparkles orange, and when there is no ball but somebody in a red shirt who looks round and hopeful.
+task: 'Write `find_ball(picture)`. A picture is a list of 48 rows with 64 dots each. A dot is a tuple of red, green and blue, from 0 to 255, so `picture[row][column]` is one dot. Give back the column and the row of the middle of the ball, or `None` when there is no ball. Every ball is at least 9 dots wide.'
+goals:
+- You find a ball on the grass, to within 2 dots
+- You also find it when half of it lies in the shade
+- Stray orange dots don't pull you away from the ball
+- When there is no ball, only a red shirt, you give back None
+hints:
+- In the shade all three numbers get smaller together, so “red is more than 180” stops working. Compare the colours with each other instead.
+- 'Orange means that red is clearly more than green, and green is clearly more than blue. In a red shirt, green is not more than blue.'
+- A single dot at the edge can pull an average a long way. The middle one of the sorted columns, and of the sorted rows, hardly cares.
+- A ball has at least 60 dots. If you find fewer, it's dust.
+helps:
+- https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
+- https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/basic_computer_vision
+starter: |
+  def find_ball(picture):
+      columns = []
+      rows = []
+      for row in range(48):
+          for column in range(64):
+              red, green, blue = picture[row][column]
+              if red > 180 and blue < 100:
+                  columns.append(column)
+                  rows.append(row)
+      if not columns:
+          return None
+      return sum(columns) / len(columns), sum(rows) / len(rows)

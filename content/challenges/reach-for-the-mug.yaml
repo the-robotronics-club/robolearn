@@ -1,0 +1,29 @@
+slug: reach-for-the-mug
+title: Reach for the mug
+level: intermediate
+brief: You can grab a mug without doing any trigonometry, because your brain does it behind your back. This arm has no such brain. Work out the two angles for it, and please don't put its elbow through the table.
+task: 'Write `reach(x, y)`. The shoulder is at the origin, on the table. The upper arm is 0.4 m long and the forearm 0.3 m. Give back two angles in radians: the shoulder, measured from the x axis, and the elbow, measured from the direction of the upper arm. Both grow as the arm turns to the left. When the mug is out of reach, give back `None`.'
+goals:
+- The hand lands within 1 mm of every mug that it can reach
+- The elbow never dips below the table
+- When a mug is too far away or too close, you give back None
+hints:
+- The two parts of the arm and the line from the shoulder to the mug make a triangle, and you know all three sides. The law of cosines gives you its angles.
+- 'cos(elbow) = (x² + y² - 0.4² - 0.3²) / (2 · 0.4 · 0.3). If that is above 1 or below -1, the mug is out of reach.'
+- There are two solutions, with the elbow on either side. Work out both and keep the one whose elbow is higher. Don't trust one sign for mugs on both sides.
+helps:
+- https://www.youtube.com/watch?v=Q-UeYEpwXXU
+- https://www.youtube.com/watch?v=x9AR3diUw0A
+- https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
+starter: |
+  from math import atan2, acos, sin, cos, hypot
+
+  UPPER = 0.4
+  FORE = 0.3
+
+
+  def reach(x, y):
+      # Points straight at the mug. A stretched arm is always 0.7 m long, though.
+      shoulder = atan2(y, x)
+      elbow = 0
+      return shoulder, elbow

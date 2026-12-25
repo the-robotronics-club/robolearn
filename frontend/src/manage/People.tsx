@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { api, projectsOf, tutorialsOf, useAction, useLibrary, useMe, usePeople, type Person } from "../api";
-import { ErrorText, Load, Notice } from "../ui";
+import { ErrorText, Load, Notice, plural } from "../ui";
 
 export default function People() {
   const me = useMe();
@@ -40,7 +40,8 @@ export default function People() {
                             </div>
                           );
                         })}
-                        {Object.keys(p.finished).length === 0 && <span className="muted">Nothing yet</span>}
+                        {p.solved > 0 && <div>{p.solved} of {plural(library.data?.challenges.length ?? 0, "challenge")} solved</div>}
+                        {Object.keys(p.finished).length === 0 && !p.solved && <span className="muted">Nothing yet</span>}
                       </td>
                       <td className="nowrap">{p.last_active ? new Date(p.last_active).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : <span className="muted">Never</span>}</td>
                       <td>

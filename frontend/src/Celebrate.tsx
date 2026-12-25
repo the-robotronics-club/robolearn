@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { events, itemsOf, projectKey, type Library, type Path, type Tick } from "./api";
+import { challengeKey, events, itemsOf, projectKey, type Library, type Path, type Tick } from "./api";
 import { tint } from "./art";
 import { NAME, Servo, type Mood } from "./Servo";
 
@@ -14,11 +14,23 @@ const BUILT = [
   "You may now start sentences with “As a roboticist, …”.",
 ];
 
+const SOLVED = [
+  "The robot thinks it did this alone. Let it.",
+  "Your code said what it meant and meant what it said. That’s rare.",
+  `${NAME} read your code twice and nodded slowly.`,
+];
+
 const keysOf = (path: Path, stage?: number) => itemsOf(path).filter((x) => stage === undefined || x.place.startsWith(`${stage + 1}-`)).map((x) => x.key);
 const whole = (keys: string[], done: Set<string>) => keys.length > 0 && keys.every((k) => done.has(k));
 
 /** What a tick has just completed: a path, a project or a stage, in that order. Single tutorials pass quietly. */
 function won(library: Library, before: Set<string>, after: Set<string>): Omit<Party, "id"> | null {
+  const solved = library.challenges.find((c) => after.has(challengeKey(c)) && !before.has(challengeKey(c)));
+  if (solved) {
+    const left = library.challenges.filter((c) => !after.has(challengeKey(c))).length;
+    return { mood: "dance", confetti: left ? 26 : 44, title: `You solved “${solved.title}”!`,
+      text: left ? <>{pick(SOLVED)} <Link to="/challenges">{left === 1 ? "One more robot needs" : `${left} more robots need`} you</Link></> : `That was all ${library.challenges.length} of them. ${NAME} would like your autograph.` };
+  }
   const paths = library.paths.filter((p) => !p.shelf);
   const here = paths.findIndex((p) => location.pathname === `/paths/${p.slug}`);
   if (here > 0) paths.unshift(...paths.splice(here, 1));

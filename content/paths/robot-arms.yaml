@@ -111,6 +111,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
     - https://www.youtube.com/watch?v=oMwpsOjmWRM
     - https://robotacademy.net.au/masterclass/inverse-kinematics-and-robot-motion/
+  challenge: reach-for-the-mug
 - title: Move it with MoveIt 2
   summary: The motion planner used on most ROS arms. You say where, it works out how, and nobody loses a lamp.
   tutorials:

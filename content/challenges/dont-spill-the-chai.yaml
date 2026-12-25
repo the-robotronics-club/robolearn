@@ -1,0 +1,23 @@
+slug: dont-spill-the-chai
+title: Don't spill the chai
+level: intermediate
+brief: A factory robot carries three glasses of chai to the night shift. Too slow, and it's cold. Too rough, and it's on the floor, and so is morale. Plan the trip so that it is as fast as the rules allow.
+task: 'Write `position(t, distance, top_speed, acceleration)`. It says where the tray is, in metres from the start, t seconds after it sets off. It must not go faster than top_speed or speed up or brake harder than acceleration. Your function may be asked about any time, also about one long after the trip has ended.'
+goals:
+- It starts at 0, stops exactly at the distance, and stays there
+- It never goes faster than the top speed
+- It never speeds up or brakes too hard, so the chai stays in the glasses
+- It arrives within 2% of the shortest time that is possible
+hints:
+- 'Split the trip into three parts: speeding up, driving at top speed, and braking. Drawn as speed over time it is a trapezium.'
+- Speeding up takes top_speed / acceleration seconds and covers half of acceleration · time². Braking is the same thing backwards, seen from the end.
+- 'On a short trip there is no time to reach the top speed. Then the highest speed is √(distance · acceleration), and the middle part disappears.'
+helps:
+- https://www.youtube.com/watch?v=Fd7wjZDoh7g
+starter: |
+  from math import sqrt
+
+
+  def position(t, distance, top_speed, acceleration):
+      # At full speed from the first moment. The chai has other plans.
+      return min(top_speed * t, distance)

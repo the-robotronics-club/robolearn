@@ -79,6 +79,32 @@ def test_videos_and_projects_can_be_ticked(client_for, anon):
     assert student.put("/api/progress", json={"done": [video], "undone": [video, project]}).json() == [video]
 
 
+def test_challenges_can_be_read_and_ticked(client_for, anon):
+    library = anon.get("/api/library").json()
+    slug = library["challenges"][0]["slug"]
+    assert "starter" not in library["challenges"][0] and "check" not in library["challenges"][0]
+    source = anon.get(f"/api/challenges/{slug}").json()
+    assert "def " in source["starter"] and "def judge(code, lab)" in source["check"]
+    assert anon.get("/api/challenges/no-such-thing").status_code == 404
+    assert anon.get("/api/challenges/..%2Fpaths%2Fdrones").status_code == 404
+    student, teacher = client_for(), client_for("instructor")
+    key = f"challenge:{slug}"
+    assert student.put("/api/progress", json={"done": [key, "challenge:no-such-thing"]}).json() == [key]
+    row = next(r for r in teacher.get("/api/manage/people").json() if r["username"] == student.username)
+    assert row["solved"] == 1 and row["finished"] == {}
+
+
+def test_a_stage_keeps_its_challenge_when_a_path_is_saved(client_for, anon):
+    teacher = client_for("instructor")
+    slug = anon.get("/api/library").json()["challenges"][0]["slug"]
+    doc = path_doc("with-challenge")
+    doc["stages"][0]["challenge"] = slug
+    assert teacher.post("/api/manage/paths", json=doc).status_code == 201
+    saved = next(p for p in anon.get("/api/library").json()["paths"] if p["slug"] == "with-challenge")
+    assert saved["stages"][0]["challenge"] == slug
+    assert teacher.delete("/api/manage/paths/with-challenge").status_code == 204
+
+
 def test_manage_is_closed_to_students(client_for, anon):
     student = client_for()
     for client, code in ((anon, 401), (student, 403)):

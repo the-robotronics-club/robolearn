@@ -138,6 +138,7 @@ stages:
     - https://www.youtube.com/playlist?list=PLO89phzZmnHh3kBtxcVBc5umHsc1hoPH0
     - https://academy.universal-robots.com/free-e-learning/
     - https://www.youtube.com/watch?v=UCqg6f0CScM
+  challenge: dont-spill-the-chai
 - title: Simulate a robot cell
   summary: Plan the work on screen before anyone touches the robot. Your mistakes are much cheaper there.
   tutorials:

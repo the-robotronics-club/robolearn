@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- The sealed room that learners' code runs in. The frame has no origin, so the code in it cannot read this site or
+     its cookies, and the policy below lets it load Python and nothing else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' data: %PYTHON%; worker-src data:; connect-src %PYTHON%">
+<script>
+  let worker;
+  addEventListener("message", ({ data, source }) => {
+    if (source !== parent) return;
+    if (data.kind === "start") {
+      worker = new Worker("data:text/javascript;charset=utf-8," + encodeURIComponent(data.worker), { type: "module" });
+      worker.onmessage = (e) => parent.postMessage(e.data, "*");
+      worker.onerror = (e) => parent.postMessage({ kind: "broken", message: e.message || "The worker did not start" }, "*");
+    }
+    worker.postMessage(data);
+  });
+</script>

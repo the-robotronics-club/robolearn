@@ -58,6 +58,7 @@ stages:
     helps:
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08oOLBVYYIwwN_nvuyUqEjrj
     - https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y
+  challenge: hold-your-height
 - title: Fly your first drone in Webots
   summary: Webots is a free simulator for Windows, macOS and Linux. It comes with a DJI Mavic 2 Pro and a Crazyflie, so you can fly today and crash as often as you like without buying a single propeller.
   tutorials:

@@ -56,6 +56,7 @@ class Stage(Strict):
     summary: _text(0, 300) = ""
     tutorials: list[Tutorial] = Field(default_factory=list)
     project: Project | None = None
+    challenge: Slug | Literal[""] = ""  # a file in content/challenges/
 
 
 class LearningPath(Strict):
@@ -72,6 +73,20 @@ class LearningPath(Strict):
         if twice := {s for s in slugs if slugs.count(s) > 1}:
             raise ValueError(f"two projects have the same name: {', '.join(sorted(twice))}")
         return self
+
+
+class Challenge(Strict):
+    """A small robot problem that checks itself. What is checked is in the Python file with the same name."""
+
+    slug: Slug  # ticks are stored under this, so do not change it once people have started
+    title: _text(1, 80)
+    level: Literal["beginner", "intermediate", "advanced"] = "beginner"
+    brief: _text(1, 500)
+    task: _text(1, 700)  # which function to write, what it gets and what it gives back
+    goals: list[_text(1, 200)] = Field(min_length=1, max_length=6)  # in the order of lab.goal(0, ...), lab.goal(1, ...)
+    hints: list[_text(1, 400)] = Field(default_factory=list, max_length=5)
+    helps: list[Url] = Field(default_factory=list, max_length=6)  # tutorials, from any path
+    starter: str = Field(min_length=1, max_length=3000)  # the code that learners start from
 
 
 class Video(Strict):
@@ -112,7 +127,7 @@ class ResetIn(Strict):
 
 
 class ProgressIn(Strict):
-    """Addresses of tutorials and videos, and project keys such as project:drones/square."""
+    """Addresses of tutorials and videos, and keys such as project:drones/square and challenge:shortest-way-out."""
 
     done: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)
     undone: list[_text(1, 500)] = Field(default_factory=list, max_length=5000)

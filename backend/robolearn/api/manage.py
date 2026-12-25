@@ -72,6 +72,7 @@ def people(db: DB, user: Staff):
     for user_id, url, at in db.execute(select(Completion.user_id, Completion.url, Completion.done_at)):
         done.setdefault(user_id, {})[url] = at
     paths = [(p.slug, catalog.urls(p), catalog.project_keys(p)) for p in catalog.paths()]
+    challenges = catalog.challenge_keys()
 
     def finished(ticks: set[str]) -> dict:
         counts = {slug: {"tutorials": len(urls & ticks), "projects": len(keys & ticks)} for slug, urls, keys in paths}
@@ -81,7 +82,7 @@ def people(db: DB, user: Staff):
         {
             "username": u.username, "display_name": u.display_name, "role": u.role, "is_active": u.is_active,
             "last_active": max(done[u.id].values()) if u.id in done else None,
-            "finished": finished(set(done.get(u.id, {}))),
+            "finished": finished(set(done.get(u.id, {}))), "solved": len(challenges & set(done.get(u.id, {}))),
         }
         for u in db.scalars(select(User).order_by(User.username_key))
     ]

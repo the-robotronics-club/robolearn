@@ -1,0 +1,24 @@
+slug: one-step-to-safety
+title: One step to safety
+level: advanced
+brief: Somebody shoves your robot. It has one step to save itself, and so do you, whenever the bus brakes. Put the foot too close and it falls over it. Put it too far away and it falls back. In between there is one good spot, and it has a name.
+task: 'Write `foot(position, speed, height)`. It is called once, at the moment when the foot is about to land. You get the position of the body along the ground in metres, its speed in metres per second, and the height of its centre of mass. Give back where on the ground the middle of the foot should land. The foot is 10 cm long, and the ankle takes care of small mistakes. Gravity is 9.81.'
+goals:
+- A gentle shove from behind leaves it standing
+- So does a rude one from the front
+- A robot that is twice as tall also stays up
+- 40 random robots and shoves, and nobody falls
+hints:
+- Between two steps, a walking robot behaves like a pendulum that stands on its head. The further the body is from the foot, the harder it is pushed away from it.
+- The faster it moves, the further away the foot has to land. A taller robot tips more slowly, so it needs a longer step.
+- 'The good spot is called the capture point. It lies speed · √(height / gravity) in front of the body.'
+helps:
+- https://www.youtube.com/watch?v=axK-YVEGReo
+- https://underactuated.csail.mit.edu/
+starter: |
+  from math import sqrt
+
+
+  def foot(position, speed, height):
+      # Right under the body, which looks stable for almost half a second.
+      return position

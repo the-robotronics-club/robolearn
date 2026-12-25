@@ -109,7 +109,10 @@ def test_shared_links_have_a_title_and_a_picture(anon, monkeypatch, tmp_path):
     assert f'<meta property="og:title" content="{path.title} · RoboLearn" />' in page and f"<title>{path.title} · RoboLearn</title>" in page
     assert '<meta property="og:image" content="https://club.example/preview.png" />' in page
     assert '<meta property="og:url" content="https://club.example/paths/drones" />' in page
-    for other in ("", "paths/nowhere", "progress"):
+    solve = catalog.challenges()["hold-your-height"][0]
+    assert f'<meta property="og:title" content="{solve.title} · RoboLearn" />' in pages.with_preview(index, "challenges/hold-your-height", "https://club.example")
+    assert '<meta property="og:title" content="Challenges · RoboLearn" />' in pages.with_preview(index, "challenges", "https://club.example")
+    for other in ("", "paths/nowhere", "challenges/nowhere", "progress"):
         assert '<meta property="og:title" content="RoboLearn" />' in pages.with_preview(index, other, "https://club.example")
     odd = pages.with_preview(index, 'x"><script>alert(1)</script>', 'https://a"><script>')
     assert "<script>" not in odd

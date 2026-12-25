@@ -63,6 +63,7 @@ stages:
     - https://www.youtube.com/watch?v=mhjuuHl6qHM
     - https://www.youtube.com/watch?v=bqtqltqcQhw
     - https://ccl.northwestern.edu/netlogo/models/Flocking
+  challenge: meet-in-the-middle
 - title: Decide who does what
   summary: Behaviour trees organise one robot's jobs. Learning lets a group work out its own plan, which is more than most groups manage.
   tutorials:

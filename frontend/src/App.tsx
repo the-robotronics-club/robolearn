@@ -5,6 +5,7 @@ import { Celebrate } from "./Celebrate";
 import { Scene } from "./Servo";
 import { Loading } from "./ui";
 import Account from "./pages/Account";
+import Challenges from "./pages/Challenges";
 import Gallery from "./pages/Gallery";
 import Home from "./pages/Home";
 import MyAccount, { ResetPassword } from "./pages/MyAccount";
@@ -16,6 +17,7 @@ const CLUB = "The Robotronics Club, IIT Mandi";
 const CLUB_URL = "https://github.com/the-robotronics-club";
 
 const Manage = lazy(() => import("./manage/Manage"));
+const Challenge = lazy(() => import("./pages/Challenge")); // brings the code editor along
 
 function ThemeButton() {
   const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -39,6 +41,7 @@ const NAV: Record<string, ReactNode> = {
   paths: <><circle cx="6" cy="18" r="2.500" /><circle cx="18" cy="6" r="2.500" /><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500" /></>,
   tutorials: <><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="M10 9.200v5.600l4.800-2.800z" /></>,
   shelf: <path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13" />,
+  challenges: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.800 5l-3.600 14" />,
   gallery: <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5.500H4.500c0 3 1.200 4.500 3.800 4.800M16 5.500h3.500c0 3-1.200 4.500-3.800 4.800M12 13v4M8.500 20h7M10 17h4v3h-4z" />,
   progress: <path d="M6 21V4M6 4.500c4-2 8 2 12.500 0v8.500c-4.500 2-8.500-2-12.500 0" />,
   manage: <path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5" />,
@@ -75,6 +78,7 @@ export default function App() {
             <Link to="/" className={inPaths ? "active" : undefined} aria-current={pathname === "/" ? "page" : undefined}><Entry icon="paths" name="Paths" short="Paths" /></Link>
             <NavLink to="/tutorials"><Entry icon="tutorials" name="All tutorials" short="Tutorials" /></NavLink>
             {shelves.map((p) => <NavLink key={p.slug} to={`/paths/${p.slug}`}><Entry icon="shelf" name={p.title} short={p.title.split(" ")[0]} /></NavLink>)}
+            {!!library?.challenges.length && <NavLink to="/challenges"><Entry icon="challenges" name="Challenges" short="Solve" /></NavLink>}
             <NavLink to="/gallery"><Entry icon="gallery" name="Gallery" short="Gallery" /></NavLink>
             <NavLink to="/progress"><Entry icon="progress" name="My progress" short="Progress" /></NavLink>
             {staff && <NavLink to="/manage"><Entry icon="manage" name="Manage" short="Manage" />{waiting > 0 && <span className="badge" title={`${waiting} waiting`}>{waiting}</span>}</NavLink>}
@@ -93,6 +97,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/paths/:slug" element={<PathPage key={pathname} />} />
             <Route path="/tutorials" element={<Tutorials />} />
+            <Route path="/challenges" element={<Challenges />} />
+            <Route path="/challenges/:slug" element={<Challenge />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/account" element={<MyAccount />} />
