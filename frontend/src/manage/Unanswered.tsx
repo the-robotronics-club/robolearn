@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { itemsOf, useLibrary, useUnanswered } from "../api";
+import { itemsOf, questionLink, useLibrary, useUnanswered } from "../api";
 import { Load, day } from "../ui";
 
 export default function Unanswered() {
@@ -7,7 +7,7 @@ export default function Unanswered() {
   return (
     <>
       <h1>Questions</h1>
-      <p>Questions about projects that nobody has answered yet.</p>
+      <p>Questions about projects and members’ tutorials that nobody has answered yet.</p>
       <Load query={useUnanswered()}>
         {(questions) => questions.length ? (
           <ul className="tutorials">
@@ -16,8 +16,8 @@ export default function Unanswered() {
               return x && (
                 <li key={q.id} className="tutorial">
                   <p className="said">{q.body}</p>
-                  <p className="facts">{q.by}, {day(q.at)}, about {x.project!.title}</p>
-                  <div className="actions"><Link className="button" to={`/paths/${x.path.slug}?question=${q.id}#${x.place}`}>Open it</Link></div>
+                  <p className="facts">{q.by}, {day(q.at)}, about {(x.tutorial ?? x.project!).title}</p>
+                  <div className="actions"><Link className="button" to={questionLink(x, q.id)}>Open it</Link></div>
                 </li>
               );
             })}

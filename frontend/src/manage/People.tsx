@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { api, projectsOf, tutorialsOf, useAction, useLibrary, useMe, usePeople, type Person } from "../api";
-import { ErrorText, Load, Notice, plural } from "../ui";
+import { CopyField, ErrorText, Load, Notice, plural } from "../ui";
 
 export default function People() {
   const me = useMe();
@@ -66,14 +66,10 @@ export default function People() {
 
 /** Shown once: the server only keeps a fingerprint of it. */
 function ResetLink({ name, url }: { name: string; url: string }) {
-  const [copied, setCopied] = useState(false);
   return (
     <Notice>
       Send this link to {name} yourself, in a private message. It sets a new password, works once, and ends after 24 hours.
-      <span className="copy">
-        <input readOnly aria-label={`Link for ${name}`} value={url} onFocus={(e) => e.target.select()} />
-        <button onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true), () => setCopied(false))}>{copied ? "Copied" : "Copy"}</button>
-      </span>
+      <CopyField label={`Link for ${name}`} value={url} />
     </Notice>
   );
 }

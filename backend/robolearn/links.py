@@ -200,7 +200,7 @@ def check_all(stop: Event | None = None) -> Iterator[tuple[str, str, str, str]]:
     def one(url: str) -> tuple[str, str]:
         return ("unsure", "skipped") if stop and stop.is_set() else check(url)
 
-    titles = {t.url: t.title for p in catalog.paths() for s in p.stages for t in s.tutorials}
+    titles = {t.url: t.title for p in catalog.paths() for s in p.stages for t in s.tutorials if not t.url.startswith("/")}
     with ThreadPoolExecutor(12) as pool:
         for (url, title), (state, why) in zip(titles.items(), pool.map(one, titles), strict=True):
             yield state, why, title, url

@@ -36,6 +36,11 @@ def verify_password(password: str, stored: str) -> bool:
 DUMMY_HASH = hash_password(secrets.token_hex(8))
 
 
+def new_code(length: int) -> str:
+    """Part of an address that nobody can guess, in letters and digits that do not look alike."""
+    return "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(length))
+
+
 def new_token() -> str:
     return secrets.token_urlsafe(32)
 

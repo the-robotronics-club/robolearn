@@ -71,7 +71,7 @@ function Search({ library }: { library: Library }) {
   const counted = (values: string[]) => common(values).map(([v, n]) => [v, `${v} (${n})`] as [string, string]);
   return (
     <>
-      <h1>All tutorials</h1>
+      <div className="heading"><h1>All tutorials</h1><Link className="button" to="/write">Write one yourself</Link></div>
       <p>All {entries.length} of them, in one big heap. Use the filters, or you’ll still be scrolling at your graduation.</p>
       <div className="filters">
         <label className="grow">Search<input type="search" value={get("q")} onChange={(e) => set("q", e.target.value)} placeholder="Webots, landing, PID…" /></label>

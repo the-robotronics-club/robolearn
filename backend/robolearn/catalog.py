@@ -146,6 +146,11 @@ def urls(path: LearningPath) -> set[str]:
     return {t.url for s in path.stages for t in s.tutorials}
 
 
+def written(path: LearningPath) -> set[str]:
+    """The tutorials in a path that members wrote on this site."""
+    return {url for url in urls(path) if url.startswith("/")}
+
+
 def project_keys(path: LearningPath) -> set[str]:
     return {f"project:{path.slug}/{s.project.slug}" for s in path.stages if s.project}
 

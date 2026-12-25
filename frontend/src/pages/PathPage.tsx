@@ -9,7 +9,9 @@ import { SuggestTutorial } from "../Suggest";
 import { TutorialRow } from "../Tutorial";
 import { ErrorText, Load, PathMeter, plural, useTitle } from "../ui";
 import { ChallengeCard } from "./Challenges";
+import { count } from "../visits";
 import { BuildCover } from "./Gallery";
+import { TogetherLine } from "./Together";
 
 export default function PathPage() {
   const { slug } = useParams();
@@ -42,7 +44,11 @@ function Stages({ path, library }: { path: Path; library: Library }) {
   useEffect(() => {
     if (!here || !ready) return;
     const item = itemsOf(path).find((x) => x.place === here);
-    if (state?.play && item?.tutorial) play(item.key);
+    if (state?.play && item?.tutorial) {
+      play(item.key);
+      count(`open:${item.key}`);
+      count(`stage:${path.slug}/${here.split("-")[0]}`, "ever");
+    }
     requestAnimationFrame(() => document.getElementById(here)?.scrollIntoView());
   }, [here, key, ready]);
 
@@ -59,6 +65,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
           <h1>{path.title}</h1>
           <p className="lead">{path.summary}</p>
           <PathMeter path={path} done={done} />
+          {!path.shelf && <TogetherLine path={path} />}
           {!signedIn && done.size > 0 && <p className="muted hint">Your ticks live in this browser only. <Link to="/login">Sign in</Link> and they’ll follow you everywhere, in a nice way.</p>}
         </div>
         <PathArt path={path} />
@@ -87,7 +94,7 @@ function Stages({ path, library }: { path: Path; library: Library }) {
       <div>
         <ErrorText error={error} />
         {path.stages.map((s, i) => (
-          <section key={i} id={`stage-${i + 1}`} className="stage">
+          <section key={i} id={`stage-${i + 1}`} className="stage" onClick={(e) => { if ((e.target as Element).closest("a, button, input")) count(`stage:${path.slug}/${i + 1}`, "ever"); }}>
             <h2>{!path.shelf && <><Stop i={i} n={stops[i].n} of={stops[i].of} /><span className="sr">. </span></>}{s.title}</h2>
             <p>{s.summary}</p>
             <ul className="tutorials">

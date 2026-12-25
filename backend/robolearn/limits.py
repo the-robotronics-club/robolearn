@@ -47,5 +47,7 @@ class Limit:
 GUESSES = Limit(10, minutes=15)  # wrong passwords for one account from one address
 GUESSES_IN_ALL = Limit(100, minutes=15)  # wrong passwords from one address
 SIGN_UPS = Limit(100, minutes=60)  # new accounts from one address
-POSTS = Limit(20, minutes=60)  # questions, answers and gallery entries by one person
+POSTS = Limit(20, minutes=60)  # questions, answers, gallery entries and tutorials by one person
+PICTURES = Limit(80, minutes=60)  # pictures for tutorials by one person
 SUGGESTIONS = Limit(30, minutes=60)  # suggestions and reports from one address
+VISITS = Limit(3000, minutes=60)  # messages with something to count, from one address

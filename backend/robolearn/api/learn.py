@@ -9,16 +9,29 @@ from sqlalchemy.exc import IntegrityError
 from .. import catalog
 from ..config import settings
 from ..deps import DB, CurrentUser, MaybeUser
-from ..models import Completion, Helped, User
-from ..schemas import HelpedIn, ProgressIn
+from ..models import Completion, Helped, Lesson, User
+from ..schemas import HelpedIn, LearningPath, ProgressIn
 
 router = APIRouter(tags=["learn"])
 
 
+def _shown(db: DB) -> list[LearningPath]:
+    """The paths, without members' tutorials that this database does not have. Their text is not in content/."""
+    paths = catalog.paths()
+    if not any(map(catalog.written, paths)):
+        return paths
+    there = {f"/tutorials/{code}" for code in db.scalars(select(Lesson.code).where(Lesson.live.is_not(None)))}
+    return [
+        p.model_copy(update={"stages": [
+            s.model_copy(update={"tutorials": [t for t in s.tutorials if not t.url.startswith("/") or t.url in there]}) for s in p.stages
+        ]}) for p in paths
+    ]
+
+
 @router.get("/library")
-def library():
+def library(db: DB):
     """Every path with its tutorials, and the challenges. Small enough to send whole, so searching happens in the browser."""
-    paths, saved = catalog.paths(), catalog.playlists()
+    paths, saved = _shown(db), catalog.playlists()
     listed = {catalog.playlist_id(url) for p in paths for url in catalog.urls(p)}
     return {
         "site_name": settings.site_name, "paths": paths,

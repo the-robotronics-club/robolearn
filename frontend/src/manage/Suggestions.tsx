@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api, tutorialsOf, useAction, useLibrary, useSuggestions, type ApiError, type Library, type Suggestion, type Tutorial } from "../api";
-import { ErrorText, Load, plural } from "../ui";
+import { api, tutorialsOf, useAction, useLibrary, useSentLessons, useSuggestions, type ApiError, type Library, type Suggestion, type Tutorial } from "../api";
+import { ErrorText, Load, day, plural } from "../ui";
 import { isYouTube } from "./Editor";
 
 export default function Suggestions() {
@@ -17,7 +17,8 @@ export default function Suggestions() {
               const tutorials = all.filter((s) => s.kind === "tutorial"), problems = all.filter((s) => s.kind === "problem");
               return (
                 <>
-                  <h2>Tutorials to add</h2>
+                  <Written />
+                  <h2>Links to add</h2>
                   {tutorials.length ? <ul className="tutorials">{tutorials.map((s) => <New key={s.url} s={s} library={shown} />)}</ul> : <p className="muted">None at the moment. Anyone can send one from the end of a path or of All tutorials.</p>}
                   <h2>Problems</h2>
                   {problems.length ? <ul className="tutorials">{problems.map((s) => <Problem key={s.url} s={s} library={shown} />)}</ul> : <p className="muted">None at the moment. Anyone can report one with “Problem?” beside a tutorial.</p>}
@@ -31,8 +32,30 @@ export default function Suggestions() {
   );
 }
 
+/** Tutorials that members wrote themselves. They are read on a page of their own. */
+function Written() {
+  return (
+    <>
+      <h2>Written by members</h2>
+      <Load query={useSentLessons()}>
+        {(sent) => sent.length ? (
+          <ul className="tutorials">
+            {sent.map((x) => (
+              <li key={x.code} className="tutorial">
+                <h3><Link to={`/manage/review/${x.code}`}>{x.title}</Link></h3>
+                <p>{x.note}</p>
+                <p className="facts">{x.by}, {day(x.at)}{x.live && ", a new version of one that is on the site"}</p>
+                <div className="actions"><Link className="button" to={`/manage/review/${x.code}`}>Read it</Link></div>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="muted">None at the moment. Any member can write one, and it appears here before anyone else sees it.</p>}
+      </Load>
+    </>
+  );
+}
+
 function Messages({ s }: { s: Suggestion }) {
-  const day = (at: string) => new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
   const silent = s.messages.filter((m) => !m.note).length;
   return (
     <ul className="messages">

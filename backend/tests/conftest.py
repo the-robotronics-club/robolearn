@@ -34,7 +34,7 @@ def database():
 
 @pytest.fixture(autouse=True)
 def fresh_limits():
-    for limit in (limits.GUESSES, limits.GUESSES_IN_ALL, limits.SIGN_UPS, limits.SUGGESTIONS, limits.POSTS):
+    for limit in (limits.GUESSES, limits.GUESSES_IN_ALL, limits.SIGN_UPS, limits.SUGGESTIONS, limits.POSTS, limits.PICTURES, limits.VISITS):
         limit.clear()
 
 

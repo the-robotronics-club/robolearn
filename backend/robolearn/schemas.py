@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import re
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 def _http_url(value: str) -> str:
-    if not value.startswith(("https://", "http://")):
+    """A web address, or that of a tutorial which a member wrote here."""
+    if not value.startswith(("https://", "http://")) and not re.fullmatch(r"/tutorials/[a-z0-9]{10}", value):
         raise ValueError("must start with https:// or http://")
     return value
 
@@ -19,6 +21,9 @@ def _text(low: int, high: int):
 
 Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=64)]
 Url = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500), AfterValidator(_http_url)]
+
+
+PICTURE = r"[a-z0-9]{16}-\d{1,4}x\d{1,4}\.jpg"  # a name from pictures.py, which says how large it is
 
 
 class Strict(BaseModel):
@@ -34,8 +39,9 @@ class Tutorial(Strict):
     length: _text(0, 40) = ""
     cost: Literal["free", "signup", "trial", "paid"] = "free"
     tools: list[_text(1, 30)] = Field(default_factory=list, max_length=8)
-    # The picture: a YouTube video id or, for a book, "isbn:" and its 13 digits, which shows the cover from Google Books
-    cover: Annotated[str, StringConstraints(pattern=r"^([\w-]{11}|isbn:\d{13})?$")] = ""
+    # The picture: a YouTube video id; for a book, "isbn:" and its 13 digits, which shows the cover from Google Books;
+    # for a tutorial written here, "picture:" and the name of its first picture
+    cover: Annotated[str, StringConstraints(pattern=rf"^([\w-]{{11}}|isbn:\d{{13}}|picture:{PICTURE})?$")] = ""
     note: _text(0, 300) = ""
 
 
@@ -153,6 +159,100 @@ class AnswerIn(Strict):
 
 class QuestionIn(AnswerIn):
     project: _text(1, 150)
+
+
+Pace = Literal[0, 7, 14]  # days for each stage; 0 is no plan
+
+
+class GroupIn(Strict):
+    name: _text(1, 60)
+    path: Slug
+    pace: Pace = 7
+    open: bool = True
+
+
+class GroupChange(Strict):
+    name: _text(1, 60)
+    pace: Pace
+    open: bool
+    stage: int = Field(ge=0, le=100)  # where the group is now, counted from 0
+
+
+# ---------------------------------------------------------------- tutorials written by members
+
+
+class TextPart(Strict):
+    type: Literal["text"]
+    text: str = Field(max_length=6000)  # paragraphs, "- " lists, **bold**, `code` and links; see frontend/src/Lesson.tsx
+
+
+class PicturePart(Strict):
+    type: Literal["picture"]
+    file: Annotated[str, StringConstraints(pattern=f"^{PICTURE}$")]
+    caption: _text(0, 200) = ""
+
+
+class CodePart(Strict):
+    type: Literal["code"]
+    text: str = Field(max_length=12000)
+    file: _text(0, 60) = ""  # its name, such as blink.ino
+
+
+class VideoPart(Strict):
+    type: Literal["video"]
+    id: Annotated[str, StringConstraints(pattern=r"^([\w-]{11})?$")] = ""  # on YouTube
+
+
+class Step(Strict):
+    title: _text(0, 100) = ""
+    parts: list[Annotated[TextPart | PicturePart | CodePart | VideoPart, Field(discriminator="type")]] = Field(default_factory=list, max_length=20)
+
+
+class LessonText(Strict):
+    """A tutorial by a member. A draft may be half empty: api/lessons.py says what it needs before it is sent."""
+
+    title: _text(0, 120) = ""
+    note: _text(0, 300) = ""  # one sentence, shown under the title
+    path: Slug | Literal[""] = ""  # where it belongs. The instructor who publishes it has the last word.
+    stage: int = Field(0, ge=0, le=100)
+    level: Literal["beginner", "intermediate", "advanced"] = "beginner"
+    length: _text(0, 40) = ""
+    tools: list[_text(1, 30)] = Field(default_factory=list, max_length=8)
+    steps: list[Step] = Field(default_factory=list, max_length=30)
+
+    @model_validator(mode="after")
+    def _not_a_novel(self) -> LessonText:
+        if sum(len(p.text) for s in self.steps for p in s.parts if p.type in ("text", "code")) > 200_000:
+            raise ValueError("That is a whole book. Split it into two tutorials.")
+        return self
+
+
+class LessonStart(Strict):
+    path: Slug | Literal[""] = ""
+
+
+class LessonIn(Strict):
+    version: int  # the one that was changed, so that two open windows cannot overwrite each other
+    draft: LessonText
+
+
+class VersionIn(Strict):
+    version: int
+
+
+class PublishIn(VersionIn):
+    path: Slug | Literal[""] = ""  # not needed if it is in a path already
+    stage: int = Field(0, ge=0, le=100)
+
+
+class ReturnIn(VersionIn):
+    remark: _text(3, 1000)
+
+
+class CountIn(Strict):
+    """What a browser saw for the first time today, such as path:drones. See api/visits.py."""
+
+    what: list[_text(1, 520)] = Field(max_length=50)
 
 
 class SuggestionIn(Strict):

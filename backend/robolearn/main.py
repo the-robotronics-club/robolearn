@@ -7,7 +7,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from . import chores
-from .api import auth, community, learn, manage, suggestions
+from .api import auth, community, groups, learn, lessons, manage, suggestions, visits
 from .catalog import CatalogError
 from .config import settings
 from .pages import with_preview
@@ -25,10 +25,10 @@ app = FastAPI(
     title=settings.site_name, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", lifespan=lifespan,
 )
 
-MAX_BODY = 1_000_000  # bytes; the longest path is about 30,000
+MAX_BODY = 1_000_000  # bytes; the longest path is about 30,000, and browsers make pictures smaller than this
 
 api = APIRouter(prefix="/api")
-for module in (auth, community, learn, manage, suggestions):
+for module in (auth, community, groups, learn, lessons, manage, suggestions, visits):
     api.include_router(module.router)
 
 

@@ -68,6 +68,16 @@ While the site runs, it opens every link once a week. Links that are gone, and v
 
 Run `make playlists` after adding a playlist by hand, and now and then to pick up new videos. It reads the list of videos from YouTube, up to the first 100, into `content/playlists/`. The Manage page does this by itself for a new playlist. Until it is done, a playlist is a single tick.
 
+## Tutorials written by members
+
+Anyone with an account can write a tutorial on the site: All tutorials → Write one yourself. It has steps with text, pictures, code and YouTube videos, and is saved while they type.
+
+Members send theirs to the instructors, who find it under Manage → Suggestions, choose its path and stage, and publish it or send it back with a remark. A later change goes the same way, and readers keep the approved version until then. What instructors write appears at once. An instructor can take a published one off the site from its own page. It also stays when its author is suspended.
+
+A published tutorial gets an entry in the file of its path, with an address such as `/tutorials/k3f9x2m7qa`, so it can be moved, ticked, voted for and found like any other. Its text is in the database and its pictures are in `data/pictures/`, not in `content/`. A copy of the site without that database leaves such entries out.
+
+The browser shrinks each picture and turns it into a JPEG before sending it, which also removes the place where a photo was taken. Pictures that are in no tutorial are deleted after a day. All pictures together may take 1 GB, and their backup as much again.
+
 ## Challenges
 
 A challenge is a small robot problem that is checked automatically. Learners write a function in Python, a drawing shows what the robot does with it, and each goal is marked as reached or not, with the measured result. There are no rankings.
@@ -121,6 +131,22 @@ Members show what they built under Gallery, by pasting a link to its page. The s
 
 The server never opens a link to any other site. To allow one more, add a line to `SITES` in `backend/robolearn/showcase.py`. Members can remove their own entries, and instructors can remove any.
 
+## Learning together
+
+Up to eight people can take a path as a group. They get a link to share, and members see each other's name and what they finished in that path, in the order they joined and never as a ranking. A group can have a plan of one stage every week or every two weeks, or none. Whoever has been in it the longest can change the plan, correct the stage and take people out. When they leave, the next one takes over.
+
+A group is either listed for everyone or only reached by its link. Instructors see all groups under Learn together, without the members' progress, and can close one.
+
+## Where do I start?
+
+`/start` asks three questions and suggests a route. The answers stay in the address of the page and are not stored. Give a new path its own phrase in `WISHES` in `frontend/src/pages/Start.tsx`; until then it is offered by its title.
+
+## Visits
+
+Manage → Visits shows how many visits there were each day, which paths, tutorials, challenges and pages were opened, and at which stage people stop.
+
+These are only totals for each day, such as “14 times on 25 December”. The browser remembers what it has already reported, so the server needs no cookie, address or number to tell visitors apart, and stores none. Instructors are not counted, nor are browsers that ask not to be tracked. `make run` does print the address of every request in the terminal, as servers do.
+
 ## Questions
 
 Each project has questions and answers under it. Everyone can read them, and signed-in members can write. Instructors find the unanswered ones under Manage → Questions. Members see their own on their account page, which they open by pressing their name.
@@ -131,11 +157,11 @@ People change their own password on their account page. The site has no email ad
 
 ## Backups
 
-While the site runs, it copies the database to `data/backups/` once a day and keeps the last 14 copies. `make backup` makes one at once. The copies hold everyone's account, so keep them private.
+While the site runs, it copies the database to `data/backups/` once a day and keeps the last 14 copies. The pictures in members' tutorials are copied to `data/backups/pictures/`. `make backup` makes one at once. The copies hold everyone's account, so keep them private.
 
 They are on the same disk as the site. To survive a broken or lost computer, set `ROBOLEARN_BACKUP_DIR` to a folder on another drive, or one that is synced.
 
-To go back to a copy, stop the site, delete `data/robolearn.db-wal` and `data/robolearn.db-shm` if they are there, and copy the backup over `data/robolearn.db`. Then run `make run`.
+To go back to a copy, stop the site, delete `data/robolearn.db-wal` and `data/robolearn.db-shm` if they are there, and copy the backup over `data/robolearn.db`. If pictures are missing, copy them back to `data/pictures/`. Then run `make run`.
 
 ## Suggestions and problems
 
@@ -155,7 +181,7 @@ content/challenges/ robot problems: the text and the check of each
 content/playlists/  the videos in each YouTube playlist, fetched by make playlists
 backend/            FastAPI app: accounts, progress, editing paths
 frontend/           React site
-data/               database with accounts, progress and posts, and its backups (created at run time, not in git)
+data/               database with accounts, progress, posts and members' tutorials, their pictures, and the backups (created at run time, not in git)
 ```
 
 ## Settings
@@ -178,5 +204,9 @@ Environment variables, all optional:
 - Put it behind HTTPS. `make share` does this for you.
 - Give admins and instructors long passwords. After 10 wrong passwords, an address has to wait 15 minutes before trying that account again.
 - Anyone can create a learner account, and email addresses are not asked for or checked.
-- Any member can post questions, answers and gallery entries, 20 an hour, and they appear at once. Instructors can remove them. Suspending someone under Manage → People hides everything they posted.
+- Any member can post questions, answers and gallery entries, 20 an hour, and they appear at once. Instructors can remove them. Suspending someone under Manage → People hides everything they posted. Tutorials that members write wait for an instructor first.
 - Pictures and videos load from YouTube, and gallery pictures from the site they are on, so visitors' browsers contact those sites.
+
+## Licence
+
+The code, and the texts we wrote ourselves, are under the [MIT licence](LICENSE): use them as you like, and keep the copyright notice. The tutorials, videos, books and pictures that the site links to belong to the people who made them, and the licence does not cover the name and logo of The Robotronics Club.

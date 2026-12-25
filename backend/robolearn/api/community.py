@@ -1,4 +1,4 @@
-"""What members share: the project gallery, and questions and answers under each project."""
+"""What members share: the project gallery, and questions and answers about projects and members' tutorials."""
 
 from __future__ import annotations
 
@@ -22,6 +22,11 @@ MOST_BUILDS = 50  # by one person
 
 def _projects() -> set[str]:
     return set().union(*map(catalog.project_keys, catalog.paths()))
+
+
+def _askable() -> set[str]:
+    """What questions can be about: projects, and the tutorials that members wrote."""
+    return _projects().union(*map(catalog.written, catalog.paths()))
 
 
 # ---------------------------------------------------------------- gallery
@@ -111,12 +116,12 @@ def _threads(db: DB, where) -> list[tuple[Post, list[Post]]]:
 
 @router.get("/questions")
 def questions(path: str, db: DB, user: MaybeUser):
-    """Everything asked about the projects of one path, by project."""
+    """Everything asked about the projects and the members' tutorials of one path, by project or tutorial."""
     found = catalog.get(path)
     if found is None:
         raise HTTPException(404, "No such path")
     shown: dict[str, list] = {}
-    for q, answers in _threads(db, Post.project.in_(catalog.project_keys(found))):
+    for q, answers in _threads(db, Post.project.in_(catalog.project_keys(found) | catalog.written(found))):
         shown.setdefault(q.project, []).append(_post(q, user) | {"answers": [_post(a, user) for a in answers]})
     return shown
 
@@ -125,7 +130,7 @@ def questions(path: str, db: DB, user: MaybeUser):
 def my_questions(db: DB, user: CurrentUser):
     return [
         {"id": q.id, "project": q.project, "body": q.body, "at": q.created_at, "answers": sum(a.user_id != user.id for a in answers)}
-        for q, answers in _threads(db, Post.user_id == user.id) if q.body and q.project in _projects()
+        for q, answers in _threads(db, Post.user_id == user.id) if q.body and q.project in _askable()
     ]
 
 
@@ -134,7 +139,7 @@ def unanswered(db: DB, user: Staff):
     """Questions that nobody else has answered yet, newest first."""
     return [
         {"id": q.id, "project": q.project, "body": q.body, "at": q.created_at, "by": q.user.display_name}
-        for q, answers in _threads(db, Post.project.in_(_projects())) if q.body and all(a.user_id == q.user_id for a in answers)
+        for q, answers in _threads(db, Post.project.in_(_askable())) if q.body and all(a.user_id == q.user_id for a in answers)
     ]
 
 
@@ -147,8 +152,8 @@ def _add(post: Post, db: DB, user: User) -> dict:
 @router.post("/questions", status_code=201)
 def ask(body: QuestionIn, db: DB, user: CurrentUser):
     POSTS.use(user.id)
-    if body.project not in _projects():
-        raise HTTPException(404, "That project is not on the site any more")
+    if body.project not in _askable():
+        raise HTTPException(404, "That is not on the site any more")
     return _add(Post(project=body.project, body=body.body, user=user), db, user)
 
 

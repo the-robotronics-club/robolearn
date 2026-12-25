@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useHelped, videoUrl, videosOf, youtubeId, type Library, type Progress, type Tutorial, type Video } from "./api";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { isOurs, useHelped, videoUrl, videosOf, youtubeId, type Library, type Progress, type Tutorial, type Video } from "./api";
 import { ReportProblem } from "./Suggest";
+import { count } from "./visits";
 import { COSTS, Cover, ErrorText, KINDS, Meter, cap } from "./ui";
 
 export function Player({ id, title, list }: { id: string; title: string; list?: boolean }) {
@@ -69,7 +70,7 @@ function Playlist({ t, videos, progress, close }: { t: Tutorial; videos: Video[]
   );
 }
 
-function HelpedButton({ t, helped }: { t: Tutorial; helped: ReturnType<typeof useHelped> }) {
+export function HelpedButton({ t, helped }: { t: Tutorial; helped: ReturnType<typeof useHelped> }) {
   const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
   const on = helped.mine.includes(t.url), n = helped.counts[t.url] ?? 0;
@@ -92,7 +93,7 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
   const done = progress.done.has(t.url);
   const videos = videosOf(library, t);
   const watched = videos.filter((v) => progress.done.has(videoUrl(v))).length;
-  const facts = [KINDS[t.kind], t.source, t.length, cap(t.level), t.cost !== "free" && COSTS[t.cost]].filter(Boolean);
+  const facts = [...(isOurs(t) ? [`Written by ${t.source}`] : [KINDS[t.kind], t.source]), t.length, cap(t.level), t.cost !== "free" && COSTS[t.cost]].filter(Boolean);
   const name = useRef<HTMLElement>(null);
   const [reporting, setReporting] = useState(false);
   const helped = useHelped();
@@ -104,8 +105,9 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
         <div className="about">
           <h3>
             {playable(t)
-              ? <button ref={name as React.Ref<HTMLButtonElement>} className="name" aria-expanded={playing} onClick={() => play(playing ? null : t.url)}>{t.title}</button>
-              : <a ref={name as React.Ref<HTMLAnchorElement>} className="name" href={t.url} target="_blank" rel="noopener">{t.title}<span className="out" aria-label="(opens in a new tab)"> ↗</span></a>}
+              ? <button ref={name as React.Ref<HTMLButtonElement>} className="name" aria-expanded={playing} onClick={() => { play(playing ? null : t.url); if (!playing) count(`open:${t.url}`); }}>{t.title}</button>
+              : isOurs(t) ? <Link ref={name as React.Ref<HTMLAnchorElement>} className="name" to={t.url}>{t.title}</Link>
+              : <a ref={name as React.Ref<HTMLAnchorElement>} className="name" href={t.url} target="_blank" rel="noopener" onClick={() => count(`open:${t.url}`)}>{t.title}<span className="out" aria-label="(opens in a new tab)"> ↗</span></a>}
           </h3>
           <p className="facts">{best && <span className="best">Helped the most people here</span>}{facts.join(" · ")}</p>
           <p>{t.note}</p>
@@ -125,7 +127,7 @@ export function TutorialRow({ t, library, progress, playing, play, where, id, he
       </div>
       <ErrorText error={helped.error} />
       {reporting && <ReportProblem t={t} close={() => setReporting(false)} />}
-      {playing && (videos.length ? <Playlist t={t} videos={videos} progress={progress} close={close} /> : (
+      {playing && playable(t) && (videos.length ? <Playlist t={t} videos={videos} progress={progress} close={close} /> : (
         <>
           <Player id={youtubeId(t)} title={t.title} list={t.kind === "playlist"} />
           <p className="under"><YouTubeLink url={t.url} /><button className="link" onClick={close}>Close video</button></p>

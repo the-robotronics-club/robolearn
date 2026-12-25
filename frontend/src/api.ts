@@ -38,6 +38,32 @@ interface Upkeep {
   links: { at: string; working: number; broken: number; unsure: { title: string; url: string; why: string }[] } | null;
 }
 
+/** A few people who take one path together. stage counts from 0; until is the last day for it, if there is a plan. */
+export interface GroupSummary {
+  code: string; name: string; path: string; open: boolean; pace: 0 | 7 | 14; stage: number; until: string | null; count: number; full: boolean; member: boolean; removed: boolean;
+}
+export interface GroupMember { id: number; name: string; you: boolean; keeper: boolean; done: string[] }
+/** The rest is only there for members. */
+export interface Group extends GroupSummary { keeper?: boolean; members?: GroupMember[]; recent?: { id: number; key: string; on: string }[] }
+
+/** How often things were opened. The keys of counts are listed in backend/robolearn/api/visits.py. */
+export interface Visits { since: string | null; days: { day: string; visits: number; again: number }[]; counts: Record<string, number>; accounts: number }
+
+/** A tutorial that a member writes on this site: steps, and what is in them. */
+export type Part =
+  | { type: "text"; text: string } | { type: "picture"; file: string; caption: string }
+  | { type: "code"; text: string; file: string } | { type: "video"; id: string };
+export interface Step { title: string; parts: Part[] }
+/** path is empty when its author is not sure; stage counts from 0. */
+export interface LessonText { title: string; note: string; path: string; stage: number; level: Level; length: string; tools: string[]; steps: Step[] }
+/** What readers see. */
+export interface Lesson { code: string; text: LessonText; by: string; at: string; mine: boolean; version: number }
+/** draft: being written; waiting: with the instructors; back: sent back with a remark; live: nothing newer than what readers see. */
+export type LessonState = "draft" | "waiting" | "back" | "live";
+export interface Draft { code: string; version: number; state: LessonState; remark: string; live: boolean; text: LessonText; by: string; mine: boolean }
+export interface MyLesson { code: string; title: string; state: LessonState; live: boolean; remark: string; changed_at: string; questions: number }
+export interface SentLesson { code: string; title: string; note: string; by: string; at: string; live: boolean }
+
 /** What visitors sent in about one link. */
 export interface Suggestion { kind: "tutorial" | "problem"; url: string; path: string; messages: { note: string; by: string | null; at: string }[] }
 
@@ -61,13 +87,13 @@ function describe(detail: unknown): string {
   return "Something went wrong. Try again.";
 }
 
-export async function api<T>(path: string, init: { method?: string; json?: unknown } = {}): Promise<T> {
+export async function api<T>(path: string, init: { method?: string; json?: unknown; picture?: Blob } = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
-      method: init.method ?? (init.json !== undefined ? "POST" : "GET"),
-      headers: init.json !== undefined ? { "Content-Type": "application/json" } : undefined,
-      body: init.json !== undefined ? JSON.stringify(init.json) : undefined,
+      method: init.method ?? (init.json !== undefined || init.picture ? "POST" : "GET"),
+      headers: init.picture ? { "Content-Type": "image/jpeg" } : init.json !== undefined ? { "Content-Type": "application/json" } : undefined,
+      body: init.picture ?? (init.json !== undefined ? JSON.stringify(init.json) : undefined),
     });
   } catch {
     throw new ApiError(0, "We can’t reach the server. Check your connection and try again. If that looks fine, it’s us, not you.");
@@ -87,6 +113,18 @@ export const useMyQuestions = (enabled: boolean) => useQuery<{ id: number; proje
 export const useUnanswered = (enabled = true) => useQuery<{ id: number; project: string; body: string; at: string; by: string }[], ApiError>({ queryKey: ["unanswered"], queryFn: () => api("/manage/questions"), enabled });
 export const useUpkeep = () => useQuery<Upkeep, ApiError>({ queryKey: ["upkeep"], queryFn: () => api("/manage/upkeep") });
 export const useChallenge = (slug: string) => useQuery<{ starter: string; check: string }, ApiError>({ queryKey: ["challenge", slug], queryFn: () => api(`/challenges/${slug}`) });
+export const useGroups = () => useQuery<{ mine: GroupSummary[]; others: GroupSummary[] }, ApiError>({ queryKey: ["groups"], queryFn: () => api("/groups") });
+export const useGroup = (code: string) => useQuery<Group, ApiError>({ queryKey: ["group", code], queryFn: () => api(`/groups/${encodeURIComponent(code)}`), staleTime: 0, refetchInterval: 60_000 });
+export const useVisits = (days: number) => useQuery<Visits, ApiError>({ queryKey: ["visits", days], queryFn: () => api(`/manage/visits?days=${days}`) });
+export const useLesson = (code: string) => useQuery<Lesson, ApiError>({ queryKey: ["lesson", code], queryFn: () => api(`/lessons/${encodeURIComponent(code)}`) });
+export const useMyLessons = (enabled = true) => useQuery<MyLesson[], ApiError>({ queryKey: ["my-lessons"], queryFn: () => saving.then(() => api("/lessons")), enabled, staleTime: 0 });
+export const useSentLessons = (enabled = true) => useQuery<SentLesson[], ApiError>({ queryKey: ["sent-lessons"], queryFn: () => api("/manage/lessons"), enabled });
+/** Not kept after leaving the page, so that writing never goes on from an old copy. */
+export const useDraft = (code: string) => useQuery<Draft, ApiError>({ queryKey: ["draft", code], queryFn: () => saving.then(() => api(`/lessons/${encodeURIComponent(code)}/draft`)), gcTime: 0, staleTime: 0 });
+/** A draft that is still being saved while its page is closing. Whoever asks for it next has to wait for that. */
+let saving: Promise<unknown> = Promise.resolve();
+export const waitFor = (save: Promise<unknown>) => { saving = save.catch(() => {}); };
+
 export const useLibrary = () => useQuery<Library, ApiError>({ queryKey: ["library"], queryFn: () => api("/library") });
 
 /** A write that refreshes everything on screen afterwards. */
@@ -252,6 +290,12 @@ export const itemsOf = (path: Path): Item[] =>
     ...s.tutorials.map((t, j) => ({ path, place: `${i + 1}-${j + 1}`, key: t.url, tutorial: t })),
     ...(s.project ? [{ path, place: `${i + 1}-project`, key: projectKey(path, s.project), project: s.project }] : []),
   ]);
+
+/** Written by a member on this site. Its address is the page that shows it. */
+export const isOurs = (t: Tutorial) => t.url.startsWith("/");
+
+/** Where a question can be read: under the project, or on the page of the tutorial. */
+export const questionLink = (x: Item, id: number) => (x.tutorial ? `${x.key}?question=${id}` : `/paths/${x.path.slug}?question=${id}#${x.place}`);
 
 /** Where to go on: the playlist they are in the middle of, or else the first thing after their latest tick. */
 export function nextUp(library: Library, path: Path, list: string[]): Item | undefined {

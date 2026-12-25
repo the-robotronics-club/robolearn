@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { challengeKey, challengesOf, itemsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, type Item, type Library, type Path } from "../api";
+import { challengeKey, challengesOf, itemsOf, useGroups, useLibrary, useMe, useProgress, videoUrl, videosOf, type Item, type Library, type Path } from "../api";
 import { PathArt } from "../art";
 import { Journey } from "../Journey";
 import { Servo, type Mood } from "../Servo";
 import { ErrorText, Load, Meter, PathMeter, first, plural, useTitle } from "../ui";
+import { GroupList } from "./Together";
 
 export default function Progress() {
   useTitle("My progress");
@@ -26,6 +27,7 @@ function Overview({ library }: { library: Library }) {
   const { paths } = library;
   const me = useMe();
   const { list, done, toggle, error } = useProgress();
+  const groups = useGroups().data?.mine ?? [];
   const items = new Map<string, Item>(paths.flatMap(itemsOf).reverse().map((x) => [x.key, x]));
   const finished = list.map((key) => items.get(key)).filter((x) => x !== undefined).reverse();
   const partly = [...items.values()].reverse().flatMap((x) => {
@@ -63,6 +65,9 @@ function Overview({ library }: { library: Library }) {
           </ul>
         </>
       )}
+      <h2>Learning together</h2>
+      {groups.length > 0 && <GroupList groups={groups} library={library} />}
+      <p><Link to="/together">{groups.length ? "Find or start another group" : "Take a path with a few others"}</Link></p>
       {challenges.length > 0 && (
         <>
           <h2>Challenges</h2>

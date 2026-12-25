@@ -1,25 +1,29 @@
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { projectsOf, tutorialsOf, useLibrary, useSuggestions, useUnanswered, useUpkeep } from "../api";
+import { projectsOf, tutorialsOf, useLibrary, useSentLessons, useSuggestions, useUnanswered, useUpkeep } from "../api";
 import { Load, day, plural, useTitle } from "../ui";
 import Editor from "./Editor";
 import People from "./People";
+import Review from "./Review";
 import Suggestions from "./Suggestions";
 import Unanswered from "./Unanswered";
+import Visits from "./Visits";
 
 export default function Manage() {
   useTitle("Manage");
-  const waiting = useSuggestions().data?.length ?? 0;
+  const waiting = (useSuggestions().data?.length ?? 0) + (useSentLessons().data?.length ?? 0);
   const asked = useUnanswered().data?.length ?? 0;
   return (
     <>
-      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/suggestions">Suggestions{waiting > 0 && <span className="badge">{waiting}</span>}</NavLink><NavLink to="/manage/questions">Questions{asked > 0 && <span className="badge">{asked}</span>}</NavLink><NavLink to="/manage/people">People</NavLink></nav>
+      <nav className="tabs" aria-label="Manage"><NavLink to="/manage" end>Paths</NavLink><NavLink to="/manage/suggestions">Suggestions{waiting > 0 && <span className="badge">{waiting}</span>}</NavLink><NavLink to="/manage/questions">Questions{asked > 0 && <span className="badge">{asked}</span>}</NavLink><NavLink to="/manage/people">People</NavLink><NavLink to="/manage/visits">Visits</NavLink></nav>
       <Routes>
         <Route index element={<PathList />} />
         <Route path="new" element={<Editor />} />
         <Route path="paths/:slug" element={<Editor />} />
         <Route path="suggestions" element={<Suggestions />} />
+        <Route path="review/:code" element={<Review />} />
         <Route path="questions" element={<Unanswered />} />
         <Route path="people" element={<People />} />
+        <Route path="visits" element={<Visits />} />
       </Routes>
     </>
   );

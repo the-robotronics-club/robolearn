@@ -1,23 +1,30 @@
 import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { useLibrary, useMe, useSuggestions, useUnanswered } from "./api";
+import { useLibrary, useMe, useSentLessons, useSuggestions, useUnanswered } from "./api";
 import { Celebrate } from "./Celebrate";
 import { Scene } from "./Servo";
 import { Loading } from "./ui";
+import { countPage } from "./visits";
 import Account from "./pages/Account";
 import Challenges from "./pages/Challenges";
 import Gallery from "./pages/Gallery";
+import GroupPage from "./pages/Group";
 import Home from "./pages/Home";
 import MyAccount, { ResetPassword } from "./pages/MyAccount";
 import PathPage from "./pages/PathPage";
 import Progress from "./pages/Progress";
+import ReadLesson from "./pages/ReadLesson";
+import Start from "./pages/Start";
+import Together from "./pages/Together";
 import Tutorials from "./pages/Tutorials";
+import Write from "./pages/Write";
 
 const CLUB = "The Robotronics Club, IIT Mandi";
 const CLUB_URL = "https://github.com/the-robotronics-club";
 
 const Manage = lazy(() => import("./manage/Manage"));
 const Challenge = lazy(() => import("./pages/Challenge")); // brings the code editor along
+const WriteLesson = lazy(() => import("./pages/WriteLesson"));
 
 function ThemeButton() {
   const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -60,13 +67,14 @@ export default function App() {
   const { pathname, hash } = useLocation();
   const user = me.data;
   const staff = user && user.role !== "student";
-  const waiting = (useSuggestions(!!staff).data?.length ?? 0) + (useUnanswered(!!staff).data?.length ?? 0);
+  const waiting = (useSuggestions(!!staff).data?.length ?? 0) + (useUnanswered(!!staff).data?.length ?? 0) + (useSentLessons(!!staff).data?.length ?? 0);
   const inPaths = pathname === "/" || (pathname.startsWith("/paths/") && !shelves.some((p) => pathname === `/paths/${p.slug}`));
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
     if (pathname === "/") document.title = `${site} · ${CLUB}`;
   }, [pathname, hash, site]);
+  useEffect(() => countPage(pathname), [pathname]);
 
   return (
     <>
@@ -97,8 +105,14 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/paths/:slug" element={<PathPage key={pathname} />} />
             <Route path="/tutorials" element={<Tutorials />} />
+            <Route path="/tutorials/:code" element={<ReadLesson key={pathname} />} />
+            <Route path="/write" element={<Write />} />
+            <Route path="/write/:code" element={<WriteLesson key={pathname} />} />
             <Route path="/challenges" element={<Challenges />} />
             <Route path="/challenges/:slug" element={<Challenge />} />
+            <Route path="/start" element={<Start />} />
+            <Route path="/together" element={<Together />} />
+            <Route path="/together/:code" element={<GroupPage key={pathname} />} />
             <Route path="/progress" element={<Progress />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/account" element={<MyAccount />} />
@@ -115,7 +129,7 @@ export default function App() {
           <img src="/club.png" alt="" width={48} height={48} />
           <p>
             <strong>{site} is a project of <a href={CLUB_URL}>{CLUB}</a>.</strong><br />
-            The tutorials belong to the people who made them. The jokes are our own fault. <a href={`${CLUB_URL}/robolearn`}>Source code</a>
+            The tutorials belong to the people who made them. The jokes are our own fault. We count how often pages are opened, not who opens them. <a href={`${CLUB_URL}/robolearn`}>Source code</a>, under the <a href={`${CLUB_URL}/robolearn/blob/main/LICENSE`}>MIT licence</a>
           </p>
         </div>
       </footer>

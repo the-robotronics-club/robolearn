@@ -7,6 +7,7 @@ import { prepare, run, type Phase, type Result } from "../lab/lab";
 import { Replay } from "../lab/Replay";
 import { Scene } from "../Servo";
 import { ErrorText, Load, Notice, cap, useTitle } from "../ui";
+import { count } from "../visits";
 
 export default function ChallengePage() {
   const { slug = "" } = useParams();
@@ -56,11 +57,15 @@ function Bench({ challenge, path, stage, library, starter, check }: { challenge:
     if (phase) return;
     setTrouble("");
     setPhase("starting");
+    count(`run:${slug}`);
     try {
       const is = await run(code, check, goals.length, (p) => here.current && setPhase(p));
       if (!here.current) return;
       setResult((before) => ({ n: (before?.n ?? 0) + 1, is }));
-      if (!is.error && is.goals.every((g) => g?.ok) && !solved) progress.toggle(key, true);
+      if (!is.error && is.goals.every((g) => g?.ok)) {
+        count(`solved:${slug}`);
+        if (!solved) progress.toggle(key, true);
+      }
     } catch (e) {
       if (here.current) setTrouble((e as Error).message);
     } finally {

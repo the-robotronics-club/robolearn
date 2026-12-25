@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { api, claimLocalProgress, itemsOf, useAction, useLibrary, useMe, useMyQuestions } from "../api";
+import { api, claimLocalProgress, itemsOf, questionLink, useAction, useLibrary, useMe, useMyQuestions } from "../api";
+import { MyLessons } from "./Write";
 import { ErrorText, Notice, day, first, plural, useTitle } from "../ui";
 
 export default function MyAccount() {
@@ -13,22 +14,23 @@ export default function MyAccount() {
   const signOut = useAction(() => api("/auth/logout", { method: "POST" }), () => navigate("/"));
   if (me.isPending) return null;
   if (!user) return signOut.isSuccess ? null : <Navigate to="/login" replace />;
-  const projects = library?.paths.flatMap(itemsOf) ?? [];
+  const items = library?.paths.flatMap(itemsOf) ?? [];
   return (
     <div className="my-account">
       <div className="heading"><h1>Hello, {first(user)}</h1><button disabled={signOut.isPending} onClick={() => signOut.mutate(undefined)}>Sign out</button></div>
       <p>You sign in as {user.username}. <Link to="/progress">Go and admire your progress</Link></p>
       <ErrorText error={signOut.error} />
+      <MyLessons />
       {questions.length > 0 && (
         <>
           <h2>Your questions</h2>
           <ul className="finished">
             {questions.map((q) => {
-              const x = projects.find((p) => p.key === q.project);
+              const x = items.find((p) => p.key === q.project);
               return x && (
                 <li key={q.id}>
-                  <Link to={`/paths/${x.path.slug}?question=${q.id}#${x.place}`}>{q.body.length > 80 ? q.body.slice(0, 80) + "…" : q.body}</Link>{" "}
-                  <span className="muted">{x.project!.title}, {day(q.at)}, {q.answers ? plural(q.answers, "answer") : "no answer yet, hang in there"}</span>
+                  <Link to={questionLink(x, q.id)}>{q.body.length > 80 ? q.body.slice(0, 80) + "…" : q.body}</Link>{" "}
+                  <span className="muted">{(x.tutorial ?? x.project!).title}, {day(q.at)}, {q.answers ? plural(q.answers, "answer") : "no answer yet, hang in there"}</span>
                 </li>
               );
             })}

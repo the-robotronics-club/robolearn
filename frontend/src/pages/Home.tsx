@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { challengeKey, challengesOf, itemsOf, nextUp, tutorialsOf, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
+import { challengeKey, challengesOf, itemsOf, nextUp, tutorialsOf, useGroups, useLibrary, useMe, useProgress, videoUrl, videosOf, youtubeId, type Library, type Path } from "../api";
 import { PathArt } from "../art";
 import { Servo } from "../Servo";
 import { Player } from "../Tutorial";
 import { Cover, Load, PathMeter, first as firstName, plural } from "../ui";
+import { GroupList } from "./Together";
 
 export default function Home() {
   return <Load query={useLibrary()}>{(library) => <Paths library={library} />}</Load>;
@@ -15,8 +16,9 @@ function Paths({ library }: { library: Library }) {
   const shelves = library.paths.filter((p) => p.shelf);
   const { done, list } = useProgress();
   const user = useMe().data;
+  const groups = useGroups().data;
   const [playing, setPlaying] = useState(false);
-  const [first, ...rest] = paths;
+  const [first] = paths;
   if (!first) return <><h1>No paths yet</h1><p>Add one on the Manage page, or put a file in content/paths.</p></>;
   const opener = tutorialsOf(first).find((t) => t.kind === "video");
   // The path with the latest tick comes first.
@@ -30,7 +32,7 @@ function Paths({ library }: { library: Library }) {
           <p>That’s where you come in{user && `, ${firstName(user)}`}. We’ve collected the best videos, courses and exercises from The Construct, JdeRobot, YouTube and the people behind the tools, and put them in an order that makes sense. You build something after every step. Most of it is free, so you’re running out of excuses.</p>
           <p className="actions">
             <Link className="button primary" to={`/paths/${first.slug}`}>Start with {first.title.toLowerCase()}</Link>
-            {rest[0] && <Link to={`/paths/${rest[0].slug}`}>Never done this before? Start with {rest[0].title}</Link>}
+            <Link to="/start">Not sure where to start? Answer three questions</Link>
           </p>
         </div>
         {opener && (playing ? <Player id={youtubeId(opener)} title={opener.title} /> : (
@@ -46,6 +48,12 @@ function Paths({ library }: { library: Library }) {
           <ul className="next">{started.slice(0, 3).map((p) => <Next key={p.slug} path={p} library={library} list={list} />)}</ul>
         </section>
       )}
+      {!!groups?.mine.length && (
+        <section>
+          <h2>Learning together</h2>
+          <GroupList groups={groups.mine} library={library} />
+        </section>
+      )}
       <h2>So, what do you want to build?</h2>
       <ul className="paths">
         {paths.map((p) => (
@@ -57,6 +65,11 @@ function Paths({ library }: { library: Library }) {
           </li>
         ))}
       </ul>
+      <section className="shelf">
+        <h2><Link to="/together">Learn together</Link></h2>
+        <p>Take a path with a few others, at the same pace. You’ll see how everyone is getting on, and you’ll have somebody to blame when the rover hits the wall. {groups && groups.others.some((g) => g.open)
+          ? <Link to="/together">See who is looking for company</Link> : <Link to="/together">Start a group</Link>}</p>
+      </section>
       {library.challenges.length > 0 && (
         <section className="shelf">
           <h2><Link to="/challenges">Challenges</Link></h2>

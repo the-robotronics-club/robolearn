@@ -1,6 +1,6 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { projectKey, projectsOf, tutorialsOf, type ApiError, type Cost, type Kind, type Path, type Tutorial } from "./api";
+import { isOurs, projectKey, projectsOf, tutorialsOf, type ApiError, type Cost, type Kind, type Path, type Tutorial } from "./api";
 import { tint } from "./art";
 import { Servo } from "./Servo";
 
@@ -43,6 +43,20 @@ export function Meter({ value, of, label }: { value: number; of: number; label: 
 }
 
 export const day = (at: string) => new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+/** A day such as 2026-12-25, without the time zone moving it. */
+export const dayOf = (iso: string) => new Date(`${iso}T00:00`);
+
+/** A link to pass on. */
+export function CopyField({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <span className="copy">
+      <input readOnly aria-label={label} value={value} onFocus={(e) => e.target.select()} />
+      <button type="button" onClick={() => navigator.clipboard.writeText(value).then(() => setCopied(true), () => setCopied(false))}>{copied ? "Copied" : "Copy"}</button>
+    </span>
+  );
+}
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -90,12 +104,13 @@ export function Cover({ t, large }: { t: Tutorial; large?: boolean }) {
   const [size, setSize] = useState(large ? "sddefault" : "mqdefault");
   const [failed, setFailed] = useState(false);
   if (t.kind === "book") return <BookCover t={t} />;
+  if (t.cover.startsWith("picture:")) return <span className="cover"><img src={`/api/pictures/${t.cover.slice(8)}`} alt="" loading={large ? "eager" : "lazy"} /></span>;
   if (t.cover && !t.cover.startsWith("isbn:") && !failed) {
     return (
       <span className="cover">
         <img src={`https://i.ytimg.com/vi/${t.cover}/${size}.jpg`} alt="" loading={large ? "eager" : "lazy"} referrerPolicy="no-referrer"
           onError={() => (size === "mqdefault" ? setFailed(true) : setSize("mqdefault"))} />
-        <svg className="play" viewBox="0 0 24 24" aria-hidden>{ICONS.video}</svg>
+        {!isOurs(t) && <svg className="play" viewBox="0 0 24 24" aria-hidden>{ICONS.video}</svg>}
         {t.length && <span className="length">{t.length}</span>}
       </span>
     );

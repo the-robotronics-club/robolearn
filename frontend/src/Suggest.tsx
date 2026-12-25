@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { api, useAction, useLibrary, type Path, type Tutorial } from "./api";
 import { ErrorText, Notice } from "./ui";
 
@@ -20,6 +21,7 @@ export function SuggestTutorial({ path }: { path?: Path }) {
       <div className="suggest">
         {thanks && <Notice>Thank you, you have good taste. An instructor will look at it.</Notice>}
         <p>Did we miss your favourite? <button className="link" onClick={() => { setOpen(true); setThanks(false); }}>Suggest {thanks ? "another" : "it"}</button></p>
+        <p>Know something that nobody explains well? <Link to={path && !path.shelf ? `/write?path=${path.slug}` : "/write"}>Write a tutorial about it</Link></p>
       </div>
     );
   }

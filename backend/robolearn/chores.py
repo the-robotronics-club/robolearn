@@ -14,7 +14,7 @@ from threading import Event, Thread
 from sqlalchemy import delete, select
 from sqlalchemy.engine import make_url
 
-from . import links
+from . import links, pictures
 from .config import settings
 from .db import SessionLocal, utcnow
 from .models import Suggestion
@@ -53,6 +53,7 @@ def back_up() -> Path:
     os.replace(draft, target)
     for old in _backups()[:-KEEP]:
         old.unlink()
+    pictures.back_up(folder / "pictures", KEEP)
     return target
 
 
@@ -113,6 +114,7 @@ def do_due(stop: Event) -> None:
     """Does what is due. A computer that was asleep at night catches up when it wakes."""
     if not (settings.backup_dir / f"robolearn-{date.today().isoformat()}.db").exists():
         log.info("backup saved: %s", back_up())
+        log.info("pictures that nobody uses any more: %d removed", pictures.tidy())
     last = last_check()
     if last is None or datetime.fromisoformat(last["at"]) < utcnow() - WEEK:
         report = check_links(stop)

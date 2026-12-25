@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ApiError, api, useAction, useLibrary, type Path, type Project, type Stage, type Tutorial } from "../api";
+import { Choice, Field, Moves, swap } from "../forms";
 import { COSTS, ErrorText, KINDS, Load, Notice, cap } from "../ui";
 
 export default function Editor() {
@@ -23,7 +24,6 @@ const fromLink = async (url: string): Promise<Tutorial> =>
   isYouTube(url) ? { ...blank(url), ...(await api<Partial<Tutorial>>(`/manage/lookup?url=${encodeURIComponent(url)}`)) } : blank(url);
 
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
-const swap = <T,>(list: T[], i: number, j: number) => list.map((x, k) => (k === i ? list[j] : k === j ? list[i] : x));
 
 function Form({ start, isNew, challenges }: { start: Path; isNew: boolean; challenges: Record<string, string> }) {
   const navigate = useNavigate();
@@ -92,16 +92,6 @@ function Form({ start, isNew, challenges }: { start: Path; isNew: boolean; chall
         </div>
       </div>
     </form>
-  );
-}
-
-function Moves({ what, i, n, move, remove }: { what: string; i: number; n: number; move: (to: number) => void; remove: () => void }) {
-  return (
-    <span className="moves">
-      <button type="button" className="ghost" disabled={i === 0} aria-label={`Move ${what} up`} onClick={() => move(i - 1)}>↑</button>
-      <button type="button" className="ghost" disabled={i === n - 1} aria-label={`Move ${what} down`} onClick={() => move(i + 1)}>↓</button>
-      <button type="button" className="ghost" aria-label={`Remove ${what}`} onClick={remove}>✕</button>
-    </span>
   );
 }
 
@@ -216,27 +206,5 @@ function AddTutorial({ add, taken }: { add: (t: Tutorial) => void; taken: string
       <button type="button" disabled={busy || !url.trim()} onClick={submit}>Add</button>
       <ErrorText error={error} />
     </div>
-  );
-}
-
-function Field({ label, value, set, hint, area, ...rest }: {
-  label: string; value: string; set: (v: string) => void; hint?: string; area?: boolean; required?: boolean; maxLength?: number;
-}) {
-  return (
-    <label className="field">
-      {label}
-      {area ? <textarea rows={2} value={value} onChange={(e) => set(e.target.value)} {...rest} /> : <input value={value} onChange={(e) => set(e.target.value)} {...rest} />}
-      {hint && <small>{hint}</small>}
-    </label>
-  );
-}
-
-function Choice<K extends string>({ label, value, set, options }: { label: string; value: K; set: (v: K) => void; options: Record<K, string> }) {
-  return (
-    <label className="field">{label}
-      <select value={value} onChange={(e) => set(e.target.value as K)}>
-        {(Object.entries(options) as [K, string][]).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
-      </select>
-    </label>
   );
 }

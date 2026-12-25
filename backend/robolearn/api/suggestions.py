@@ -23,6 +23,8 @@ def suggest(body: SuggestionIn, db: DB, user: MaybeUser, request: Request):
     SUGGESTIONS.use(request.client.host)
     # The same video can have many addresses. The library uses one of them.
     url = found["url"] if (found := links.youtube(body.url)) else body.url
+    if body.kind == "tutorial" and url.startswith("/"):
+        raise HTTPException(422, "Paste a full link, starting with https://")
     listed = [p.title for p in catalog.paths() if url in catalog.urls(p)]
     if body.kind == "tutorial" and listed:
         raise HTTPException(409, f"That one is already here, in {' and '.join(listed)}. You have good taste.")
