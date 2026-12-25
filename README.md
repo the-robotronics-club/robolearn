@@ -22,6 +22,48 @@ Then open http://localhost:8000. `make dev` runs the same with live reload on ht
 
 If you use ROS, run the `robolearn` command as `env -u PYTHONPATH backend/.venv/bin/robolearn`. The Makefile already does this.
 
+## Run it on a server, with Docker
+
+You need Git and Docker with Compose, and nothing else.
+
+```sh
+git clone https://github.com/the-robotronics-club/robolearn.git
+cd robolearn
+docker compose up -d --build --wait
+docker compose exec site robolearn create-user YOUR_NAME --role admin
+```
+
+The site is now on http://127.0.0.1:8000 of that computer, and comes back by itself after a restart. For another port, put `PORT=8080` in a file named `.env`. The container runs without any special rights, and can only write to its volume, `robolearn_data`.
+
+Visitors reach it through a web server with HTTPS. It needs a domain or subdomain of its own, not a folder of another site. For Nginx:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Without the last two lines, everyone seems to come from the same address, and a few people with wrong passwords can lock out the others. If Nginx runs in a container too, connect it to the network `robolearn_default` and use `http://site:8000`.
+
+**Update:** `git pull`, then `docker compose up -d --build --wait`. The database is upgraded, and new paths, challenges and playlists come along. A path that instructors have changed on the site stays as they left it, and `docker compose logs site` names it.
+
+**Back up:** the site copies its database and pictures to `/data/backups` every day. `docker compose cp site:/data/backups ./backups` brings the copies out. Keep them private, and on another computer.
+
+**Move an existing site:** before the first `docker compose up`, run these in the new place, with a copy from the `data/backups/` folder of the old one. The second line is only needed if members have added pictures.
+
+```sh
+docker compose build
+tar -C OLD/data -c pictures | docker compose run --rm -T site tar -x -C /data
+docker compose run --rm -T site sh -c 'cat > /data/robolearn.db' < OLD/data/backups/robolearn-2026-12-25.db
+```
+
+Paths that were edited on the old site have to be in Git first, or be brought along in the same way: `tar -c content | docker compose run --rm -T site tar -x -C /data`.
+
+`docker compose down` stops the site and keeps everything. With `-v` it also deletes the volume, with all accounts in it.
+
 ## Add tutorials
 
 Each file in `content/paths/` is one path. Edit it and reload the page; there is nothing to import. To add a specialisation, add a file.
@@ -181,6 +223,7 @@ content/challenges/ robot problems: the text and the check of each
 content/playlists/  the videos in each YouTube playlist, fetched by make playlists
 backend/            FastAPI app: accounts, progress, editing paths
 frontend/           React site
+Dockerfile, compose.yaml   the site in a container
 data/               database with accounts, progress, posts and members' tutorials, their pictures, and the backups (created at run time, not in git)
 ```
 
@@ -196,6 +239,7 @@ Environment variables, all optional:
 | `ROBOLEARN_CONTENT_DIR` | `content/` | |
 | `ROBOLEARN_BACKUP_DIR` | `data/backups/` | Where the daily backups go. |
 | `ROBOLEARN_CHORES` | on | Set to `0` to switch off the daily backup and the weekly link check. |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | The proxies that may say who a visitor is and that they use HTTPS. `compose.yaml` adds Docker's own networks. |
 | `COOKIE_SECURE` | off | Cookies are already secure over HTTPS. Set to `1` if your proxy does not send `X-Forwarded-Proto`. |
 | `SESSION_DAYS` | 14 | |
 

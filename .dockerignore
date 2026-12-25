@@ -1,0 +1,16 @@
+.git
+.dockerignore
+Dockerfile
+compose.yaml
+data
+old-version
+backend/tests
+frontend/dist
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+**/.env*
+*.pdf
+*.md

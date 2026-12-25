@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
   "fastapi>=0.115",
-  "uvicorn>=0.30",
+  "uvicorn>=0.31",
   "sqlalchemy>=2.0.25",
   "alembic>=1.13",
   "pyyaml>=6.0",

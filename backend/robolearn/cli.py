@@ -51,13 +51,20 @@ def update_playlists(_args) -> None:
     print(f"{lines} playlists changed or need a look" if lines else "Every playlist is up to date")
 
 
+def update_content(_args) -> None:
+    from .updates import update_content as update
+
+    for line in update(REPO_ROOT / "content"):
+        print(line, flush=True)
+
+
 def serve(args) -> None:
     import uvicorn
 
-    # A tunnel or proxy on this computer may say who the visitor is, and that they came over HTTPS.
+    # A tunnel or proxy on this computer may say who the visitor is, and that they came over HTTPS. In Docker, it has another address.
     uvicorn.run(
         "robolearn.main:app", host=args.host, port=args.port, reload=args.reload,
-        proxy_headers=True, forwarded_allow_ips="127.0.0.1",
+        proxy_headers=True, forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "127.0.0.1"),
     )
 
 
@@ -92,6 +99,8 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(run=backup)
     p = commands.add_parser("update-playlists", help="fetch the list of videos in every playlist again")
     p.set_defaults(run=update_playlists)
+    p = commands.add_parser("update-content", help="bring new paths and challenges to a separate content folder, as in Docker")
+    p.set_defaults(run=update_content)
     p = commands.add_parser("serve", help="run the web server")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)

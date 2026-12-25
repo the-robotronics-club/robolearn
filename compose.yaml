@@ -1,0 +1,32 @@
+# docker compose up -d --build
+name: robolearn
+
+services:
+  site:
+    build: .
+    image: robolearn
+    restart: unless-stopped
+    # Only this computer can reach it. A web server with HTTPS, such as Nginx, passes visitors on; see the README.
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      TZ: ${TZ:-Asia/Kolkata} # decides when a day begins, for the backups and the visit counts
+      # Who may say where a visitor came from: a web server on this computer, or in another container.
+      FORWARDED_ALLOW_IPS: 127.0.0.1,172.16.0.0/12,192.168.0.0/16
+    volumes:
+      - data:/data # accounts, progress, members' tutorials and pictures, the paths, and daily backups
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  data:
