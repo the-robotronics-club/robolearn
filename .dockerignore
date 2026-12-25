@@ -2,7 +2,6 @@
 .dockerignore
 Dockerfile
 compose.yaml
-update.*
 .github
 data
 old-version

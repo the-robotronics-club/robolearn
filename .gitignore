@@ -7,4 +7,3 @@ node_modules/
 /data/
 /old-version/
 .env
-/update.log

@@ -24,7 +24,7 @@ If you use ROS, run the `robolearn` command as `env -u PYTHONPATH backend/.venv/
 
 ## Run it on a server, with Docker
 
-You need Git, curl and Docker with Compose, and nothing else.
+You need Git and Docker with Compose, and nothing else.
 
 ```sh
 git clone https://github.com/the-robotronics-club/robolearn.git
@@ -48,15 +48,7 @@ location / {
 
 Without the last two lines, everyone seems to come from the same address, and a few people with wrong passwords can lock out the others. If Nginx runs in a container too, connect it to the network `robolearn_default` and use `http://site:8000`.
 
-**Update:** `./update.sh`. It installs the newest version on the main branch that passed its tests on GitHub, and does nothing if there is none. If the new version does not start, the one before comes back, with the data as it was. To do this every night at 4, run `crontab -e` as a user who may use Docker, and add this line with the right path:
-
-```
-0 4 * * * /path/to/robolearn/update.sh >> /path/to/robolearn/update.log 2>&1
-```
-
-It needs Git, curl and Docker on the server. Whoever can push to main decides what runs there, so give that right to few people.
-
-An update upgrades the database, and new paths, challenges and playlists come along. A path that instructors have changed on the site stays as they left it, and `docker compose logs site` names it.
+**Update:** `git pull`, then `docker compose up -d --build --wait`. The site never updates itself. The database is upgraded, and new paths, challenges and playlists come along. A path that instructors have changed on the site stays as they left it, and `docker compose logs site` names it.
 
 **Back up:** the site copies its database and pictures to `/data/backups` every day. `docker compose cp site:/data/backups ./backups` brings the copies out. Keep them private, and on another computer.
 
@@ -232,7 +224,6 @@ content/playlists/  the videos in each YouTube playlist, fetched by make playlis
 backend/            FastAPI app: accounts, progress, editing paths
 frontend/           React site
 Dockerfile, compose.yaml   the site in a container
-update.sh           installs new versions on a server
 .github/workflows/  the tests that GitHub runs after every push
 data/               database with accounts, progress, posts and members' tutorials, their pictures, and the backups (created at run time, not in git)
 ```

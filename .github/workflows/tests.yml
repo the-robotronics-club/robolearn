@@ -1,4 +1,4 @@
-# Runs on every push. Servers only install a version of main that passed all of this; see update.sh.
+# Runs on every push. It only tests, and never touches a server.
 name: Tests
 
 on:
@@ -39,7 +39,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck update.sh
       - run: docker compose up -d --build --wait
       - name: It answers, and an admin can be created
         run: |
