@@ -112,6 +112,7 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(run=create_user)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("alembic.runtime.plugins").setLevel(logging.WARNING)  # a list of parts that nobody asked for
     args = parser.parse_args(argv)
     try:
         args.run(args)

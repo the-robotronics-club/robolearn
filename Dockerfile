@@ -9,6 +9,7 @@ COPY frontend ./
 RUN npm run build
 
 FROM python:3.13-slim
+LABEL org.opencontainers.image.title=RoboLearn org.opencontainers.image.source=https://github.com/the-robotronics-club/robolearn
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_ROOT_USER_ACTION=ignore
 WORKDIR /app
 COPY backend/requirements.txt backend/

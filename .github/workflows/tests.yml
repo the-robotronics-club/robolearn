@@ -1,0 +1,51 @@
+# Runs on every push. Servers only install a version of main that passed all of this; see update.sh.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"] # the oldest that is allowed, and the one in the Docker image
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: make setup
+      - run: make test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck update.sh
+      - run: docker compose up -d --build --wait
+      - name: It answers, and an admin can be created
+        run: |
+          docker compose exec -T -e ROBOLEARN_PASSWORD="only a test" site robolearn create-user tester --role admin
+          for page in / /paths/drones /api/library; do curl -fsS -o /dev/null "http://127.0.0.1:8000$page"; done
+          docker compose restart
+          docker compose up -d --wait
+      - if: failure()
+        run: docker compose logs
