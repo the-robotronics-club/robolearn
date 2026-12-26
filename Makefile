@@ -1,5 +1,8 @@
 # PYTHONPATH is cleared because a sourced ROS environment leaks packages into the virtualenv.
 ROBOLEARN := env -u PYTHONPATH backend/.venv/bin/robolearn
+# The same file that Docker reads: one NAME=value on each line, without quotes.
+-include .env
+export GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET
 PORT ?= 8000
 
 .PHONY: setup build run share dev test links playlists backup

@@ -122,8 +122,12 @@ class LoginIn(Strict):
     password: str = Field(max_length=200)
 
 
+class NameIn(Strict):
+    display_name: _text(1, 60)
+
+
 class PasswordIn(Strict):
-    current: str = Field(max_length=200)
+    current: str = Field(default="", max_length=200)  # empty: they only signed in with Google until now
     password: Password
 
 

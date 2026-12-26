@@ -4,6 +4,7 @@
   --tile: #dfe7ef;
   --surface: #ffffff;
   --sunken: #f3f5f7;
+  --google: url("/google-light.png");
   --ink: #17212b;
   --ink-2: #596673;
   --line: #d8dee4;
@@ -28,6 +29,7 @@
   --tile: #243240;
     --surface: #191919;
     --sunken: #22272b;
+    --google: url("/google-dark.png");
     --ink: #e9edf0;
     --ink-2: #9ba7b1;
     --line: #333a40;
@@ -50,6 +52,7 @@
   --tile: #243240;
   --surface: #191919;
   --sunken: #22272b;
+  --google: url("/google-dark.png");
   --ink: #e9edf0;
   --ink-2: #9ba7b1;
   --line: #333a40;
@@ -115,6 +118,8 @@ footer.site img { border-radius: 6px; flex: none; }
 footer.site p { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
 footer.site strong { font-weight: 500; color: var(--ink); }
 .lead { font-size: 1.12rem; max-width: 62ch; }
+.rules ul { max-width: 68ch; margin: 0 0 0.8rem; padding-left: 1.2rem; }
+.rules li { margin-bottom: 0.3rem; }
 .heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
 .heading h1 { margin: 0; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem; }
@@ -131,6 +136,10 @@ button.primary, .button.primary { background: var(--accent); border-color: var(-
 button.primary:hover:not(:disabled), .button.primary:hover { background: var(--accent); filter: brightness(1.18); }
 button.danger { color: var(--bad); }
 button.ghost { border-color: transparent; background: none; padding: 0.3rem 0.55rem; }
+button.google { display: block; width: 180px; height: 40px; padding: 0; border: 0; background: var(--google) center / 100% 100% no-repeat; margin-bottom: 0.7rem; }
+button.google:hover:not(:disabled) { background: var(--google) center / 100% 100% no-repeat; filter: brightness(0.96); }
+.or { display: flex; align-items: center; gap: 0.8rem; margin: 1.1rem 0 0.8rem; color: var(--ink-2); font-size: 0.92rem; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 button.link { border: 0; background: none; padding: 0; color: var(--link); font: inherit; white-space: normal; text-align: left; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; margin: 0.9rem 0; }
 .actions .danger { margin-left: auto; }

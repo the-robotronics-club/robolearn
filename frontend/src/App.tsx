@@ -14,9 +14,11 @@ import MyAccount, { ResetPassword } from "./pages/MyAccount";
 import PathPage from "./pages/PathPage";
 import Progress from "./pages/Progress";
 import ReadLesson from "./pages/ReadLesson";
+import { Privacy, Terms } from "./pages/Rules";
 import Start from "./pages/Start";
 import Together from "./pages/Together";
 import Tutorials from "./pages/Tutorials";
+import Welcome from "./pages/Welcome";
 import Write from "./pages/Write";
 
 const CLUB = "The Robotronics Club, IIT Mandi";
@@ -119,6 +121,9 @@ export default function App() {
             <Route path="/reset" element={<ResetPassword />} />
             <Route path="/login" element={<Account mode="login" />} />
             <Route path="/register" element={<Account mode="register" />} />
+            <Route path="/welcome" element={<Welcome />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="/manage/*" element={me.isPending ? null : staff ? <Manage /> : <Navigate to="/login" />} />
             <Route path="*" element={<Scene mood="lost"><h1>You found a page that isn’t there</h1><p>It wandered off, and Servo is holding the map upside down. <Link to="/">Take me back to the paths</Link></p></Scene>} />
           </Routes>
@@ -129,7 +134,7 @@ export default function App() {
           <img src="/club.png" alt="" width={48} height={48} />
           <p>
             <strong>{site} is a project of <a href={CLUB_URL}>{CLUB}</a>.</strong><br />
-            The tutorials belong to the people who made them. The jokes are our own fault. We count how often pages are opened, not who opens them. <a href={`${CLUB_URL}/robolearn`}>Source code</a>, under the <a href={`${CLUB_URL}/robolearn/blob/main/LICENSE`}>MIT licence</a>
+            The tutorials belong to the people who made them. The jokes are our own fault. We count how often pages are opened, not who opens them. <Link to="/privacy">Privacy</Link>, <Link to="/terms">terms</Link>, <a href={`${CLUB_URL}/robolearn`}>source code</a> under the <a href={`${CLUB_URL}/robolearn/blob/main/LICENSE`}>MIT licence</a>
           </p>
         </div>
       </footer>

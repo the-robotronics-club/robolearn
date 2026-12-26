@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { api, claimLocalProgress, itemsOf, questionLink, useAction, useLibrary, useMe, useMyQuestions } from "../api";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { api, claimLocalProgress, itemsOf, questionLink, useAction, useLibrary, useMe, useMyQuestions, type Me } from "../api";
+import { GoogleButton, WentWrong } from "../Google";
 import { MyLessons } from "./Write";
 import { ErrorText, Notice, day, first, plural, useTitle } from "../ui";
 
@@ -18,7 +19,7 @@ export default function MyAccount() {
   return (
     <div className="my-account">
       <div className="heading"><h1>Hello, {first(user)}</h1><button disabled={signOut.isPending} onClick={() => signOut.mutate(undefined)}>Sign out</button></div>
-      <p>You sign in as {user.username}. <Link to="/progress">Go and admire your progress</Link></p>
+      <p>You sign in {user.password ? `as ${user.username}` : "with Google"}. <Link to="/progress">Go and admire your progress</Link></p>
       <ErrorText error={signOut.error} />
       <MyLessons />
       {questions.length > 0 && (
@@ -37,7 +38,8 @@ export default function MyAccount() {
           </ul>
         </>
       )}
-      <ChangePassword username={user.username} />
+      {library?.google && <WithGoogle user={user} />}
+      <ChangePassword user={user} />
     </div>
   );
 }
@@ -46,19 +48,44 @@ function NewPassword({ value, set }: { value: string; set: (v: string) => void }
   return <label className="field">New password<input type="password" required minLength={8} maxLength={200} autoComplete="new-password" value={value} onChange={(e) => set(e.target.value)} /><small>At least 8 characters</small></label>;
 }
 
-function ChangePassword({ username }: { username: string }) {
+function WithGoogle({ user }: { user: Me }) {
+  const result = useSearchParams()[0].get("google") ?? "";
+  const disconnect = useAction(() => api("/auth/google", { method: "DELETE" }));
+  return (
+    <section className="panel">
+      <h2>Sign in with Google</h2>
+      <WentWrong result={result} />
+      {user.google ? (
+        <>
+          {result === "connected" && <Notice>Connected. From now on it’s one button and you’re in.</Notice>}
+          <p>Your Google account opens this account. {user.password ? "Leaving the institute, or changing accounts? Disconnect it here." : "If you set a password below, you can also disconnect it."}</p>
+          <ErrorText error={disconnect.error} />
+          {user.password && <button disabled={disconnect.isPending} onClick={() => disconnect.mutate(undefined)}>Disconnect Google</button>}
+        </>
+      ) : (
+        <>
+          <p>Connect your Google account once, and never type your password here again. You keep your progress and your name.</p>
+          <GoogleButton back="/account" />
+        </>
+      )}
+    </section>
+  );
+}
+
+function ChangePassword({ user }: { user: Me }) {
   const [current, setCurrent] = useState("");
   const [password, setPassword] = useState("");
   const send = useAction(() => api("/auth/password", { json: { current, password } }), () => { setCurrent(""); setPassword(""); });
   return (
     <form className="panel" onSubmit={(e: FormEvent) => { e.preventDefault(); send.mutate(undefined); }}>
-      <h2>Change password</h2>
-      <input type="text" autoComplete="username" value={username} readOnly hidden />
-      <label className="field">Current password<input type="password" required maxLength={200} autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} /></label>
+      <h2>{user.password ? "Change password" : "Set a password"}</h2>
+      {!user.password && <p>For the day when Google isn’t an option. Your username is <strong>{user.username}</strong>.</p>}
+      <input type="text" autoComplete="username" value={user.username} readOnly hidden />
+      {user.password && <label className="field">Current password<input type="password" required maxLength={200} autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} /></label>}
       <NewPassword value={password} set={setPassword} />
       <ErrorText error={send.error} />
-      {send.isSuccess && <Notice>Your password is changed. Your other devices have been signed out.</Notice>}
-      <button className="primary" disabled={send.isPending}>Change password</button>
+      {send.isSuccess && <Notice>Your new password works. Your other devices have been signed out.</Notice>}
+      <button className="primary" disabled={send.isPending}>{user.password ? "Change password" : "Set password"}</button>
     </form>
   );
 }

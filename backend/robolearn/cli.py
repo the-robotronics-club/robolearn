@@ -88,6 +88,26 @@ def create_user(args) -> None:
     print(f"{args.username} is ready with the role '{args.role}'")
 
 
+def delete_user(args) -> None:
+    from sqlalchemy import func
+
+    from .db import SessionLocal
+    from .models import User
+
+    with SessionLocal() as db:
+        user = db.scalar(select(User).where(User.username_key == args.username.lower()))
+        if user is None:
+            sys.exit(f"There is no account named {args.username}")
+        if user.role == "admin" and db.scalar(select(func.count()).select_from(User).where(User.role == "admin")) == 1:
+            sys.exit("This is the only admin. Make somebody else an admin first.")
+        print(f"This deletes {user.username} ({user.display_name}) with their progress, posts and tutorials, and the answers under their questions.")
+        if input("Type the username to go on: ").strip().lower() != user.username_key:
+            sys.exit("Nothing was deleted")
+        db.delete(user)
+        db.commit()
+    print("Deleted. It stays in the daily backups until those are replaced, after 14 days.")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="robolearn", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -113,6 +133,9 @@ def main(argv: list[str] | None = None) -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("alembic.runtime.plugins").setLevel(logging.WARNING)  # a list of parts that nobody asked for
+    p = commands.add_parser("delete-user", help="delete an account with everything in it, when its owner asks for that")
+    p.add_argument("username")
+    p.set_defaults(run=delete_user)
     args = parser.parse_args(argv)
     try:
         args.run(args)

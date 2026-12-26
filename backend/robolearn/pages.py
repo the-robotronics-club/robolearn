@@ -16,7 +16,7 @@ from .db import SessionLocal
 from .models import Group, Lesson
 
 PICTURE = "/preview.png"
-_TITLES = {"tutorials": "All tutorials", "gallery": "Project gallery", "challenges": "Challenges", "start": "Where do I start?", "together": "Learn together", "write": "Write a tutorial"}
+_TITLES = {"tutorials": "All tutorials", "gallery": "Project gallery", "challenges": "Challenges", "start": "Where do I start?", "together": "Learn together", "write": "Write a tutorial", "privacy": "Privacy", "terms": "Terms"}
 
 
 def _lesson(path: str) -> dict | None:

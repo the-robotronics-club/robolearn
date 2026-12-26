@@ -34,7 +34,7 @@ def library(db: DB):
     paths, saved = _shown(db), catalog.playlists()
     listed = {catalog.playlist_id(url) for p in paths for url in catalog.urls(p)}
     return {
-        "site_name": settings.site_name, "paths": paths,
+        "site_name": settings.site_name, "google": settings.google, "paths": paths,
         "playlists": {key: videos for key, videos in saved.items() if key in listed},
         "challenges": [found.model_dump(exclude={"starter"}) for found, _ in catalog.challenges().values()],
     }

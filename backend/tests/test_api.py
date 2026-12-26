@@ -26,7 +26,7 @@ def test_accounts(anon):
     form = {"username": "Ada_L", "password": "correct horse"}
     assert anon.get("/api/auth/me").json() is None
     assert anon.post("/api/auth/register", json=form).status_code == 201
-    assert anon.get("/api/auth/me").json() == {"username": "Ada_L", "display_name": "Ada_L", "role": "student"}
+    assert anon.get("/api/auth/me").json() == {"username": "Ada_L", "display_name": "Ada_L", "role": "student", "google": False, "password": True}
     assert anon.post("/api/auth/register", json=form | {"username": "ada_l"}).status_code == 409
     anon.post("/api/auth/logout")
     assert anon.get("/api/auth/me").json() is None

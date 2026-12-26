@@ -23,7 +23,8 @@ class User(Base):
     # Lower-cased copy, so "Ada" and "ada" cannot both register.
     username_key: Mapped[str] = mapped_column(String(32), unique=True)
     display_name: Mapped[str] = mapped_column(String(80))
-    password_hash: Mapped[str] = mapped_column(String(255))
+    password_hash: Mapped[str] = mapped_column(String(255))  # empty: only signs in with Google
+    google_id: Mapped[str | None] = mapped_column(String(255), unique=True, index=True)  # the number of their Google account
     role: Mapped[str] = mapped_column(String(16), default="student")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

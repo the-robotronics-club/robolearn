@@ -36,6 +36,13 @@ class Settings:
     # Cookies are always secure over HTTPS. Set COOKIE_SECURE=1 if a proxy does not say that it uses HTTPS.
     cookie_secure: bool = field(default_factory=lambda: _bool("COOKIE_SECURE", False))
     session_days: int = field(default_factory=lambda: int(os.environ.get("SESSION_DAYS", "14")))
+    # From the Google Cloud console. With both, people can sign in with Google; see the README.
+    google_client_id: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_ID", "").strip())
+    google_client_secret: str = field(default_factory=lambda: os.environ.get("GOOGLE_CLIENT_SECRET", "").strip(), repr=False)
+
+    @property
+    def google(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
 
     @property
     def backup_dir(self) -> Path:

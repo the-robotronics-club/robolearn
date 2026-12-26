@@ -3,8 +3,10 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import json
 import os
 import secrets
+import time
 from threading import BoundedSemaphore
 
 _N, _R, _P = 2**14, 8, 1
@@ -47,3 +49,21 @@ def new_token() -> str:
 
 def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def seal(facts: dict, key: str, minutes: int) -> str:
+    """Something the browser may keep for a while and hand back, but not change."""
+    text = base64.urlsafe_b64encode(json.dumps(facts | {"until": time.time() + minutes * 60}).encode()).decode()
+    return f"{text}.{_mark(text, key)}"
+
+
+def unseal(sealed: str, key: str) -> dict | None:
+    text, _, mark = sealed.rpartition(".")
+    if not hmac.compare_digest(mark.encode(), _mark(text, key).encode()):
+        return None
+    facts = json.loads(base64.urlsafe_b64decode(text))
+    return facts if facts["until"] > time.time() else None
+
+
+def _mark(text: str, key: str) -> str:
+    return hmac.new(key.encode(), text.encode(), hashlib.sha256).hexdigest()

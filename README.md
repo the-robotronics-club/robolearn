@@ -199,7 +199,31 @@ Each project has questions and answers under it. Everyone can read them, and sig
 
 ## Passwords
 
-People change their own password on their account page. The site has no email addresses, so it cannot send a link to someone who forgot theirs. An admin presses “New password link” under Manage → People and sends the link to that person. It works once, for 24 hours. If the only admin forgets theirs, run `backend/.venv/bin/robolearn create-user NAME --role admin` with the same name.
+People change their own password on their account page. The site has no email addresses, not even of people who sign in with Google, so it cannot send a link to someone who forgot theirs. An admin presses “New password link” under Manage → People and sends the link to that person. It works once, for 24 hours. If the only admin forgets theirs, run `backend/.venv/bin/robolearn create-user NAME --role admin` with the same name.
+
+## Deleting an account
+
+`backend/.venv/bin/robolearn delete-user NAME` deletes an account with its progress, posts and tutorials, after asking once more. With Docker: `docker compose exec site robolearn delete-user NAME`. Manage → People shows the username.
+
+The pages `/privacy` and `/terms` say what the site keeps and what it expects. They are in `frontend/src/pages/Rules.tsx`. Change them when you change what is stored, or when other rules apply where you run the site.
+
+## Sign in with Google
+
+Off until you register the site at Google, which is free:
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/overview), make a project and fill in the consent screen. Choose “External” to let everybody in. The links for the privacy policy and the terms are the address of your site with `/privacy` and `/terms`, and the authorised domain is the part that you registered, such as `example.org`. If it offers “Internal”, that means only the accounts of your organisation.
+2. Under Clients, create a client of the type “Web application”. As “Authorised redirect URI”, give the address of your site followed by `/api/auth/google/callback`, such as `https://robolearn.example.org/api/auth/google/callback`. Add `http://localhost:8000/api/auth/google/callback` to try it on your own computer.
+3. Under Audience, press “Publish app”.
+4. Put the two values that you got in a file named `.env` in this folder, without quotes, and start the site again with `make run` or `docker compose up -d`:
+
+```sh
+GOOGLE_CLIENT_ID=….apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=…
+```
+
+The secret is a password: `.env` stays out of Git, and out of chats. Google only sends people back to addresses that you registered, so with `make share` you have to add the new address each time. Until then Google shows “redirect_uri_mismatch”.
+
+The site asks Google for a name and an account number, and never for an email address. New people choose the name that others see. Whoever has an account already can connect it, on that same page or on their account page. Passwords keep working, and an admin can send a “New password link” to somebody who only used Google until now.
 
 ## Backups
 
@@ -247,6 +271,7 @@ Environment variables, all optional:
 | `FORWARDED_ALLOW_IPS` | `127.0.0.1` | The proxies that may say who a visitor is and that they use HTTPS. `compose.yaml` adds Docker's own networks. |
 | `COOKIE_SECURE` | off | Cookies are already secure over HTTPS. Set to `1` if your proxy does not send `X-Forwarded-Proto`. |
 | `SESSION_DAYS` | 14 | |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | none | See [Sign in with Google](#sign-in-with-google). |
 
 ## Before you open it to the public
 

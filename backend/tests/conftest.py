@@ -9,7 +9,7 @@ _TEMP = Path(tempfile.mkdtemp(prefix="robolearn-test-"))
 shutil.copytree(Path(__file__).resolve().parents[2] / "content", _TEMP / "content")
 os.environ["ROBOLEARN_DATA_DIR"] = str(_TEMP / "data")
 os.environ["ROBOLEARN_CONTENT_DIR"] = str(_TEMP / "content")
-for name in ("DATABASE_URL", "ROBOLEARN_BACKUP_DIR"):
+for name in ("DATABASE_URL", "ROBOLEARN_BACKUP_DIR", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"):
     os.environ.pop(name, None)
 
 import uuid  # noqa: E402

@@ -19,17 +19,24 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 def user_view(user: User) -> dict:
-    return {"username": user.username, "display_name": user.display_name, "role": user.role}
+    return {
+        "username": user.username, "display_name": user.display_name, "role": user.role,
+        "google": user.google_id is not None, "password": bool(user.password_hash),
+    }
 
 
-def _start_session(db: DB, request: Request, response: Response, user: User) -> dict:
+def is_https(request: Request) -> bool:
+    return settings.cookie_secure or request.url.scheme == "https"
+
+
+def start_session(db: DB, request: Request, response: Response, user: User) -> dict:
     token, life = new_token(), timedelta(days=settings.session_days)
     db.execute(delete(AuthSession).where(AuthSession.expires_at < utcnow()))
     db.add(AuthSession(token_hash=hash_token(token), user_id=user.id, expires_at=utcnow() + life))
     db.commit()
     response.set_cookie(
         COOKIE, token, max_age=int(life.total_seconds()), httponly=True, samesite="lax",
-        secure=settings.cookie_secure or request.url.scheme == "https", path="/",
+        secure=is_https(request), path="/",
     )
     return user_view(user)
 
@@ -46,7 +53,7 @@ def register(body: RegisterIn, db: DB, request: Request, response: Response):
         db.flush()
     except IntegrityError:
         raise HTTPException(409, "Somebody got to that username first. Try another one.") from None
-    return _start_session(db, request, response, user)
+    return start_session(db, request, response, user)
 
 
 @router.post("/login")
@@ -55,12 +62,13 @@ def login(body: LoginIn, db: DB, request: Request, response: Response):
     GUESSES.use((address, name))
     GUESSES_IN_ALL.use(address)
     user = db.scalar(select(User).where(User.username_key == name))
-    valid = verify_password(body.password, user.password_hash if user else DUMMY_HASH)
-    if not user or not valid or not user.is_active:
+    has_one = user is not None and user.password_hash != ""
+    valid = verify_password(body.password, user.password_hash if has_one else DUMMY_HASH)
+    if not has_one or not valid or not user.is_active:
         raise HTTPException(401, "Wrong username or password. We can't say which, so check them both.")
     GUESSES.give_back((address, name))
     GUESSES_IN_ALL.give_back(address)
-    return _start_session(db, request, response, user)
+    return start_session(db, request, response, user)
 
 
 @router.post("/logout", status_code=204)
@@ -76,7 +84,7 @@ def change_password(body: PasswordIn, db: DB, user: CurrentUser, request: Reques
     """Signs out every other device, in case somebody else knew the old password."""
     guess = (request.client.host, user.username_key)
     GUESSES.use(guess)
-    if not verify_password(body.current, user.password_hash):
+    if user.password_hash and not verify_password(body.current, user.password_hash):
         raise HTTPException(422, "The current password is not right")
     GUESSES.give_back(guess)
     user.password_hash = hash_password(body.password)
@@ -98,7 +106,7 @@ def reset_password(body: ResetIn, db: DB, request: Request, response: Response):
     user.password_hash = hash_password(body.password)
     db.execute(delete(PasswordReset).where(PasswordReset.user_id == user.id))
     db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
-    return _start_session(db, request, response, user)
+    return start_session(db, request, response, user)
 
 
 @router.get("/me")

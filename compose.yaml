@@ -13,6 +13,9 @@ services:
       TZ: ${TZ:-Asia/Kolkata} # decides when a day begins, for the backups and the visit counts
       # Who may say where a visitor came from: a web server on this computer, or in another container.
       FORWARDED_ALLOW_IPS: 127.0.0.1,172.16.0.0/12,192.168.0.0/16
+      # Both go into .env, beside this file. Without them there is no Google button.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     volumes:
       - data:/data # accounts, progress, members' tutorials and pictures, the paths, and daily backups
     read_only: true

@@ -16,8 +16,10 @@ export interface Challenge { slug: string; title: string; level: Level; brief: s
 export interface Path { slug: string; title: string; summary: string; position: number; shelf: boolean; stages: Stage[] }
 /** One video of a playlist. embed is false when its owner only lets it play on YouTube. */
 export interface Video { id: string; title: string; seconds: number; embed: boolean }
-export interface Library { site_name: string; paths: Path[]; playlists: Record<string, Video[]>; challenges: Challenge[] }
+export interface Library { site_name: string; google: boolean; paths: Path[]; playlists: Record<string, Video[]>; challenges: Challenge[] }
 export interface User { username: string; display_name: string; role: "student" | "instructor" | "admin" }
+/** Who is signed in, and how they can sign in. */
+export interface Me extends User { google: boolean; password: boolean }
 export interface Person extends User { is_active: boolean; last_active: string | null; finished: Record<string, { tutorials: number; projects: number }>; solved: number }
 
 /** How many people each tutorial helped, and which ones helped you. */
@@ -104,7 +106,7 @@ export async function api<T>(path: string, init: { method?: string; json?: unkno
   return body as T;
 }
 
-export const useMe = () => useQuery<User | null, ApiError>({ queryKey: ["me"], queryFn: () => api("/auth/me") });
+export const useMe = () => useQuery<Me | null, ApiError>({ queryKey: ["me"], queryFn: () => api("/auth/me") });
 export const usePeople = () => useQuery<Person[], ApiError>({ queryKey: ["people"], queryFn: () => api("/manage/people") });
 export const useSuggestions = (enabled = true) => useQuery<Suggestion[], ApiError>({ queryKey: ["suggestions"], queryFn: () => api("/manage/suggestions"), enabled });
 export const useBuilds = () => useQuery<{ sites: string[]; builds: Build[] }, ApiError>({ queryKey: ["builds"], queryFn: () => api("/builds") });
