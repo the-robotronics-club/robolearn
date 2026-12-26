@@ -89,6 +89,8 @@ MIXED_SIGNS = solution("where-is-the-cup").replace("- left * sin", "+ left * sin
 AVERAGE_SPOT = solution("find-the-orange-ball").replace("sorted(columns)[len(columns) // 2], sorted(rows)[len(rows) // 2]", "sum(columns) / len(columns), sum(rows) / len(rows)")
 ANY_RED = "def find_ball(picture):\n    x = [(c, r) for r, line in enumerate(picture) for c, (a, g, b) in enumerate(line) if a > 1.4 * g]\n    return x[len(x) // 2]\n"
 NO_MEMORY = solution("stay-on-the-line").replace("elif memory", "elif 0 and memory").replace("0.12 *", "0.03 *")
+ONE_SPEED = solution("six-wheels-one-circle").replace("return angle, fast", "return angle, speed")
+NEVER_BACKWARDS = solution("six-wheels-one-circle").replace("-fast", "fast")
 CRAWLER = solution("stay-on-the-line").replace("0.32", "0.12")
 
 
@@ -107,6 +109,8 @@ CRAWLER = solution("stay-on-the-line").replace("0.32", "0.12")
     ("one-step-to-safety", SAME_FOR_ALL, {2, 3}),
     ("dont-spill-the-chai", SLOWPOKE, {3}),
     ("dont-spill-the-chai", NEVER_SHORT, {2}),
+    ("six-wheels-one-circle", ONE_SPEED, {0, 1, 2, 3}),
+    ("six-wheels-one-circle", NEVER_BACKWARDS, {2, 3}),
     ("meet-in-the-middle", NO_PUSH, {1}),
     ("meet-in-the-middle", ONLY_PUSH, {0, 2}),
 ])

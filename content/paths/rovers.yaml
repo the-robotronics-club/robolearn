@@ -1,0 +1,513 @@
+slug: rovers
+title: Rovers
+summary: Build a rover that climbs over rocks, finds its way outdoors and works with its own arm, far from anybody who could give it a push. For Mars, or for a rover competition, which is closer.
+position: 7
+stages:
+- title: Meet the rovers
+  summary: What rovers do on Mars and on the Moon, and what student teams ask of theirs. The second kind gets less sleep.
+  tutorials:
+  - title: How does a Mars rover work?
+    url: https://www.youtube.com/watch?v=0-oQRSViZQE
+    source: Jared Owen
+    kind: video
+    length: 17 min
+    cover: 0-oQRSViZQE
+    note: NASA’s Perseverance taken apart in 3D, piece by piece. Start here.
+  - title: Meet Pragyan, India’s rover
+    url: https://www.youtube.com/watch?v=V9LFnEycVcg
+    source: ISRO
+    kind: video
+    length: 4 min
+    cover: V9LFnEycVcg
+    note: ISRO shows the parts of its Moon rover. This one was lost in the landing of 2019. The next one drove on the Moon in 2023.
+  - title: The journey of the University Rover Challenge
+    url: https://www.youtube.com/watch?v=1CWQlNNEotA
+    source: Protocase
+    kind: video
+    length: 21 min
+    cover: 1CWQlNNEotA
+    note: Student teams, a desert in Utah and a year of work. The film is from 2016. The nerves are timeless.
+  - title: International Rover Challenge
+    url: https://roverchallenge.org/irc
+    source: Space Robotics Society
+    kind: guide
+    note: 'The rover competition in India, with its rule book. The finals of 2027: Bengaluru, 2 to 5 February.'
+  - title: 'University Rover Challenge: the rules'
+    url: https://urc.marssociety.org/home/requirements-guidelines
+    source: The Mars Society
+    kind: guide
+    note: The one in the desert of Utah. Even if you never go, its rule book is a very good list of what a rover should be able to do.
+  - title: European Rover Challenge
+    url: https://roverchallenge.eu/
+    source: European Space Foundation
+    kind: guide
+    note: The big one in Europe. In 2026 it was held in Kraków, Poland.
+  - title: 36 rovers, five minutes each
+    url: https://www.youtube.com/playlist?list=PLcTKs5BJZGAOXGawyVVlemllQuck5Mz6Q
+    source: University Rover Challenge
+    kind: playlist
+    length: 36 videos, 3 h 2 min
+    cover: lSF8VN9TkVM
+    note: The finalists of 2026 prove that their rovers work. Look for ideas, and notice how many of them had the same one.
+  - title: A rover for the IRC 2027
+    url: https://www.youtube.com/watch?v=lP11FkrIkd4
+    source: Team Anveshak, IIT Madras
+    kind: video
+    length: 3 min
+    cover: lP11FkrIkd4
+    note: Six wheels, an arm with six joints and a laboratory on board, in three minutes.
+  - title: An introduction to requirements
+    url: https://www.youtube.com/watch?v=Iblo2Il-pOA
+    source: MATLAB
+    kind: video
+    length: 15 min
+    cover: Iblo2Il-pOA
+    note: How to turn a thick rule book into short sentences that you can test.
+  - title: How a student team writes it all down
+    url: https://bing-rover.gitbook.io/docs
+    source: Binghamton University Rover Team
+    kind: guide
+    level: intermediate
+    note: 'The open notes of a rover team in New York: mechanics, electronics and software. Half of your team will leave one day, so write things down.'
+  project:
+    slug: what-does-the-judge-want
+    title: What does the judge want?
+    brief: Pick a rover competition and read its rule book. All of it, with a marker pen. It’s less exciting than building, and it’s the part that everybody wishes they had done first.
+    goals:
+    - 'One page lists every number: size, weight, money, time and radio, each with its place in the rules'
+    - For one mission, you link every group of points to something that the rover must be able to do
+    - Five sentences say what your rover must do, each with a number that you can test
+    - You cross out one thing that you’d love to build and that nobody asked for
+    tip: Don’t mix the rule books. For 2027, the one in Utah allows 50 kg and a box of 1.2 m, and the one in Bengaluru allows 65 kg and 1.5 by 1.2 m. The rules change every year, so check which year you’re reading.
+    helps:
+    - https://roverchallenge.org/irc
+    - https://urc.marssociety.org/home/requirements-guidelines
+    - https://www.youtube.com/watch?v=Iblo2Il-pOA
+- title: A body that climbs
+  summary: Six wheels, a few levers and no springs. It has worked on Mars since 1997, so it should survive your campus.
+  tutorials:
+  - title: 'Building Curiosity: rover rocks rocker-bogie'
+    url: https://www.youtube.com/watch?v=BC441bV1wFc
+    source: NASA JPL
+    kind: video
+    length: 2 min
+    cover: BC441bV1wFc
+    note: Two minutes of a rover climbing over things that would stop your car.
+  - title: The rocker-bogie, piece by piece
+    url: https://www.youtube.com/watch?v=n3IbwNCRQu4
+    source: That’s How It Moves
+    kind: video
+    length: 8 min
+    cover: n3IbwNCRQu4
+    note: Why six wheels, what the levers do, and how the bar on top keeps the body calm.
+  - title: The engineer who invented the rocker-bogie in his garage
+    url: https://www.youtube.com/watch?v=QKSPk_0N4Jc
+    source: GearSkeptic
+    kind: video
+    level: intermediate
+    length: 1 h 40 min
+    cover: QKSPk_0N4Jc
+    note: The story of Donald Bickler, told by his own child, with the notes and sketches from the time. For real fans.
+  - title: How NASA made the indestructible wheel
+    url: https://www.youtube.com/watch?v=vSNtifE0Z2Q
+    source: Veritasium
+    kind: video
+    length: 26 min
+    cover: vSNtifE0Z2Q
+    note: A tyre made of metal that springs back into shape. Useful where the next repair shop is on another planet.
+  - title: Why wheels get stuck
+    url: https://www.youtube.com/watch?v=xee0HGj9O4w
+    source: Defender mods and travels
+    kind: video
+    level: intermediate
+    length: 15 min
+    cover: xee0HGj9O4w
+    note: 'Soil, tyres and weight: the science of driving where there is no road. The first video of a series.'
+  - title: Draw a rocker-bogie in SolidWorks
+    url: https://www.youtube.com/watch?v=X_NhGME49gQ
+    source: Solidworks Fun
+    kind: video
+    level: intermediate
+    length: 1 h 47 min
+    tools: [SolidWorks]
+    cover: X_NhGME49gQ
+    note: Every part drawn from the first line. A second video puts them together and makes them move.
+  - title: Build a small Perseverance with an Arduino
+    url: https://www.youtube.com/watch?v=NOZZMsMAGh0
+    source: How To Mechatronics
+    kind: video
+    level: intermediate
+    length: 24 min
+    tools: [Arduino, Hardware]
+    cover: NOZZMsMAGh0
+    note: A 3D-printed rover with six wheels, four of them steered. The plans, the code and the parts list are linked below the video.
+  - title: JPL’s open source rover
+    url: https://open-source-rover.readthedocs.io/en/stable/
+    source: NASA JPL
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Hardware]
+    note: The people who build the Mars rovers give away the plans for a small one. They say it takes about 1,600 dollars and at least 100 hours.
+  - title: How to build a Mars rover for Earth
+    url: https://www.youtube.com/watch?v=mOyaGlBOKRw
+    source: Southern California Linux Expo
+    kind: video
+    level: intermediate
+    length: 38 min
+    cover: mOyaGlBOKRw
+    note: One of the makers of JPL’s open source rover tells how it was designed, and why.
+  - title: Sawppy, a rover from a 3D printer
+    url: https://github.com/Roger-random/Sawppy_Rover
+    source: Roger Cheng
+    kind: guide
+    level: intermediate
+    tools: [Hardware]
+    note: A cheaper one, planned for 500 dollars. Printed parts, aluminium rails and servos.
+  project:
+    slug: six-feet-on-the-ground
+    title: Six feet on the ground
+    brief: Build a rocker-bogie out of cardboard, skewers and six bottle caps. No motors, no code. Then push it over your textbooks. It’s the most use they’ve seen all semester.
+    goals:
+    - Each side has a big lever and a small one that carry three wheels, and every joint turns freely
+    - 'A bar across the body joins the two sides: when one side tips up, the other tips down'
+    - 'Put one wheel on a book as high as the wheel: the other five still touch the table'
+    - The body tilts only half as much as the big lever on that side. Measure both with a phone
+    - Hold the bar still, try again, and write down which wheels leave the table
+    tip: Make the holes for both sides at once, through both pieces of cardboard, so that they match. The bar turns around a pin in the middle of the body, and its two ends push the two big levers.
+    tools: [Hardware]
+    helps:
+    - https://www.youtube.com/watch?v=n3IbwNCRQu4
+    - https://www.youtube.com/watch?v=BC441bV1wFc
+- title: Make six wheels agree
+  summary: Steering, motors and the code between them. Left alone, six wheels have six opinions.
+  tutorials:
+  - title: Ackermann steering explained
+    url: https://www.youtube.com/watch?v=oYMMdjbmQXc
+    source: Engineering Explained
+    kind: video
+    length: 4 min
+    cover: oYMMdjbmQXc
+    note: Why the two front wheels of a car do not turn by the same angle.
+  - title: How to size an electric motor
+    url: https://www.youtube.com/watch?v=64Ky4mJE7bU
+    source: Jeremy Fielding
+    kind: video
+    length: 11 min
+    cover: 64Ky4mJE7bU
+    note: Several ways to work out how strong a motor you need.
+  - title: The ultimate guide to motors in robotics
+    url: https://www.youtube.com/watch?v=-PCuDnpgiew
+    source: Articulated Robotics
+    kind: video
+    length: 26 min
+    tools: [ROS, Arduino, Hardware]
+    cover: -PCuDnpgiew
+    note: Which motors there are, what drives them, and how to connect one to a Raspberry Pi with ROS.
+  - title: A cheap driver for brushless motors
+    url: https://www.youtube.com/watch?v=yRx7dsJmNvU
+    source: Justlovescience
+    kind: video
+    level: intermediate
+    length: 17 min
+    tools: [ESP32, Hardware]
+    cover: yRx7dsJmNvU
+    note: From the first wire to two motors on one CAN bus, with a look at how hot it gets.
+  - title: Inside a rover’s motor driver
+    url: https://www.youtube.com/watch?v=F9oQE_mCoUI
+    source: Monash Nova Rover
+    kind: video
+    level: advanced
+    length: 1 h 20 min
+    tools: [Hardware]
+    cover: F9oQE_mCoUI
+    note: A student team explains the motor driver that it designed for its own rover, part by part.
+  - title: What happens when wheels have to slide
+    url: https://www.youtube.com/watch?v=2ebxortAhmE
+    source: norlab
+    kind: video
+    level: advanced
+    length: 10 min
+    cover: 2ebxortAhmE
+    note: Without steering, a robot turns by dragging its wheels. A research group measured which maths predicts that best.
+  - title: Wheeled robots on uneven ground
+    url: https://www.youtube.com/watch?v=Yb5YjCBa9GA
+    source: NPTEL, IISc Bengaluru
+    kind: video
+    level: advanced
+    length: 48 min
+    cover: Yb5YjCBa9GA
+    note: A lecture on the maths of round wheels and bumpy ground.
+  - title: The code of JPL’s rover
+    url: https://github.com/nasa-jpl/osr-rover-code
+    source: NASA JPL
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Gazebo, Python]
+    note: It gives each wheel its own angle and speed. A simulator in Gazebo comes with it, so you can read it and drive it.
+  - title: Drive Sawppy on a simulated Mars
+    url: https://github.com/mgonzs13/ros2_rover
+    source: Miguel Á. González Santamarta
+    kind: guide
+    level: intermediate
+    tools: [ROS 2, Gazebo]
+    note: A six-wheeled rover in ROS 2. It comes with a Mars, a Moon and a forest, in case you miss trees.
+  project:
+    slug: round-the-rock
+    title: Round the rock
+    brief: Webots comes with Sojourner, the first rover that drove on Mars. Write your own program for it and drive a perfect circle around a rock. The real one was slower than a tortoise, so take your time.
+    goals:
+    - You find the names of its six wheel motors and four steering motors
+    - From any radius, your program works out four angles and six speeds
+    - It drives a full circle of 1 m radius, and the circle you measure is less than 10% off
+    - Give all six wheels the same speed, keep the angles, and explain what happens to the circle
+    tip: It’s in Open Sample World, under robots, nasa. Try a flat floor first. The three pairs of wheels are 0.25 m in front of the centre, 0.02 m behind it and 0.26 m behind it, and 0.2 m to each side. If it hardly turns, your steering angles have the wrong sign.
+    tools: [Webots, Python]
+    helps:
+    - https://www.youtube.com/watch?v=oYMMdjbmQXc
+    - https://github.com/nasa-jpl/osr-rover-code
+  challenge: six-wheels-one-circle
+- title: Power, radio and a driver who sees nothing
+  summary: In a competition you sit in a tent and your rover is behind a hill. All you have is a radio, some video and hope. Two of those can be improved.
+  tutorials:
+  - title: Everything you need to power a robot
+    url: https://www.youtube.com/watch?v=Iye4uVLmj8o
+    source: Articulated Robotics
+    kind: video
+    length: 17 min
+    cover: Iye4uVLmj8o
+    note: Which voltage, how much current, which battery, and the parts people forget.
+  - title: Wire an emergency stop
+    url: https://www.youtube.com/watch?v=OIisvO5O86E
+    source: Kevin Wood
+    kind: video
+    length: 6 min
+    tools: [Hardware]
+    cover: OIisvO5O86E
+    note: Rover competitions ask for a red button that cuts all the power. Fit it before the first drive, not after.
+  - title: Stream video from a Raspberry Pi
+    url: https://www.youtube.com/watch?v=rxtcyxV32nc
+    source: Eugene Tkachenko
+    kind: video
+    level: intermediate
+    length: 12 min
+    tools: [Raspberry Pi]
+    cover: rxtcyxV32nc
+    note: Several ways to send the picture of a camera, compared. WebRTC is the one to look at for driving.
+  - title: Build a long-range controller with LoRa
+    url: https://www.youtube.com/watch?v=ryl3LWtjl90
+    source: roboattic Lab
+    kind: video
+    level: intermediate
+    length: 7 min
+    tools: [Arduino, Hardware]
+    cover: ryl3LWtjl90
+    note: LoRa reaches for kilometres and carries only a few words at a time. Great for “stop”, hopeless for video.
+  - title: Wi-Fi over three kilometres
+    url: https://www.youtube.com/watch?v=WqsKYnYldRA
+    source: AdoredTV
+    kind: video
+    level: intermediate
+    length: 26 min
+    tools: [Hardware]
+    cover: WqsKYnYldRA
+    note: Two antennas that point at each other, set up and measured. Yours will have to follow a rover that won’t stand still.
+  - title: Watch your robot from the web with Foxglove
+    url: https://www.youtube.com/watch?v=S0dwRNwI050
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 9 min
+    tools: [ROS 2]
+    cover: S0dwRNwI050
+    note: 'Build a control room in your browser: camera, map and buttons.'
+  - title: Make a web dashboard for ROS 2
+    url: https://www.youtube.com/watch?v=COKyFP_VNAs
+    source: The Construct
+    kind: video
+    level: intermediate
+    length: 1 h 2 min
+    tools: [ROS 2, JavaScript]
+    cover: COKyFP_VNAs
+    note: The same idea, written by yourself, so that it shows exactly what your driver needs.
+  project:
+    slug: drive-from-the-next-room
+    title: Drive from the next room
+    brief: Put your robot in one room and yourself in another. You get its camera and a radio link. Looking around the corner is cheating, and on Mars the corner is very far away.
+    goals:
+    - You drive round three chairs and back, looking only at the screen
+    - 'Point its camera at a clock and compare: the picture is less than half a second old'
+    - 'Cut the radio while it drives: it stops by itself within one second'
+    - A red button on the robot cuts the power to the motors, and a friend has tested it
+    tip: 'Send the speed ten times a second, and let the robot stop when it has heard nothing for half a second. Never count on sending “stop”: when the radio is gone, so is your “stop”.'
+    tools: [Raspberry Pi, Hardware]
+    helps:
+    - https://www.youtube.com/watch?v=rxtcyxV32nc
+    - https://www.youtube.com/watch?v=OIisvO5O86E
+    - https://www.youtube.com/watch?v=Iye4uVLmj8o
+- title: Find the way outside
+  summary: No walls, no map and no corridor. Just coordinates, slippery sand and a lot of sky.
+  tutorials:
+  - title: How GPS works
+    url: https://ciechanow.ski/gps/
+    source: Bartosz Ciechanowski
+    kind: guide
+    note: An interactive article that builds GPS up from scratch, and shows why it is a few metres off.
+  - title: How RTK works
+    url: https://www.youtube.com/watch?v=ieearzWTCZw
+    source: Emlid
+    kind: video
+    length: 5 min
+    cover: ieearzWTCZw
+    note: A second receiver that stands still brings the error of GPS down from metres to centimetres.
+  - title: GPS has a huge problem
+    url: https://www.youtube.com/watch?v=y0UkxnTC1p4
+    source: GreatScott!
+    kind: video
+    length: 12 min
+    tools: [Hardware]
+    cover: y0UkxnTC1p4
+    note: A small tank drives with normal GPS, and then with RTK. The difference is hard to miss.
+  - title: Combine wheels and IMU with an EKF
+    url: https://www.youtube.com/watch?v=XOQTF38lmtE
+    source: Automatic Addison
+    kind: video
+    level: intermediate
+    length: 37 min
+    tools: [ROS 2]
+    cover: XOQTF38lmtE
+    note: Set up robot_localization, so the robot has a better idea of where it is.
+  - title: Navigate with GPS in Nav2
+    url: https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_gps/navigation2_with_gps/
+    source: Nav2
+    kind: guide
+    level: advanced
+    tools: [ROS 2, Nav2, Gazebo]
+    note: 'The official tutorial: fuse GPS with the wheels, and send the robot to coordinates. In simulation first.'
+  - title: Build a rover that follows waypoints
+    url: https://www.youtube.com/watch?v=_v1_undSqkU
+    source: Basement Creations
+    kind: video
+    level: intermediate
+    length: 19 min
+    tools: [ArduPilot, Hardware]
+    cover: _v1_undSqkU
+    note: A small tank with an ArduPilot board, from the motors to its first trip outside.
+  - title: ArduPilot Rover manual
+    url: https://ardupilot.org/rover/
+    source: ArduPilot
+    kind: guide
+    level: intermediate
+    tools: [ArduPilot]
+    note: The autopilot of the drones also drives. Do the first setup and the first drive in the order they’re written.
+  - title: Try ArduPilot’s rover in a simulator
+    url: https://www.ardupilot.org/dev/docs/rover-sitlmavproxy-tutorial.html
+    source: ArduPilot
+    kind: guide
+    level: advanced
+    tools: [ArduPilot]
+    note: Send a simulated rover on a mission from the terminal. Set up ArduPilot’s simulator first.
+  - title: Detect ArUco markers with OpenCV
+    url: https://pyimagesearch.com/2020/12/21/detecting-aruco-markers-with-opencv-and-python/
+    source: PyImageSearch
+    kind: guide
+    tools: [OpenCV, Python]
+    note: These printed markers are the usual way to show a drone where to land.
+  - title: A robot that doesn’t trust its wheels
+    url: https://www.youtube.com/watch?v=_EFItwO2_Ek
+    source: NSTB
+    kind: video
+    level: advanced
+    length: 35 min
+    tools: [ROS 2, Nav2, Hardware]
+    cover: _EFItwO2_Ek
+    note: When wheels slip, counting their turns tells you nothing. This one uses a lidar and an IMU instead, and the code is open.
+  - title: How Perseverance finds itself on Mars
+    url: https://www.youtube.com/watch?v=KofTfRGO4Zs
+    source: NASA JPL
+    kind: video
+    length: 2 min
+    cover: KofTfRGO4Zs
+    note: There’s no GPS on Mars. The rover compares what it sees with pictures taken from orbit.
+  project:
+    slug: find-the-post
+    title: Find the post
+    brief: GPS brought your rover to the right place, more or less. The post you’re looking for is somewhere within 10 metres, and your camera sees only 4. Write the search in Python, seen from above.
+    goals:
+    - The GPS of your simulated rover is wrong by a metre or two, and slowly wanders
+    - The camera sees the post only from 4 m or closer, and only in front of the rover
+    - Out of 100 posts in random places, it finds at least 90 and stops within 1 m
+    - A graph shows how many posts it finds with narrow and with wide search paths
+    tip: Try going to the coordinates and stopping there first. In our test that found 17 posts in 100. A spiral with 3 m between its turns found 96, and one with 8 m only 58.
+    tools: [Python]
+    helps:
+    - https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_gps/navigation2_with_gps/
+    - https://ciechanow.ski/gps/
+- title: An arm and a small laboratory
+  summary: Flip a switch, pick up a rock, find out if something lives in it. All by remote control, and with gloves on, so to speak.
+  tutorials:
+  - title: Easy inverse kinematics for robot arms
+    url: https://www.youtube.com/watch?v=Q-UeYEpwXXU
+    source: RoTechnic
+    kind: video
+    length: 6 min
+    tools: [Arduino]
+    cover: Q-UeYEpwXXU
+    note: The other direction with school maths, on a real Arduino arm. The code is free to download.
+  - title: Drive an arm with a gamepad
+    url: https://moveit.picknik.ai/main/doc/how_to_guides/controller_teleoperation/controller_teleoperation.html
+    source: MoveIt
+    kind: guide
+    level: advanced
+    tools: [ROS 2, MoveIt]
+    note: Push the stick and the hand moves that way. MoveIt works out the joints and keeps the arm from hitting itself.
+  - title: A soil collector for a rover
+    url: https://www.youtube.com/watch?v=GxpaR0bWKk0
+    source: Keyur Patel
+    kind: video
+    level: intermediate
+    length: 10 min
+    tools: [Hardware]
+    cover: GxpaR0bWKk0
+    note: A drill, a transfer and nine small boxes. Students at York University explain their design.
+  - title: The first search for life on Mars
+    url: https://www.youtube.com/watch?v=tw36bsmEanc
+    source: New Mexico Museum of Space History
+    kind: video
+    length: 6 min
+    cover: tw36bsmEanc
+    note: What the two Viking landers tried in 1976, and why the answer is still argued about.
+  - title: Signs of life on Mars?
+    url: https://www.youtube.com/watch?v=Hbh0tRaZUmw
+    source: NOVA PBS
+    kind: video
+    length: 4 min
+    cover: Hbh0tRaZUmw
+    note: Perseverance found a rock with strange spots. Watch how carefully scientists choose their words.
+  - title: 'Looking for life: the experiment'
+    url: https://www.jpl.nasa.gov/edu/resources/lesson-plan/looking-for-life/
+    source: NASA JPL
+    kind: guide
+    note: Three jars of soil from the kitchen, and one question. It’s made for school classes, and works on engineers too.
+  - title: Identify a material with a laser
+    url: https://www.youtube.com/watch?v=EOOmlQH1UKw
+    source: Allegedly Science
+    kind: video
+    level: advanced
+    length: 16 min
+    tools: [Hardware]
+    cover: EOOmlQH1UKw
+    note: How a Raman spectrometer works, and what it takes to build your own for under 1,000 dollars.
+  project:
+    slug: is-it-alive
+    title: Is it alive?
+    brief: Three jars of sand. In one, something lives. One only fizzes. One is just sand with sugar. Your sensors must find out which is which. Two landers asked Mars the same thing in 1976, and people still argue about the answer.
+    goals:
+    - A friend fills the jars and doesn’t tell you which is which
+    - After you add warm water, a sensor records every jar for 30 minutes by itself
+    - You name the jar with life from the graphs alone, three times out of three
+    - You write down what else could have made the same graph
+    tip: 'For each jar: 50 ml of sand and 5 ml of sugar. Add 5 ml of dry yeast to one, and a crushed fizzy antacid tablet to another. Use water of about 50 °C, as hotter water kills yeast. A CO₂ sensor above the open jar works well. Never screw a jar shut: the gas needs a way out.'
+    tools: [Arduino, Hardware]
+    helps:
+    - https://www.jpl.nasa.gov/edu/resources/lesson-plan/looking-for-life/
+    - https://www.youtube.com/watch?v=tw36bsmEanc

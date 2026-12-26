@@ -292,7 +292,7 @@ label { font-weight: 500; }
 .printed { max-height: 14rem; overflow: auto; margin: 0; padding: 0.7rem 0.9rem; border-radius: 6px; background: var(--sunken); border: 1px solid var(--line); font: 0.88rem/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .replay { margin-bottom: 1.5rem; }
 .replay > svg { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--path); stroke-linecap: round; stroke-linejoin: round; }
-.replay > svg text { font: 600 22px "Barlow Semi Condensed", Barlow, sans-serif; }
+.replay > svg:not(.art) text { font: 600 22px "Barlow Semi Condensed", Barlow, sans-serif; }
 .replay.empty { position: relative; }
 .replay.empty p { margin: 0.6rem 0 0; color: var(--ink-2); }
 .replay.empty .art { border-radius: 6px; }

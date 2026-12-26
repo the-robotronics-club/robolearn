@@ -10,6 +10,7 @@ const WISHES: Record<string, string> = {
   drones: "Something that flies",
   "ground-robots": "Something that drives around",
   "robot-arms": "An arm that picks things up",
+  rovers: "A rover that climbs over rocks",
   legged: "Something with legs",
   vision: "A robot that can see",
   navigation: "A robot that never gets lost",

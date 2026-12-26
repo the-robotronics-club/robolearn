@@ -1,7 +1,7 @@
 slug: swarms
 title: Swarms and robot teams
 summary: It's like a group project, except that everyone does their share. Drone swarms, fleets, and the software that keeps them organised.
-position: 10
+position: 11
 stages:
 - title: Simple rules, group behaviour
   summary: Birds and ants have no leader, no meetings and no group chat, and they get plenty done. Your robots can work the same way.

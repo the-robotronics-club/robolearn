@@ -116,6 +116,25 @@ const SCENES: Record<string, { tint: string; scene: ReactNode }> = {
       </>
     ),
   },
+  rovers: {
+    tint: "#8f3b1b",
+    scene: (
+      <>
+        <circle className="soft" cx="352" cy="38" r="15" />
+        <path className="faint" d="M18 166q46-10 92 0t96-2q40-8 74 2t102-4" fill="none" strokeWidth="4" />
+        <path d="M206 165l10-24 16-13 22 3 13 17 5 18z" fill={INK} opacity="0.55" />
+        <path d="M334 164V72" stroke="#fff" strokeWidth="6" /><path d="M278 74h92v30h-92l-14-15z" fill="#fff" /><text x="280" y="86" fill={INK} fontSize="11" fontWeight="600">Mandi</text><text x="280" y="99" fill={INK} fontSize="11" fontWeight="600">225 million km</text>
+        <g transform="rotate(-8 150 100)">
+          <rect x="54" y="66" width="34" height="22" rx="4" fill={ORANGE} /><path d="M62 66v22M70 66v22M78 66v22" stroke={INK} strokeWidth="2.500" opacity="0.5" />
+          <rect x="80" y="74" width="128" height="30" rx="8" fill="#fff" /><path d="M96 74h70" stroke={INK} strokeWidth="5" opacity="0.35" />
+          <path d="M184 76V60" stroke="#fff" strokeWidth="7" /><rect x="162" y="35" width="56" height="32" rx="15" fill="#fff" /><Eye x={198} y={51} r={10} />
+          <path d="M100 74V52" stroke="#fff" strokeWidth="4" /><circle cx="100" cy="49" r="5" fill={ORANGE} />
+        </g>
+        <path d="M150 98 226 112M150 98l-46 22M76 146l28-26 44 26" fill="none" stroke="#fff" strokeWidth="8" /><circle cx="150" cy="98" r="7" fill={ORANGE} /><circle cx="104" cy="120" r="6" fill={ORANGE} />
+        {[[74, 147], [148, 147], [230, 111]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r="17" fill={INK} stroke="#fff" strokeWidth="5" /><circle cx={x} cy={y} r="5.500" fill={ORANGE} /></g>)}
+      </>
+    ),
+  },
   legged: {
     tint: "#9c3053",
     scene: (

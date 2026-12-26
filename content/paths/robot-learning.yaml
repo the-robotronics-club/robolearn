@@ -1,7 +1,7 @@
 slug: robot-learning
 title: Robot learning and VLAs
 summary: Stop writing rules and start showing examples. Then tell a robot to put the mug away, in plain words, and watch it try. The robots in those viral videos learned like this. The takes with the broken mugs are not online.
-position: 8
+position: 9
 stages:
 - title: Learn by copying
   summary: 'Imitation learning: you do the job and the robot takes notes. In an exam this would be cheating.'

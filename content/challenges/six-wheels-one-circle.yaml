@@ -1,0 +1,25 @@
+slug: six-wheels-one-circle
+title: Six wheels, one circle
+level: intermediate
+brief: A rover drives around a rock. Every wheel is at a different distance from that rock, so each needs its own angle and its own speed. Get it wrong and the wheels drag each other through the sand like six people with one umbrella.
+task: 'Write `wheel(x, y, radius, speed)`. It gives back two numbers for one wheel: the angle that it turns to, in radians (0 is straight ahead, positive is to the left), and its speed in m/s. The wheel sits x metres in front of the middle of the rover and y metres to the left. The middle of the rover drives at `speed`, on a circle whose centre is `radius` metres to its left. A negative radius means a centre on the right. The steering motors reach from -90 to 90 degrees.'
+goals:
+- A wide bend to the left, and no wheel is dragged
+- A bend to the right
+- 'Almost on the spot: the centre of the circle is under the rover'
+- 40 other rovers, of all sizes
+hints:
+- The whole rover turns around one point, at (0, radius). A wheel moves at a right angle to the line from that point to the wheel.
+- The rover turns by speed / radius radians per second. A wheel that is far from the centre covers more ground in the same time, so it has to be faster.
+- 'As two parts: the wheel moves ahead at speed · (1 - y / radius) and to the left at speed · x / radius. atan2 and hypot turn these into an angle and a speed.'
+- If the angle is beyond 90 degrees, turn the wheel the other way round by half a circle and let it roll backwards.
+helps:
+- https://www.youtube.com/watch?v=oYMMdjbmQXc
+- https://github.com/nasa-jpl/osr-rover-code
+starter: |
+  from math import atan2, hypot, pi
+
+
+  def wheel(x, y, radius, speed):
+      # All six straight ahead at the same speed. The rock has seen this before.
+      return 0, speed
